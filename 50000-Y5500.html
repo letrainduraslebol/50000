@@ -36,6 +36,26 @@ tbody td:nth-child(4){font-weight:700}
 footer{border-top:1px solid var(--bleu);padding-top:12px;font-size:11px;line-height:1.5}
 footer p{margin:0 0 5px}
 a{color:var(--bleu)}
+/* Mobile : adaptation uniquement pour les petits écrans. */
+@media screen and (max-width:767px){
+  main{width:calc(100% - 24px);margin:22px auto 30px}
+  h1{font-size:20px;line-height:1.3;overflow-wrap:break-word}
+  header{margin-bottom:18px;padding-bottom:10px}
+  .fiche{margin-bottom:26px}
+  .version{font-size:11px;line-height:1.5;letter-spacing:0}
+  .table-wrap{overflow-x:visible}
+  table,thead,tbody{display:block;width:100%;min-width:0}
+  table{font-size:12px;line-height:1.45}
+  colgroup{display:none}
+  tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+  th,td{display:block;min-width:0;padding:7px 3px 3px;white-space:normal;text-align:center;overflow-wrap:anywhere}
+  th:nth-child(-n+4),td:nth-child(-n+4){white-space:nowrap;overflow-wrap:normal}
+  th{font-size:11px}
+  th:last-child,td:last-child{grid-column:1/-1;text-align:left;padding:3px 10px 9px;white-space:normal;overflow-wrap:break-word}
+  .regroupement td{padding-top:7px;padding-bottom:3px;border-bottom:0}
+  .regroupement td:last-child{padding:3px 10px 10px;border-bottom:3px solid var(--blanc)}
+  footer{font-size:11px;overflow-wrap:anywhere}
+}
 @media print{@page{size:A4;margin:1cm}main{width:19cm;margin:0}header{margin-bottom:9px;padding-bottom:6px}h1{font-size:16pt}.fiche{break-after:page;margin:0}.fiche:last-of-type{break-after:auto}.table-wrap{overflow:visible}table{table-layout:fixed;width:19cm;min-width:0;font-size:7.5pt;line-height:1.25}col.origine,col.code,col.ordre,col.appel{width:1.75cm}col.designation{width:12cm}thead{font-size:7.5pt}th,td{padding:3px 4px}th:last-child,td:last-child{padding-left:6px}tr{break-inside:avoid}thead{display:table-header-group}footer{margin-top:10px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
