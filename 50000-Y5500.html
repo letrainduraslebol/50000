@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>50000-Y5500 – Codification des secteurs et des périmètres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 :root{--bleu:#002B59;--jaune:#FFCD3C;--blanc:#FFFFFF}
 *{box-sizing:border-box}
-body{margin:0;background:var(--blanc);color:var(--bleu);font-family:"Aptos Narrow","Arial Narrow",Arial,sans-serif}
+body{margin:0;background:var(--blanc);color:var(--bleu);font-family:"Poppins",Arial,sans-serif}
 main{width:min(19cm,calc(100% - 32px));margin:36px auto 44px}
 h1{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.2;margin:0 0 8px;font-weight:700}
 header{border-bottom:4px solid var(--jaune);padding-bottom:12px;margin-bottom:22px}
@@ -17,12 +20,12 @@ header{border-bottom:4px solid var(--jaune);padding-bottom:12px;margin-bottom:22
 .version{margin:0 0 9px}
 .table-wrap{overflow-x:auto}
 .table-wrap:focus-visible{outline:2px solid var(--bleu);outline-offset:3px}
-table{border-collapse:collapse;table-layout:fixed;width:19cm;font-size:12px;line-height:1.28}
-col.origine,col.code,col.ordre,col.appel{width:1.85cm}
-col.designation{width:11.6cm}
-th,td{padding:6px 7px;text-align:center;vertical-align:middle}
+table{border-collapse:collapse;table-layout:fixed;width:19cm;font-size:13px;line-height:1.5}
+col.origine,col.code,col.ordre,col.appel{width:1.95cm}
+col.designation{width:11.2cm}
+th,td{padding:8px 5px;text-align:center;vertical-align:middle}
 th:last-child,td:last-child{text-align:left}
-thead{background:var(--jaune);color:var(--bleu)}
+thead{background:var(--jaune);color:var(--bleu);font-size:11px;letter-spacing:0}
 tbody tr{border-bottom:1px solid var(--bleu)}
 tbody td:nth-child(4){font-weight:700}
 .regroupement,.gestionnaire,.coordinateur{background:var(--bleu);font-weight:700}
@@ -34,7 +37,7 @@ tbody td:nth-child(4){font-weight:700}
 footer{border-top:1px solid var(--bleu);padding-top:12px;font-size:11px;line-height:1.5}
 footer p{margin:0 0 5px}
 a{color:var(--bleu)}
-@media print{@page{size:A4;margin:1cm}main{width:19cm;margin:0}header{margin-bottom:9px;padding-bottom:6px}h1{font-size:16pt}.fiche{break-after:page;margin:0}.fiche:last-of-type{break-after:auto}.table-wrap{overflow:visible}table{font-size:9pt}th,td{padding:4px 5px}tr{break-inside:avoid}thead{display:table-header-group}footer{margin-top:10px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{@page{size:A4;margin:1cm}main{width:19cm;margin:0}header{margin-bottom:9px;padding-bottom:6px}h1{font-size:16pt}.fiche{break-after:page;margin:0}.fiche:last-of-type{break-after:auto}.table-wrap{overflow:visible}table{font-size:8pt;line-height:1.25}thead{font-size:7.5pt}th,td{padding:3px 4px}tr{break-inside:avoid}thead{display:table-header-group}footer{margin-top:10px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
