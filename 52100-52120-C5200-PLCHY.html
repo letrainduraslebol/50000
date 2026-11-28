@@ -124,6 +124,12 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 .etat-nomenclature{font-size:13px;line-height:1.6;margin:12px 0 24px}
 @media screen and (max-width:767px){.navigation{column-gap:8px;row-gap:8px}.navigation a{padding:8px 12px}.navigation-separator{height:24px}.detail-fiche tbody.bloc-service{margin-top:10px}.detail-fiche h2{font-size:14px}.detail-fiche .service td:last-child,.detail-fiche .reference-trajet td:last-child{white-space:normal}}
 @media print{.detail-fiche{margin:0 0 15px}.detail-fiche h2{break-after:avoid}}
+
+/* Tableaux indépendants : espace blanc et contours distincts */
+.table-wrap + .table-wrap{margin-top:18px}
+.table-wrap table{border:1px solid var(--bleu)}
+.table-wrap tbody.bloc-secteur,.table-wrap tbody.bloc-service{border:0;margin-top:0}
+@media print{.table-wrap + .table-wrap{margin-top:10px}}
 </style>
 </head>
 <body><main><header><nav class="navigation" aria-label="Navigation dans la nomenclature"><a href="/">ACCUEIL</a><span class="navigation-separator" aria-hidden="true"></span><a href="/50000.html">50000</a><span class="navigation-separator" aria-hidden="true"></span><a href="50000-51000-A5000-RMSUE.html">RMSUE</a><span class="navigation-separator" aria-hidden="true"></span><a href="51000-51100-B5100-SGVRP.html">SGVRP</a><span class="navigation-separator" aria-hidden="true"></span><a href="51100-52100-B5200-SCTSL.html">SCTSL</a><span class="navigation-separator" aria-hidden="true"></span><a href="52100-52120-C5200-PLCHY.html" aria-current="page">PLCHY</a></nav><h1>PÉRIMÈTRE LOCAL DE CHAMBÉRY</h1></header>
@@ -152,7 +158,8 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 <tr class="desserte"><td>52121</td><td>52167</td><td>E5150</td><td>SSTRM</td><td>BOURG-SAINT-MAURICE → CHAMBÉRY → LYON</td></tr>
 <tr class="reference-trajet"><td>52121</td><td>52168</td><td>E5000</td><td>SSTRM</td><td>LYON ↔ CHAMBÉRY ↔ MODANE</td></tr>
 <tr class="desserte"><td>52121</td><td>52168</td><td>E5100</td><td>SSTRM</td><td>LYON → CHAMBÉRY → MODANE</td></tr>
-<tr class="desserte"><td>52121</td><td>52168</td><td>E5150</td><td>SSTRM</td><td>MODANE → CHAMBÉRY → LYON</td></tr></tbody><tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody><tbody class="bloc-service"><tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr><tr class="service"><td>52120</td><td>52123</td><td>D5000</td><td>SFDSB</td><td>SERVICES FERROVIAIRES DES DEUX SAVOIES ET DU BUGEY</td></tr>
+<tr class="desserte"><td>52121</td><td>52168</td><td>E5150</td><td>SSTRM</td><td>MODANE → CHAMBÉRY → LYON</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="PÉRIMÈTRE LOCAL DE CHAMBÉRY"><table aria-label="PÉRIMÈTRE LOCAL DE CHAMBÉRY"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-service"><tr class="service"><td>52120</td><td>52123</td><td>D5000</td><td>SFDSB</td><td>SERVICES FERROVIAIRES DES DEUX SAVOIES ET DU BUGEY</td></tr>
 <tr class="reference-trajet"><td>52123</td><td>52123</td><td>E5000</td><td>SRDSB</td><td>CHAMBÉRY ↔ AIX-LES-BAINS-LE-REVARD ↔ LYON</td></tr>
 <tr class="desserte"><td>52123</td><td>52123</td><td>E5100</td><td>SRDSB</td><td>CHAMBÉRY → AIX-LES-BAINS-LE-REVARD → LYON</td></tr>
 <tr class="desserte"><td>52123</td><td>52123</td><td>E5150</td><td>SRDSB</td><td>LYON → AIX-LES-BAINS-LE-REVARD → CHAMBÉRY</td></tr>

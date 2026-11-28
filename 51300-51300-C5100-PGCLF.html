@@ -124,6 +124,12 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 .etat-nomenclature{font-size:13px;line-height:1.6;margin:12px 0 24px}
 @media screen and (max-width:767px){.navigation{column-gap:8px;row-gap:8px}.navigation a{padding:8px 12px}.navigation-separator{height:24px}.detail-fiche tbody.bloc-service{margin-top:10px}.detail-fiche h2{font-size:14px}.detail-fiche .service td:last-child,.detail-fiche .reference-trajet td:last-child{white-space:normal}}
 @media print{.detail-fiche{margin:0 0 15px}.detail-fiche h2{break-after:avoid}}
+
+/* Tableaux indépendants : espace blanc et contours distincts */
+.table-wrap + .table-wrap{margin-top:18px}
+.table-wrap table{border:1px solid var(--bleu)}
+.table-wrap tbody.bloc-secteur,.table-wrap tbody.bloc-service{border:0;margin-top:0}
+@media print{.table-wrap + .table-wrap{margin-top:10px}}
 </style>
 </head>
 <body><main><header><nav class="navigation" aria-label="Navigation dans la nomenclature"><a href="/">ACCUEIL</a><span class="navigation-separator" aria-hidden="true"></span><a href="/50000.html">50000</a><span class="navigation-separator" aria-hidden="true"></span><a href="50000-51000-A5000-RMSUE.html">RMSUE</a><span class="navigation-separator" aria-hidden="true"></span><a href="51000-51300-B5100-SGMAL.html">SGMAL</a><span class="navigation-separator" aria-hidden="true"></span><a href="51300-51300-C5100-PGCLF.html" aria-current="page">PGCLF</a></nav><h1>PÉRIMÈTRE GESTIONNAIRE DE CLERMONT-FERRAND</h1></header>
@@ -144,7 +150,8 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 <tr class="desserte"><td>51301</td><td>51302</td><td>E5100</td><td>SRVAR</td><td>CLERMONT-FERRAND → VICHY → MOULINS-SUR-ALLIER</td></tr>
 <tr class="desserte"><td>51301</td><td>51302</td><td>E5150</td><td>SRVAR</td><td>MOULINS-SUR-ALLIER → VICHY → CLERMONT-FERRAND</td></tr>
 <tr class="desserte"><td>51301</td><td>51302</td><td>E5600</td><td>SRVAR</td><td>CLERMONT-FERRAND → RIOM-CHÂTEL-G. → SAINT-GERMAIN-DES-FOSSÉS</td></tr>
-<tr class="desserte"><td>51301</td><td>51302</td><td>E5650</td><td>SRVAR</td><td>SAINT-GERMAIN-DES-FOSSÉS → RIOM-CHÂTEL-G. → CLERMONT-FERRAND</td></tr></tbody><tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody><tbody class="bloc-service"><tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr><tr class="service"><td>51300</td><td>51303</td><td>D5000</td><td>SFCVY</td><td>SERVICES FERROVIAIRES DES MASSIFS CANTALIENS ET DU VELAY</td></tr>
+<tr class="desserte"><td>51301</td><td>51302</td><td>E5650</td><td>SRVAR</td><td>SAINT-GERMAIN-DES-FOSSÉS → RIOM-CHÂTEL-G. → CLERMONT-FERRAND</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="PÉRIMÈTRE GESTIONNAIRE DE CLERMONT-FERRAND"><table aria-label="PÉRIMÈTRE GESTIONNAIRE DE CLERMONT-FERRAND"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-service"><tr class="service"><td>51300</td><td>51303</td><td>D5000</td><td>SFCVY</td><td>SERVICES FERROVIAIRES DES MASSIFS CANTALIENS ET DU VELAY</td></tr>
 <tr class="reference-trajet"><td>51303</td><td>51303</td><td>E5000</td><td>SRCVY</td><td>CLERMONT-FERRAND ↔ NEUSSARGUES ↔ AURILLAC</td></tr>
 <tr class="desserte"><td>51303</td><td>51303</td><td>E5100</td><td>SRCVY</td><td>CLERMONT-FERRAND → NEUSSARGUES → AURILLAC</td></tr>
 <tr class="desserte"><td>51303</td><td>51303</td><td>E5150</td><td>SRCVY</td><td>AURILLAC → NEUSSARGUES → CLERMONT-FERRAND</td></tr>
@@ -158,7 +165,8 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 <tr class="desserte"><td>51303</td><td>51304</td><td>E5700</td><td>SRCVY</td><td>CLERMONT-FERRAND → VIC-LE-COMTE → ISSOIRE</td></tr>
 <tr class="desserte"><td>51303</td><td>51304</td><td>E5750</td><td>SRCVY</td><td>ISSOIRE → VIC-LE-COMTE → CLERMONT-FERRAND</td></tr>
 <tr class="desserte"><td>51303</td><td>51304</td><td>E5800</td><td>SRCVY</td><td>CLERMONT-FERRAND → CLERMONT-LA-PARDIEU → VIC-LE-COMTE</td></tr>
-<tr class="desserte"><td>51303</td><td>51304</td><td>E5850</td><td>SRCVY</td><td>VIC-LE-COMTE → CLERMONT-LA-PARDIEU → CLERMONT-FERRAND</td></tr></tbody><tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody><tbody class="bloc-service"><tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr><tr class="service"><td>51300</td><td>51306</td><td>D5000</td><td>SFCCL</td><td>SERVICES FERROVIAIRES DE LA COURONNE CLERMONTOISE</td></tr>
+<tr class="desserte"><td>51303</td><td>51304</td><td>E5850</td><td>SRCVY</td><td>VIC-LE-COMTE → CLERMONT-LA-PARDIEU → CLERMONT-FERRAND</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="PÉRIMÈTRE GESTIONNAIRE DE CLERMONT-FERRAND"><table aria-label="PÉRIMÈTRE GESTIONNAIRE DE CLERMONT-FERRAND"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-service"><tr class="service"><td>51300</td><td>51306</td><td>D5000</td><td>SFCCL</td><td>SERVICES FERROVIAIRES DE LA COURONNE CLERMONTOISE</td></tr>
 <tr class="reference-trajet"><td>51306</td><td>51306</td><td>E5000</td><td>SRCCL</td><td>CLERMONT-FERRAND ↔ VERTAIZON ↔ THIERS</td></tr>
 <tr class="desserte"><td>51306</td><td>51306</td><td>E5100</td><td>SRCCL</td><td>CLERMONT-FERRAND → VERTAIZON → THIERS</td></tr>
 <tr class="desserte"><td>51306</td><td>51306</td><td>E5150</td><td>SRCCL</td><td>THIERS → VERTAIZON → CLERMONT-FERRAND</td></tr>
@@ -187,7 +195,8 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 <tr class="desserte"><td>51306</td><td>51353</td><td>E5700</td><td>SDCCL</td><td>ISSOIRE → CLERMONT-FERRAND → GANNAT</td></tr>
 <tr class="desserte"><td>51306</td><td>51353</td><td>E5750</td><td>SDCCL</td><td>GANNAT → CLERMONT-FERRAND → ISSOIRE</td></tr>
 <tr class="desserte"><td>51306</td><td>51353</td><td>E5800</td><td>SDCCL</td><td>VIC-LE-COMTE → CLERMONT-FERRAND → GANNAT</td></tr>
-<tr class="desserte"><td>51306</td><td>51353</td><td>E5850</td><td>SDCCL</td><td>GANNAT → CLERMONT-FERRAND → VIC-LE-COMTE</td></tr></tbody><tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody><tbody class="bloc-service"><tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr><tr class="service"><td>51300</td><td>51361</td><td>D5000</td><td>SFPAA</td><td>SERVICES FERROVIAIRES PARIS-AUVERGNE-AUBRAC</td></tr>
+<tr class="desserte"><td>51306</td><td>51353</td><td>E5850</td><td>SDCCL</td><td>GANNAT → CLERMONT-FERRAND → VIC-LE-COMTE</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="PÉRIMÈTRE GESTIONNAIRE DE CLERMONT-FERRAND"><table aria-label="PÉRIMÈTRE GESTIONNAIRE DE CLERMONT-FERRAND"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-service"><tr class="service"><td>51300</td><td>51361</td><td>D5000</td><td>SFPAA</td><td>SERVICES FERROVIAIRES PARIS-AUVERGNE-AUBRAC</td></tr>
 <tr class="reference-trajet"><td>51361</td><td>51361</td><td>E5000</td><td>SNPAA</td><td>CLERMONT-FERRAND ↔ NEVERS ↔ PARIS</td></tr>
 <tr class="desserte"><td>51361</td><td>51361</td><td>E5100</td><td>SNPAA</td><td>CLERMONT-FERRAND → NEVERS → PARIS</td></tr>
 <tr class="desserte"><td>51361</td><td>51361</td><td>E5150</td><td>SNPAA</td><td>PARIS → NEVERS → CLERMONT-FERRAND</td></tr>
