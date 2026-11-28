@@ -20,12 +20,12 @@ header{border-bottom:4px solid var(--jaune);padding-bottom:12px;margin-bottom:22
 .version{margin:0 0 9px}
 .table-wrap{overflow-x:auto}
 .table-wrap:focus-visible{outline:2px solid var(--bleu);outline-offset:3px}
-table{border-collapse:collapse;table-layout:fixed;width:19cm;font-size:13px;line-height:1.5}
+table{border-collapse:collapse;table-layout:fixed;width:19cm;font-size:12px;line-height:1.4}
 col.origine,col.code,col.ordre,col.appel{width:1.95cm}
 col.designation{width:11.2cm}
-th,td{padding:8px 5px;text-align:center;vertical-align:middle}
-th:last-child,td:last-child{text-align:left}
-thead{background:var(--jaune);color:var(--bleu);font-size:11px;letter-spacing:0}
+th,td{padding:7px 6px;text-align:center;vertical-align:middle}
+th:last-child,td:last-child{text-align:left;padding-left:8px}
+thead{background:var(--jaune);color:var(--bleu);font-size:12px;letter-spacing:0}
 tbody tr{border-bottom:1px solid var(--bleu)}
 tbody td:nth-child(4){font-weight:700}
 .regroupement,.gestionnaire,.coordinateur{background:var(--bleu);font-weight:700}
@@ -33,11 +33,10 @@ tbody td:nth-child(4){font-weight:700}
 .coordinateur{color:var(--blanc)}
 .regroupement td{padding-top:9px;padding-bottom:9px;border-bottom:3px solid var(--blanc)}
 .perimetre{font-weight:600}
-.local td:last-child{padding-left:14px}
 footer{border-top:1px solid var(--bleu);padding-top:12px;font-size:11px;line-height:1.5}
 footer p{margin:0 0 5px}
 a{color:var(--bleu)}
-@media print{@page{size:A4;margin:1cm}main{width:19cm;margin:0}header{margin-bottom:9px;padding-bottom:6px}h1{font-size:16pt}.fiche{break-after:page;margin:0}.fiche:last-of-type{break-after:auto}.table-wrap{overflow:visible}table{font-size:8pt;line-height:1.25}thead{font-size:7.5pt}th,td{padding:3px 4px}tr{break-inside:avoid}thead{display:table-header-group}footer{margin-top:10px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{@page{size:A4;margin:1cm}main{width:19cm;margin:0}header{margin-bottom:9px;padding-bottom:6px}h1{font-size:16pt}.fiche{break-after:page;margin:0}.fiche:last-of-type{break-after:auto}.table-wrap{overflow:visible}table{font-size:8pt;line-height:1.25}thead{font-size:7.5pt}th,td{padding:3px 4px}th:last-child,td:last-child{padding-left:6px}tr{break-inside:avoid}thead{display:table-header-group}footer{margin-top:10px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
