@@ -124,6 +124,12 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 .etat-nomenclature{font-size:13px;line-height:1.6;margin:12px 0 24px}
 @media screen and (max-width:767px){.navigation{column-gap:8px;row-gap:8px}.navigation a{padding:8px 12px}.navigation-separator{height:24px}.detail-fiche tbody.bloc-service{margin-top:10px}.detail-fiche h2{font-size:14px}.detail-fiche .service td:last-child,.detail-fiche .reference-trajet td:last-child{white-space:normal}}
 @media print{.detail-fiche{margin:0 0 15px}.detail-fiche h2{break-after:avoid}}
+
+/* Tableaux indépendants : espace blanc et contours distincts */
+.table-wrap + .table-wrap{margin-top:18px}
+.table-wrap table{border:1px solid var(--bleu)}
+.table-wrap tbody.bloc-secteur,.table-wrap tbody.bloc-service{border:0;margin-top:0}
+@media print{.table-wrap + .table-wrap{margin-top:10px}}
 </style>
 </head>
 <body><main><header><nav class="navigation" aria-label="Navigation dans la nomenclature"><a href="/">ACCUEIL</a><span class="navigation-separator" aria-hidden="true"></span><a href="/50000.html">50000</a><span class="navigation-separator" aria-hidden="true"></span><a href="50000-51000-A5000-RMSUE.html">RMSUE</a><span class="navigation-separator" aria-hidden="true"></span><a href="51000-51200-B5100-SGRML.html" aria-current="page">SGRML</a></nav><h1>SECTEUR GESTIONNAIRE DU RHÔNE MÉDITERRANÉEN ET DU LANGUEDOC</h1></header>
@@ -157,13 +163,15 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 <tr class="desserte"><td>51201</td><td>51203</td><td>E5650</td><td>SRDRH</td><td>AVIGNON → ORANGE → VALENCE-VILLE</td></tr>
 <tr class="reference-trajet"><td>51201</td><td>51204</td><td>E5000</td><td>SRDRH</td><td>MARSEILLE ↔ MIRAMAS VIA LA CÔTE BLEUE</td></tr>
 <tr class="desserte"><td>51201</td><td>51204</td><td>E5100</td><td>SRDRH</td><td>MARSEILLE → MIRAMAS VIA LA CÔTE BLEUE</td></tr>
-<tr class="desserte"><td>51201</td><td>51204</td><td>E5150</td><td>SRDRH</td><td>MIRAMAS → MARSEILLE VIA LA CÔTE BLEUE</td></tr></tbody><tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody><tbody class="bloc-service"><tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr><tr class="service"><td>51200</td><td>51206</td><td>D5000</td><td>SFPRV</td><td>SERVICES FERROVIAIRES DE LA PROVENCE VAUCLUSIENNE</td></tr>
+<tr class="desserte"><td>51201</td><td>51204</td><td>E5150</td><td>SRDRH</td><td>MIRAMAS → MARSEILLE VIA LA CÔTE BLEUE</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="PÉRIMÈTRE GESTIONNAIRE D’AVIGNON"><table aria-label="PÉRIMÈTRE GESTIONNAIRE D’AVIGNON"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-service"><tr class="service"><td>51200</td><td>51206</td><td>D5000</td><td>SFPRV</td><td>SERVICES FERROVIAIRES DE LA PROVENCE VAUCLUSIENNE</td></tr>
 <tr class="reference-trajet"><td>51206</td><td>51206</td><td>E5000</td><td>SRPRV</td><td>AVIGNON ↔ MIRAMAS ↔ MARSEILLE VIA CAVAILLON</td></tr>
 <tr class="desserte"><td>51206</td><td>51206</td><td>E5100</td><td>SRPRV</td><td>AVIGNON → MIRAMAS → MARSEILLE VIA CAVAILLON</td></tr>
 <tr class="desserte"><td>51206</td><td>51206</td><td>E5150</td><td>SRPRV</td><td>MARSEILLE → MIRAMAS → AVIGNON VIA CAVAILLON</td></tr>
 <tr class="reference-trajet"><td>51206</td><td>51207</td><td>E5000</td><td>SRPRV</td><td>AVIGNON ↔ SORGUES-CDP ↔ CARPENTRAS</td></tr>
 <tr class="desserte"><td>51206</td><td>51207</td><td>E5100</td><td>SRPRV</td><td>AVIGNON → SORGUES-CDP → CARPENTRAS</td></tr>
-<tr class="desserte"><td>51206</td><td>51207</td><td>E5150</td><td>SRPRV</td><td>CARPENTRAS → SORGUES-CDP → AVIGNON</td></tr></tbody><tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody><tbody class="bloc-service"><tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr><tr class="service"><td>51200</td><td>51208</td><td>D5000</td><td>SFGFL</td><td>SERVICES FERROVIAIRES DU GOLFE DU LION</td></tr>
+<tr class="desserte"><td>51206</td><td>51207</td><td>E5150</td><td>SRPRV</td><td>CARPENTRAS → SORGUES-CDP → AVIGNON</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="PÉRIMÈTRE GESTIONNAIRE D’AVIGNON"><table aria-label="PÉRIMÈTRE GESTIONNAIRE D’AVIGNON"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-service"><tr class="service"><td>51200</td><td>51208</td><td>D5000</td><td>SFGFL</td><td>SERVICES FERROVIAIRES DU GOLFE DU LION</td></tr>
 <tr class="reference-trajet"><td>51208</td><td>51208</td><td>E5000</td><td>SRGFL</td><td>AVIGNON ↔ MONTPELLIER-SAINT-ROCH ↔ NARBONNE</td></tr>
 <tr class="desserte"><td>51208</td><td>51208</td><td>E5100</td><td>SRGFL</td><td>AVIGNON → MONTPELLIER-SAINT-ROCH → NARBONNE</td></tr>
 <tr class="desserte"><td>51208</td><td>51208</td><td>E5150</td><td>SRGFL</td><td>NARBONNE → MONTPELLIER-SAINT-ROCH → AVIGNON</td></tr>
@@ -174,7 +182,8 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 <tr class="desserte"><td>51221</td><td>51221</td><td>E5100</td><td>SRCVG</td><td>NÎMES-CENTRE → ALÈS → GÉNOLHAC</td></tr>
 <tr class="desserte"><td>51221</td><td>51221</td><td>E5150</td><td>SRCVG</td><td>GÉNOLHAC → ALÈS → NÎMES-CENTRE</td></tr>
 <tr class="desserte"><td>51221</td><td>51221</td><td>E5600</td><td>SRCVG</td><td>NÎMES-CENTRE → FONS-SAINT-MAMERT → ALÈS</td></tr>
-<tr class="desserte"><td>51221</td><td>51221</td><td>E5650</td><td>SRCVG</td><td>ALÈS → FONS-SAINT-MAMERT → NÎMES-CENTRE</td></tr></tbody><tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody><tbody class="bloc-service"><tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr><tr class="service"><td>51220</td><td>51222</td><td>D5000</td><td>SFLCM</td><td>SERVICES FERROVIAIRES DU LANGUEDOC ET DE LA CAMARGUE</td></tr>
+<tr class="desserte"><td>51221</td><td>51221</td><td>E5650</td><td>SRCVG</td><td>ALÈS → FONS-SAINT-MAMERT → NÎMES-CENTRE</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="PÉRIMÈTRE LOCAL DE NÎMES"><table aria-label="PÉRIMÈTRE LOCAL DE NÎMES"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-service"><tr class="service"><td>51220</td><td>51222</td><td>D5000</td><td>SFLCM</td><td>SERVICES FERROVIAIRES DU LANGUEDOC ET DE LA CAMARGUE</td></tr>
 <tr class="reference-trajet"><td>51222</td><td>51222</td><td>E5000</td><td>SRLCM</td><td>NÎMES-CENTRE ↔ VAUVERT ↔ LE GRAU-DU-ROI</td></tr>
 <tr class="desserte"><td>51222</td><td>51222</td><td>E5100</td><td>SRLCM</td><td>NÎMES-CENTRE → VAUVERT → LE GRAU-DU-ROI</td></tr>
 <tr class="desserte"><td>51222</td><td>51222</td><td>E5150</td><td>SRLCM</td><td>LE GRAU-DU-ROI → VAUVERT → NÎMES-CENTRE</td></tr>
@@ -203,7 +212,8 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 <tr class="desserte"><td>51236</td><td>51237</td><td>E5750</td><td>SRLRC</td><td>PORTBOU → ELNE → PERPIGNAN</td></tr>
 <tr class="reference-trajet"><td>51236</td><td>51238</td><td>E5000</td><td>SRLRC</td><td>MONTPELLIER-SAINT-ROCH ↔ SÈTE ↔ NARBONNE</td></tr>
 <tr class="desserte"><td>51236</td><td>51238</td><td>E5100</td><td>SRLRC</td><td>MONTPELLIER-SAINT-ROCH → SÈTE → NARBONNE</td></tr>
-<tr class="desserte"><td>51236</td><td>51238</td><td>E5150</td><td>SRLRC</td><td>NARBONNE → SÈTE → MONTPELLIER-SAINT-ROCH</td></tr></tbody><tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody><tbody class="bloc-service"><tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr><tr class="service"><td>51235</td><td>51241</td><td>D5000</td><td>SFAPO</td><td>SERVICES FERROVIAIRES DE L’AUDE ET DES PYRÉNÉES-ORIENTALES</td></tr>
+<tr class="desserte"><td>51236</td><td>51238</td><td>E5150</td><td>SRLRC</td><td>NARBONNE → SÈTE → MONTPELLIER-SAINT-ROCH</td></tr></tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="PÉRIMÈTRE LOCAL DE NARBONNE"><table aria-label="PÉRIMÈTRE LOCAL DE NARBONNE"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-service"><tr class="service"><td>51235</td><td>51241</td><td>D5000</td><td>SFAPO</td><td>SERVICES FERROVIAIRES DE L’AUDE ET DES PYRÉNÉES-ORIENTALES</td></tr>
 <tr class="reference-trajet"><td>51241</td><td>51241</td><td>E5000</td><td>SRAPO</td><td>NARBONNE ↔ CARCASSONNE ↔ TOULOUSE</td></tr>
 <tr class="desserte"><td>51241</td><td>51241</td><td>E5100</td><td>SRAPO</td><td>NARBONNE → CARCASSONNE → TOULOUSE</td></tr>
 <tr class="desserte"><td>51241</td><td>51241</td><td>E5150</td><td>SRAPO</td><td>TOULOUSE → CARCASSONNE → NARBONNE</td></tr>

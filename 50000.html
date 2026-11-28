@@ -124,6 +124,12 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 .etat-nomenclature{font-size:13px;line-height:1.6;margin:12px 0 24px}
 @media screen and (max-width:767px){.navigation{column-gap:8px;row-gap:8px}.navigation a{padding:8px 12px}.navigation-separator{height:24px}.detail-fiche tbody.bloc-service{margin-top:10px}.detail-fiche h2{font-size:14px}.detail-fiche .service td:last-child,.detail-fiche .reference-trajet td:last-child{white-space:normal}}
 @media print{.detail-fiche{margin:0 0 15px}.detail-fiche h2{break-after:avoid}}
+
+/* Tableaux indépendants : espace blanc et contours distincts */
+.table-wrap + .table-wrap{margin-top:18px}
+.table-wrap table{border:1px solid var(--bleu)}
+.table-wrap tbody.bloc-secteur,.table-wrap tbody.bloc-service{border:0;margin-top:0}
+@media print{.table-wrap + .table-wrap{margin-top:10px}}
 </style>
 </head>
 <body>
@@ -139,16 +145,11 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 <p>Pour toute question, nous vous invitons à nous contacter à l’adresse <a href="mailto:contact@letrainduraslebol.fr">contact@letrainduraslebol.fr</a>, en joignant le lien de cette nomenclature.</p>
 </aside>
 <section class="fiche" aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST">
-<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST">
-<table aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST">
-<colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup>
-<thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead>
-<tbody class="bloc-regroupement">
+<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST"><table aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-regroupement">
 <tr class="regroupement ligne-navigation"><td>50000</td><td>51000</td><td>A5000</td><td>RMSUE</td><td><a href="50000-51000-A5000-RMSUE.html">REGROUPEMENT DES MOBILITÉS DU SUD-EST</a></td></tr>
-</tbody>
-<tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody>
-<tbody class="bloc-secteur">
-<tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr>
+</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST"><table aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-secteur">
+
 <tr class="gestionnaire ligne-navigation"><td>51000</td><td>51100</td><td>B5100</td><td>SGVRP</td><td><a href="51000-51100-B5100-SGVRP.html">SECTEUR GESTIONNAIRE DE LA VALLÉE DU RHÔNE ET DES PRÉALPES</a></td></tr>
 <tr class="perimetre ligne-navigation"><td>51100</td><td>51100</td><td>C5100</td><td>PGLYN</td><td><a href="51100-51100-C5100-PGLYN.html">PÉRIMÈTRE GESTIONNAIRE DE LYON</a></td></tr>
 <tr class="local ligne-navigation"><td>51100</td><td>51120</td><td>C5100</td><td>PLGBL</td><td><a href="51100-51120-C5100-PLGBL.html">PÉRIMÈTRE LOCAL DE GRENOBLE</a></td></tr>
@@ -157,10 +158,9 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 <tr class="perimetre ligne-navigation"><td>52100</td><td>52100</td><td>C5200</td><td>PCACY</td><td><a href="52100-52100-C5200-PCACY.html">PÉRIMÈTRE COORDINATEUR D’ANNECY</a></td></tr>
 <tr class="local ligne-navigation"><td>52100</td><td>52120</td><td>C5200</td><td>PLCHY</td><td><a href="52100-52120-C5200-PLCHY.html">PÉRIMÈTRE LOCAL DE CHAMBÉRY</a></td></tr>
 <tr class="local ligne-navigation"><td>52100</td><td>52135</td><td>C5200</td><td>PLASS</td><td><a href="52100-52135-C5200-PLASS.html">PÉRIMÈTRE LOCAL D’ANNEMASSE</a></td></tr>
-</tbody>
-<tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody>
-<tbody class="bloc-secteur">
-<tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr>
+</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST"><table aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-secteur">
+
 <tr class="gestionnaire ligne-navigation"><td>51000</td><td>51200</td><td>B5100</td><td>SGRML</td><td><a href="51000-51200-B5100-SGRML.html">SECTEUR GESTIONNAIRE DU RHÔNE MÉDITERRANÉEN ET DU LANGUEDOC</a></td></tr>
 <tr class="perimetre ligne-navigation"><td>51200</td><td>51200</td><td>C5100</td><td>PGAVG</td><td><a href="51200-51200-C5100-PGAVG.html">PÉRIMÈTRE GESTIONNAIRE D’AVIGNON</a></td></tr>
 <tr class="local ligne-navigation"><td>51200</td><td>51220</td><td>C5100</td><td>PLNMS</td><td><a href="51200-51220-C5100-PLNMS.html">PÉRIMÈTRE LOCAL DE NÎMES</a></td></tr>
@@ -169,10 +169,9 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 <tr class="perimetre ligne-navigation"><td>52200</td><td>52200</td><td>C5200</td><td>PCTLN</td><td><a href="52200-52200-C5200-PCTLN.html">PÉRIMÈTRE COORDINATEUR DE TOULON</a></td></tr>
 <tr class="local ligne-navigation"><td>52200</td><td>52220</td><td>C5200</td><td>PLNCE</td><td><a href="52200-52220-C5200-PLNCE.html">PÉRIMÈTRE LOCAL DE NICE</a></td></tr>
 <tr class="local ligne-navigation"><td>52200</td><td>52235</td><td>C5200</td><td>PLGAP</td><td><a href="52200-52235-C5200-PLGAP.html">PÉRIMÈTRE LOCAL DE GAP</a></td></tr>
-</tbody>
-<tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody>
-<tbody class="bloc-secteur">
-<tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr>
+</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST"><table aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-secteur">
+
 <tr class="gestionnaire ligne-navigation"><td>51000</td><td>51300</td><td>B5100</td><td>SGMAL</td><td><a href="51000-51300-B5100-SGMAL.html">SECTEUR GESTIONNAIRE DES MASSIFS AUVERGNATS ET LOZÉRIENS</a></td></tr>
 <tr class="perimetre ligne-navigation"><td>51300</td><td>51300</td><td>C5100</td><td>PGCLF</td><td><a href="51300-51300-C5100-PGCLF.html">PÉRIMÈTRE GESTIONNAIRE DE CLERMONT-FERRAND</a></td></tr>
 <tr class="local ligne-navigation"><td>51300</td><td>51320</td><td>C5100</td><td>PLMLC</td><td><a href="51300-51320-C5100-PLMLC.html">PÉRIMÈTRE LOCAL DE MONTLUÇON</a></td></tr>
@@ -181,28 +180,21 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 <tr class="perimetre ligne-navigation"><td>52300</td><td>52300</td><td>C5200</td><td>PCDJN</td><td><a href="52300-52300-C5200-PCDJN.html">PÉRIMÈTRE COORDINATEUR DE DIJON</a></td></tr>
 <tr class="local ligne-navigation"><td>52300</td><td>52320</td><td>C5200</td><td>PLNVS</td><td><a href="52300-52320-C5200-PLNVS.html">PÉRIMÈTRE LOCAL DE NEVERS</a></td></tr>
 <tr class="local ligne-navigation"><td>52300</td><td>52335</td><td>C5200</td><td>PLLRM</td><td><a href="52300-52335-C5200-PLLRM.html">PÉRIMÈTRE LOCAL DE LAROCHE-MIGENNES</a></td></tr>
-</tbody>
-<tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody>
-<tbody class="bloc-secteur">
-<tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr>
+</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST"><table aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-secteur">
+
 <tr class="gestionnaire ligne-navigation"><td>51000</td><td>51400</td><td>B5100</td><td>SGJTB</td><td><a href="51000-51400-B5100-SGJTB.html">SECTEUR GESTIONNAIRE DU JURA ET DE LA TROUÉE DE BELFORT</a></td></tr>
 <tr class="perimetre ligne-navigation"><td>51400</td><td>51400</td><td>C5100</td><td>PGBSN</td><td><a href="51400-51400-C5100-PGBSN.html">PÉRIMÈTRE GESTIONNAIRE DE BESANÇON</a></td></tr>
 <tr class="local ligne-navigation"><td>51400</td><td>51420</td><td>C5100</td><td>PLBFT</td><td><a href="51400-51420-C5100-PLBFT.html">PÉRIMÈTRE LOCAL DE BELFORT</a></td></tr>
 <tr class="local ligne-navigation"><td>51400</td><td>51435</td><td>C5100</td><td>PLFSN</td><td><a href="51400-51435-C5100-PLFSN.html">PÉRIMÈTRE LOCAL DE FRASNE</a></td></tr>
-</tbody></table>
-</div>
+</tbody></table></div>
 </section>
 <section class="fiche" aria-label="REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST">
-<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST">
-<table aria-label="REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST">
-<colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup>
-<thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead>
-<tbody class="bloc-regroupement">
+<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST"><table aria-label="REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-regroupement">
 <tr class="regroupement ligne-navigation"><td>50000</td><td>51500</td><td>A5000</td><td>RMGRO</td><td><a href="50000-51500-A5000-RMGRO.html">REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST</a></td></tr>
-</tbody>
-<tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody>
-<tbody class="bloc-secteur">
-<tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr>
+</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST"><table aria-label="REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-secteur">
+
 <tr class="gestionnaire ligne-navigation"><td>51500</td><td>51600</td><td>B5100</td><td>SGBGP</td><td><a href="51500-51600-B5100-SGBGP.html">SECTEUR GESTIONNAIRE DU BASSIN GARONNAIS ET DES PYRÉNÉES</a></td></tr>
 <tr class="perimetre ligne-navigation"><td>51600</td><td>51600</td><td>C5100</td><td>PGTLS</td><td><a href="51600-51600-C5100-PGTLS.html">PÉRIMÈTRE GESTIONNAIRE DE TOULOUSE</a></td></tr>
 <tr class="local ligne-navigation"><td>51600</td><td>51620</td><td>C5100</td><td>PLDAX</td><td><a href="51600-51620-C5100-PLDAX.html">PÉRIMÈTRE LOCAL DE DAX</a></td></tr>
@@ -211,10 +203,9 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 <tr class="perimetre ligne-navigation"><td>52600</td><td>52600</td><td>C5200</td><td>PCLMG</td><td><a href="52600-52600-C5200-PCLMG.html">PÉRIMÈTRE COORDINATEUR DE LIMOGES</a></td></tr>
 <tr class="local ligne-navigation"><td>52600</td><td>52620</td><td>C5200</td><td>PLBLG</td><td><a href="52600-52620-C5200-PLBLG.html">PÉRIMÈTRE LOCAL DE BRIVE-LA-GAILLARDE</a></td></tr>
 <tr class="local ligne-navigation"><td>52600</td><td>52635</td><td>C5200</td><td>PLPGX</td><td><a href="52600-52635-C5200-PLPGX.html">PÉRIMÈTRE LOCAL DE PÉRIGUEUX</a></td></tr>
-</tbody>
-<tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody>
-<tbody class="bloc-secteur">
-<tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr>
+</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST"><table aria-label="REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-secteur">
+
 <tr class="gestionnaire ligne-navigation"><td>51500</td><td>51700</td><td>B5100</td><td>SGLAP</td><td><a href="51500-51700-B5100-SGLAP.html">SECTEUR GESTIONNAIRE DU LITTORAL ATLANTIQUE ET DU POITOU</a></td></tr>
 <tr class="perimetre ligne-navigation"><td>51700</td><td>51700</td><td>C5100</td><td>PGBDX</td><td><a href="51700-51700-C5100-PGBDX.html">PÉRIMÈTRE GESTIONNAIRE DE BORDEAUX</a></td></tr>
 <tr class="local ligne-navigation"><td>51700</td><td>51720</td><td>C5100</td><td>PLPTS</td><td><a href="51700-51720-C5100-PLPTS.html">PÉRIMÈTRE LOCAL DE POITIERS</a></td></tr>
@@ -223,10 +214,9 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 <tr class="perimetre ligne-navigation"><td>52700</td><td>52700</td><td>C5200</td><td>PCTRS</td><td><a href="52700-52700-C5200-PCTRS.html">PÉRIMÈTRE COORDINATEUR DE TOURS</a></td></tr>
 <tr class="local ligne-navigation"><td>52700</td><td>52720</td><td>C5200</td><td>PLOLS</td><td><a href="52700-52720-C5200-PLOLS.html">PÉRIMÈTRE LOCAL D’ORLÉANS</a></td></tr>
 <tr class="local ligne-navigation"><td>52700</td><td>52735</td><td>C5200</td><td>PLCHS</td><td><a href="52700-52735-C5200-PLCHS.html">PÉRIMÈTRE LOCAL DE CHARTRES</a></td></tr>
-</tbody>
-<tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody>
-<tbody class="bloc-secteur">
-<tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr>
+</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST"><table aria-label="REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-secteur">
+
 <tr class="gestionnaire ligne-navigation"><td>51500</td><td>51800</td><td>B5100</td><td>SGLBA</td><td><a href="51500-51800-B5100-SGLBA.html">SECTEUR GESTIONNAIRE DES LITTORAUX BRETONS ET D’ARMORIQUE</a></td></tr>
 <tr class="perimetre ligne-navigation"><td>51800</td><td>51800</td><td>C5100</td><td>PGRNS</td><td><a href="51800-51800-C5100-PGRNS.html">PÉRIMÈTRE GESTIONNAIRE DE RENNES</a></td></tr>
 <tr class="local ligne-navigation"><td>51800</td><td>51820</td><td>C5100</td><td>PLBST</td><td><a href="51800-51820-C5100-PLBST.html">PÉRIMÈTRE LOCAL DE BREST</a></td></tr>
@@ -235,28 +225,21 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 <tr class="perimetre ligne-navigation"><td>52800</td><td>52800</td><td>C5200</td><td>PCNTS</td><td><a href="52800-52800-C5200-PCNTS.html">PÉRIMÈTRE COORDINATEUR DE NANTES</a></td></tr>
 <tr class="local ligne-navigation"><td>52800</td><td>52820</td><td>C5200</td><td>PLLMS</td><td><a href="52800-52820-C5200-PLLMS.html">PÉRIMÈTRE LOCAL DU MANS</a></td></tr>
 <tr class="local ligne-navigation"><td>52800</td><td>52835</td><td>C5200</td><td>PLAGS</td><td><a href="52800-52835-C5200-PLAGS.html">PÉRIMÈTRE LOCAL D’ANGERS</a></td></tr>
-</tbody>
-<tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody>
-<tbody class="bloc-secteur">
-<tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr>
+</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST"><table aria-label="REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-secteur">
+
 <tr class="gestionnaire ligne-navigation"><td>51500</td><td>51900</td><td>B5100</td><td>SGCNS</td><td><a href="51500-51900-B5100-SGCNS.html">SECTEUR GESTIONNAIRE DES CÔTES NORMANDES ET DE LA SEINE</a></td></tr>
 <tr class="perimetre ligne-navigation"><td>51900</td><td>51900</td><td>C5100</td><td>PGCEN</td><td><a href="51900-51900-C5100-PGCEN.html">PÉRIMÈTRE GESTIONNAIRE DE CAEN</a></td></tr>
 <tr class="local ligne-navigation"><td>51900</td><td>51920</td><td>C5100</td><td>PLREN</td><td><a href="51900-51920-C5100-PLREN.html">PÉRIMÈTRE LOCAL DE ROUEN</a></td></tr>
 <tr class="local ligne-navigation"><td>51900</td><td>51935</td><td>C5100</td><td>PLLHV</td><td><a href="51900-51935-C5100-PLLHV.html">PÉRIMÈTRE LOCAL DU HAVRE</a></td></tr>
-</tbody></table>
-</div>
+</tbody></table></div>
 </section>
 <section class="fiche" aria-label="REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST">
-<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST">
-<table aria-label="REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST">
-<colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup>
-<thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead>
-<tbody class="bloc-regroupement">
+<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST"><table aria-label="REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-regroupement">
 <tr class="regroupement ligne-navigation"><td>50000</td><td>53000</td><td>A5000</td><td>RMNGE</td><td><a href="50000-53000-A5000-RMNGE.html">REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST</a></td></tr>
-</tbody>
-<tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody>
-<tbody class="bloc-secteur">
-<tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr>
+</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST"><table aria-label="REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-secteur">
+
 <tr class="gestionnaire ligne-navigation"><td>53000</td><td>53100</td><td>B5300</td><td>SGFLH</td><td><a href="53000-53100-B5300-SGFLH.html">SECTEUR GESTIONNAIRE DES FLANDRES ET DU HAINAUT</a></td></tr>
 <tr class="perimetre ligne-navigation"><td>53100</td><td>53100</td><td>C5300</td><td>PGLLE</td><td><a href="53100-53100-C5300-PGLLE.html">PÉRIMÈTRE GESTIONNAIRE DE LILLE</a></td></tr>
 <tr class="local ligne-navigation"><td>53100</td><td>53120</td><td>C5300</td><td>PLVLC</td><td><a href="53100-53120-C5300-PLVLC.html">PÉRIMÈTRE LOCAL DE VALENCIENNES</a></td></tr>
@@ -265,10 +248,9 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 <tr class="perimetre ligne-navigation"><td>54100</td><td>54100</td><td>C5400</td><td>PCAMN</td><td><a href="54100-54100-C5400-PCAMN.html">PÉRIMÈTRE COORDINATEUR D’AMIENS</a></td></tr>
 <tr class="local ligne-navigation"><td>54100</td><td>54120</td><td>C5400</td><td>PLCLS</td><td><a href="54100-54120-C5400-PLCLS.html">PÉRIMÈTRE LOCAL DE CALAIS</a></td></tr>
 <tr class="local ligne-navigation"><td>54100</td><td>54135</td><td>C5400</td><td>PLBVS</td><td><a href="54100-54135-C5400-PLBVS.html">PÉRIMÈTRE LOCAL DE BEAUVAIS</a></td></tr>
-</tbody>
-<tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody>
-<tbody class="bloc-secteur">
-<tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr>
+</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST"><table aria-label="REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-secteur">
+
 <tr class="gestionnaire ligne-navigation"><td>53000</td><td>53200</td><td>B5300</td><td>SGPCA</td><td><a href="53000-53200-B5300-SGPCA.html">SECTEUR GESTIONNAIRE DES PAYS CHAMPENOIS ET ARDENNAIS</a></td></tr>
 <tr class="perimetre ligne-navigation"><td>53200</td><td>53200</td><td>C5300</td><td>PGRMS</td><td><a href="53200-53200-C5300-PGRMS.html">PÉRIMÈTRE GESTIONNAIRE DE REIMS</a></td></tr>
 <tr class="local ligne-navigation"><td>53200</td><td>53220</td><td>C5300</td><td>PLCMZ</td><td><a href="53200-53220-C5300-PLCMZ.html">PÉRIMÈTRE LOCAL DE CHARLEVILLE-MÉZIÈRES</a></td></tr>
@@ -277,16 +259,14 @@ tr.ligne-navigation a:focus-visible{outline:2px solid currentColor;outline-offse
 <tr class="perimetre ligne-navigation"><td>54200</td><td>54200</td><td>C5400</td><td>PCMTZ</td><td><a href="54200-54200-C5400-PCMTZ.html">PÉRIMÈTRE COORDINATEUR DE METZ</a></td></tr>
 <tr class="local ligne-navigation"><td>54200</td><td>54220</td><td>C5400</td><td>PLNCY</td><td><a href="54200-54220-C5400-PLNCY.html">PÉRIMÈTRE LOCAL DE NANCY</a></td></tr>
 <tr class="local ligne-navigation"><td>54200</td><td>54235</td><td>C5400</td><td>PLEPL</td><td><a href="54200-54235-C5400-PLEPL.html">PÉRIMÈTRE LOCAL D’ÉPINAL</a></td></tr>
-</tbody>
-<tbody class="separation-secteur" aria-hidden="true"><tr><td colspan="5"></td></tr></tbody>
-<tbody class="bloc-secteur">
-<tr class="entete-secteur"><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr>
+</tbody></table></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST"><table aria-label="REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST"><colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody class="bloc-secteur">
+
 <tr class="gestionnaire ligne-navigation"><td>53000</td><td>53300</td><td>B5300</td><td>SGPAR</td><td><a href="53000-53300-B5300-SGPAR.html">SECTEUR GESTIONNAIRE DES PAYS ALSACIENS ET RHÉNANS</a></td></tr>
 <tr class="perimetre ligne-navigation"><td>53300</td><td>53300</td><td>C5300</td><td>PGSBG</td><td><a href="53300-53300-C5300-PGSBG.html">PÉRIMÈTRE GESTIONNAIRE DE STRASBOURG</a></td></tr>
 <tr class="local ligne-navigation"><td>53300</td><td>53320</td><td>C5300</td><td>PLMHS</td><td><a href="53300-53320-C5300-PLMHS.html">PÉRIMÈTRE LOCAL DE MULHOUSE</a></td></tr>
 <tr class="local ligne-navigation"><td>53300</td><td>53335</td><td>C5300</td><td>PLCLM</td><td><a href="53300-53335-C5300-PLCLM.html">PÉRIMÈTRE LOCAL DE COLMAR</a></td></tr>
-</tbody></table>
-</div>
+</tbody></table></div>
 </section>
 <footer><p>Ce document n’a aucune vocation à servir de référentiel de gestion ou d’application en matière d’exploitation ferroviaire.</p><p>Si vous avez une question sur ce document, contactez-nous à : <a href="mailto:contact@letrainduraslebol.fr">contact@letrainduraslebol.fr</a> et joignez ce document.</p></footer>
 </main>
