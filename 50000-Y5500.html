@@ -11,7 +11,7 @@
 :root{--bleu:#002B59;--jaune:#FFCD3C;--blanc:#FFFFFF}
 *{box-sizing:border-box}
 body{margin:0;background:var(--blanc);color:var(--bleu);font-family:"Poppins",Arial,sans-serif}
-main{width:min(1120px,calc(100% - 32px));margin:36px auto 44px}
+main{width:min(800px,calc(100% - 32px));margin:36px auto 44px}
 h1{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.2;margin:0 0 8px;font-weight:700}
 header{border-bottom:4px solid var(--jaune);padding-bottom:12px;margin-bottom:22px}
 .reference,.version{font-size:.75rem;letter-spacing:.045em;font-weight:600}
@@ -20,8 +20,8 @@ header{border-bottom:4px solid var(--jaune);padding-bottom:12px;margin-bottom:22
 .version{margin:0 0 9px}
 .table-wrap{overflow-x:auto}
 .table-wrap:focus-visible{outline:2px solid var(--bleu);outline-offset:3px}
-table{border-collapse:collapse;table-layout:fixed;width:100%;min-width:1000px;font-size:12px;line-height:1.4}
-col.origine,col.code,col.ordre,col.appel{width:88px}
+table{border-collapse:collapse;table-layout:auto;width:100%;font-size:12px;line-height:1.4}
+col.origine,col.code,col.ordre,col.appel{width:65px}
 col.designation{width:auto}
 th,td{padding:7px 6px;text-align:center;vertical-align:middle;white-space:nowrap}
 th:last-child,td:last-child{text-align:left;padding-left:8px}
@@ -36,7 +36,7 @@ tbody td:nth-child(4){font-weight:700}
 footer{border-top:1px solid var(--bleu);padding-top:12px;font-size:11px;line-height:1.5}
 footer p{margin:0 0 5px}
 a{color:var(--bleu)}
-@media print{@page{size:A4;margin:1cm}main{width:19cm;margin:0}header{margin-bottom:9px;padding-bottom:6px}h1{font-size:16pt}.fiche{break-after:page;margin:0}.fiche:last-of-type{break-after:auto}.table-wrap{overflow:visible}table{width:19cm;min-width:0;font-size:7.5pt;line-height:1.25}col.origine,col.code,col.ordre,col.appel{width:1.75cm}col.designation{width:12cm}thead{font-size:7.5pt}th,td{padding:3px 4px}th:last-child,td:last-child{padding-left:6px}tr{break-inside:avoid}thead{display:table-header-group}footer{margin-top:10px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{@page{size:A4;margin:1cm}main{width:19cm;margin:0}header{margin-bottom:9px;padding-bottom:6px}h1{font-size:16pt}.fiche{break-after:page;margin:0}.fiche:last-of-type{break-after:auto}.table-wrap{overflow:visible}table{table-layout:fixed;width:19cm;min-width:0;font-size:7.5pt;line-height:1.25}col.origine,col.code,col.ordre,col.appel{width:1.75cm}col.designation{width:12cm}thead{font-size:7.5pt}th,td{padding:3px 4px}th:last-child,td:last-child{padding-left:6px}tr{break-inside:avoid}thead{display:table-header-group}footer{margin-top:10px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
