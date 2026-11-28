@@ -64,11 +64,18 @@ a{color:var(--bleu)}
 .avertissement p:last-child{margin-bottom:0}
 @media screen and (max-width:767px){.avertissement{padding:12px 14px;margin-bottom:20px}}
 @media print{.avertissement{break-inside:avoid}}
+
+.navigation{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.navigation a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 20px;border:2px solid var(--bleu);border-radius:4px;background:var(--bleu);color:var(--jaune);font-size:12px;line-height:1.4;font-weight:600;letter-spacing:.045em;text-decoration:none;transition:background-color .15s,color .15s}
+.navigation a[aria-current="page"],.navigation a:hover{background:var(--jaune);color:var(--bleu)}
+.navigation a:focus-visible{outline:2px solid var(--bleu);outline-offset:3px}
+@media screen and (max-width:767px){.navigation{gap:6px;margin-bottom:12px}.navigation a{min-height:44px;padding:9px 15px}}
+@media print{.navigation{gap:10px;margin:0 0 8px}.navigation a{min-height:0;padding:0;border:0;background:transparent!important;color:var(--bleu)!important;font-size:.75rem;text-decoration:none}}
 </style>
 </head>
 <body>
 <main>
-<header><p class="reference"><a href="https://50000.letrainduraslebol.fr/">ACCUEIL</a></p><h1>NOMENCLATURE DES SECTEURS ET DES PÉRIMÈTRES</h1></header>
+<header><nav class="navigation" aria-label="Navigation dans la nomenclature"><a href="https://50000.letrainduraslebol.fr/">ACCUEIL</a><a href="https://50000.letrainduraslebol.fr/50000.html" aria-current="page">50000</a></nav><h1>NOMENCLATURE DES SECTEURS ET DES PÉRIMÈTRES</h1></header>
 <aside class="avertissement" aria-labelledby="avertissement-titre">
 <h2 id="avertissement-titre">PRÉCISIONS ET AVERTISSEMENT</h2>
 <p>Cette nomenclature concerne exclusivement notre fonctionnement, notre organisation géographique et nos méthodes de travail.</p>
