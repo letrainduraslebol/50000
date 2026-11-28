@@ -1,7 +1,37 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>50000 – Brouillon de nomenclature</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><style>
-:root{--bleu:#002B59;--jaune:#FFCD3C;--blanc:#FFFFFF;--rouge:#EE0000}*{box-sizing:border-box}body{margin:0;background:var(--blanc);color:var(--bleu);font-family:Poppins,Arial,sans-serif;font-size:13px;line-height:1.5}main{width:min(1100px,calc(100% - 32px));margin:30px auto 44px}nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px;background:var(--bleu);margin-bottom:16px}nav a,nav span.actif{display:inline-flex;padding:9px 17px;border:2px solid var(--blanc);border-radius:4px;color:var(--jaune);font-weight:600;text-decoration:none}nav span.actif{background:var(--jaune);color:var(--bleu);border-color:var(--jaune)}nav i{height:26px;width:1px;background:var(--blanc)}h1{font-size:26px;line-height:1.3;margin:0 0 12px;border-bottom:4px solid var(--jaune);padding-bottom:12px}h2.groupe{background:var(--bleu);color:var(--jaune);font-size:17px;padding:12px;margin:32px 0 16px}h3{font-size:15px;margin:20px 0 12px}h4{font-size:14px;margin:0 0 9px}section{margin:0 0 28px;scroll-margin-top:12px}.note{border:2px solid var(--bleu);padding:14px 16px;margin:0 0 24px}.note p{margin:0 0 8px}.note p:last-child{margin-bottom:0}.rouge{color:var(--rouge)!important;font-weight:700}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;border:1px solid var(--bleu);font-size:12px;line-height:1.4;table-layout:auto}col{width:76px}col.designation{width:auto}th,td{padding:7px 6px;text-align:center;vertical-align:middle;white-space:nowrap}th:last-child,td:last-child{text-align:left;padding-left:8px;white-space:normal;overflow-wrap:break-word}thead{background:var(--jaune);color:var(--bleu)}tbody tr{border-bottom:1px solid var(--bleu)}tbody td:nth-child(4){font-weight:700}.regroupement,.gestionnaire,.coordinateur{background:var(--bleu);font-weight:700}.regroupement,.gestionnaire{color:var(--jaune)}.coordinateur{color:var(--blanc)}.regroupement td{font-size:14px}.perimetre,.reference{font-weight:700}.service{font-weight:700;background:var(--bleu);color:var(--blanc);border-top:5px solid var(--blanc)}.service td.rouge{background:var(--blanc);border:1px solid var(--bleu)}.reference{border-top:2px solid var(--bleu)}.arbitrage{margin-top:32px}.arbitrage li{margin:0 0 8px}a{color:var(--bleu)}footer{border-top:1px solid var(--bleu);padding-top:12px;overflow-wrap:anywhere}
-@media screen and (max-width:767px){main{width:calc(100% - 24px);margin:20px auto 30px}h1{font-size:20px}nav{gap:7px;padding:10px}nav a,nav span.actif{padding:8px 12px}.table-wrap{overflow:visible}table,thead,tbody{display:block;width:100%}colgroup{display:none}tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}th,td{display:block;min-width:0;padding:7px 3px 3px}th{font-size:11px}th:last-child,td:last-child{grid-column:1/-1;padding:4px 10px 9px}.regroupement td{font-size:13px}}
-@media print{@page{size:A4;margin:1cm}main{width:19cm;margin:0}nav{display:none}table{font-size:7.5pt}th,td{padding:3px 4px}tr{break-inside:avoid}thead{display:table-header-group}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+:root{--bleu:#002B59;--jaune:#FFCD3C;--blanc:#FFFFFF;--rouge:#EE0000}
+*{box-sizing:border-box}
+body{margin:0;background:var(--blanc);color:var(--bleu);font-family:Poppins,Arial,sans-serif;font-size:12px;line-height:1.45}
+main{width:min(1100px,calc(100% - 32px));margin:22px auto 36px}
+a{color:inherit}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px;font-size:12px;font-weight:600}
+nav i{width:1px;height:12px;background:var(--bleu)}
+nav .actif{font-weight:700}
+h1{font-size:22px;line-height:1.3;margin:0 0 12px}
+.note{margin:0 0 18px;font-size:12px;line-height:1.55}
+.note p{margin:0 0 5px}
+.note p:last-child{margin-bottom:0}
+h2.groupe,h3,h4{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+section{margin:0 0 16px;scroll-margin-top:12px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px;line-height:1.4;border:1px solid var(--bleu)}
+col{width:76px}col.designation{width:auto}
+th,td{padding:3px 6px;text-align:center;vertical-align:middle;white-space:nowrap}
+th:last-child,td:last-child{text-align:left;white-space:normal;overflow-wrap:break-word}
+thead{background:var(--jaune);color:var(--bleu)}
+tbody tr{border-bottom:1px solid #D9DFE5}
+tbody td:nth-child(4){font-weight:600}
+.regroupement,.gestionnaire,.coordinateur,.perimetre,.service,.reference{font-weight:700}
+.regroupement,.gestionnaire{background:var(--bleu);color:var(--jaune)}
+.coordinateur{background:var(--bleu);color:var(--blanc)}
+.perimetre,.service,.reference{border-top:1px solid var(--bleu)}
+.rouge{color:var(--rouge)!important;font-weight:700}
+.arbitrage{margin-top:24px}
+.arbitrage h2{font-size:15px}
+.arbitrage li{margin:0 0 5px}
+footer{border-top:1px solid var(--bleu);padding-top:10px;overflow-wrap:anywhere}
+@media screen and (max-width:767px){main{width:calc(100% - 24px);margin:16px auto 24px}h1{font-size:19px}.table-wrap{overflow:visible}table,thead,tbody{display:block;width:100%}colgroup{display:none}tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}th,td{display:block;min-width:0;padding:4px 2px 2px}th{font-size:11px}th:last-child,td:last-child{grid-column:1/-1;padding:3px 6px 6px}}
+@media print{@page{size:A4;margin:1cm}main{width:19cm;margin:0}nav{display:none}table{font-size:7.5pt}col{width:1.75cm}col.designation{width:auto}th,td{padding:2px 4px}tr{break-inside:avoid}thead{display:table-header-group}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body><main><nav aria-label="Navigation"><a href="/">ACCUEIL</a><i></i><a href="50000.html">50000</a><i></i><span class="actif">99555 – BROUILLON</span></nav><h1>BROUILLON – NOMENCLATURE APPROFONDIE</h1><div class="note"><p><strong>PREMIER JET – À CONTRÔLER</strong></p><p>Source : 45000 – Sauvegarde du 20261128-0455 (2) ; 50000 – Version corrigée. Reprise de Dijon jusqu’au dernier périmètre, sans modifier la nomenclature publiée. Les deux ensembles déjà nommés à Dijon sont conservés.</p><p>109 nouveaux ensembles, 301 références de trajet proposées, 42 périmètres. Les appels XXXXX et les désignations A NOMMER sont à compléter ; les appels SRXXX, SDXXX, SNXXX et STXXX sont provisoires. Les astérisques signalent un rattachement ou un sens à confirmer. Seuls les sens relevés sont détaillés ; l’équilibre, les catégories et l’ensemble des ordres restent à valider.</p><p>La détection des doublons est fondée sur les couples de gares normalisés, indépendamment du sens. Les parcours différents entre les mêmes gares et les recouvrements avec les services déjà codifiés nécessitent encore une vérification. Les relations sans code disponible ou sans rattachement confirmé sont à la fin.</p></div><h2 class="groupe">REGROUPEMENT DES MOBILITÉS DU SUD-EST</h2><h3>SECTEUR COORDINATEUR DES PLATEAUX BOURGUIGNONS ET DU MORVAN</h3><section id="PCDJN"><h4>PÉRIMÈTRE COORDINATEUR DE DIJON</h4><div class="table-wrap"><table aria-label="PÉRIMÈTRE COORDINATEUR DE DIJON"><colgroup><col><col><col><col><col class="designation"></colgroup><thead><tr><th scope="col">ORIGINE</th><th scope="col">CODE</th><th scope="col">ORDRE</th><th scope="col">APPEL</th><th scope="col">DÉSIGNATION</th></tr></thead><tbody><tr class="regroupement"><td>50000</td><td>51000</td><td>A5000</td><td>RMSUE</td><td>REGROUPEMENT DES MOBILITÉS DU SUD-EST</td></tr>
 <tr class="gestionnaire"><td>51000</td><td>51300</td><td>B5100</td><td>SGMAL</td><td>SECTEUR GESTIONNAIRE DES MASSIFS AUVERGNATS ET LOZÉRIENS</td></tr>
 <tr class="coordinateur"><td>51300</td><td>52300</td><td>B5200</td><td>SCPBM</td><td>SECTEUR COORDINATEUR DES PLATEAUX BOURGUIGNONS ET DU MORVAN</td></tr>
