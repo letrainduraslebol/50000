@@ -18,6 +18,9 @@ header{border-bottom:4px solid var(--jaune);padding-bottom:12px;margin-bottom:22
 .reference{margin:0 0 8px}
 .fiche{margin:0 0 32px}
 .version{margin:0 0 9px}
+.presentation{font-size:13px;line-height:1.65;margin:0}
+.version-generale{margin-bottom:22px}
+.fiche + .fiche{padding-top:27px}
 .table-wrap{overflow-x:auto}
 .table-wrap:focus-visible{outline:2px solid var(--bleu);outline-offset:3px}
 table{border-collapse:collapse;table-layout:auto;width:100%;font-size:12px;line-height:1.4}
@@ -44,6 +47,8 @@ a{color:var(--bleu)}
   header{margin-bottom:18px;padding-bottom:10px}
   .fiche{margin-bottom:26px}
   .version{font-size:11px;line-height:1.5;letter-spacing:0}
+  .version-generale{margin-bottom:18px}
+  .fiche + .fiche{padding-top:25.5px}
   .table-wrap{overflow-x:visible}
   table,thead,tbody{display:block;width:100%;min-width:0}
   table{font-size:12px;line-height:1.45}
@@ -63,12 +68,13 @@ a{color:var(--bleu)}
 .avertissement p{margin:0 0 10px}
 .avertissement p:last-child{margin-bottom:0}
 @media screen and (max-width:767px){.avertissement{padding:12px 14px;margin-bottom:20px}}
-@media print{.avertissement{break-inside:avoid}}
+@media print{.avertissement{break-inside:avoid}.fiche + .fiche{padding-top:0}.version-generale{margin-bottom:9px}}
 </style>
 </head>
 <body>
 <main>
-<header><p class="reference">50000-Y5500</p><h1>NOMENCLATURE DES SECTEURS ET DES PÉRIMÈTRES</h1></header>
+<header><p class="reference">50000-Y5500</p><h1>NOMENCLATURE DES SECTEURS ET DES PÉRIMÈTRES</h1><p class="presentation">Cette version ne reprend que les secteurs et périmètres. Le détail des services ferroviaires affectés à chaque périmètre sera communiqué vers le 7 décembre 2026 une fois le service annuel chargé.</p></header>
+<div class="version version-generale">VERSION DU 20261129-2125</div>
 <aside class="avertissement" aria-labelledby="avertissement-titre">
 <h2 id="avertissement-titre">PRÉCISIONS ET AVERTISSEMENT</h2>
 <p>Cette nomenclature concerne exclusivement notre fonctionnement, notre organisation géographique et nos méthodes de travail.</p>
@@ -79,7 +85,6 @@ a{color:var(--bleu)}
 <p>Pour toute question, nous vous invitons à nous contacter à l’adresse <a href="mailto:contact@letrainduraslebol.fr">contact@letrainduraslebol.fr</a>, en joignant le lien de cette nomenclature.</p>
 </aside>
 <section class="fiche" aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST">
-<div class="version">VERSION DU 20261128-0117 – PARTIE 1/3</div>
 <div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST">
 <table aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST">
 <colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup>
@@ -118,7 +123,6 @@ a{color:var(--bleu)}
 </div>
 </section>
 <section class="fiche" aria-label="REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST">
-<div class="version">VERSION DU 20261128-0117 – PARTIE 2/3</div>
 <div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST">
 <table aria-label="REGROUPEMENT DES MOBILITÉS DU GRAND-OUEST">
 <colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup>
@@ -157,7 +161,6 @@ a{color:var(--bleu)}
 </div>
 </section>
 <section class="fiche" aria-label="REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST">
-<div class="version">VERSION DU 20261128-0117 – PARTIE 3/3</div>
 <div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST">
 <table aria-label="REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST">
 <colgroup><col class="origine"><col class="code"><col class="ordre"><col class="appel"><col class="designation"></colgroup>
