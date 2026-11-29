@@ -1,59 +1,63 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>50000 – Inventaire intégral des trajets</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><style>body{font:13px/1.6 Poppins,Arial,sans-serif;color:#002B59;background:#fff;margin:0}main{max-width:920px;margin:24px auto;padding:0 14px}h1{font-size:21px}h2{font-size:15px;margin:0 0 4px;font-weight:700}p{margin:0}section{margin:0 0 20px;padding:0 0 12px;border-bottom:1px solid #D9DFE5;break-inside:avoid}.id{font-size:11px;color:#546579;overflow-wrap:anywhere}.per{margin:5px 0}.pairs{margin:5px 0}a{color:#002B59}.source{font-size:11px;color:#546579;overflow-wrap:anywhere;margin:7px 0}.per{line-height:1.4}summary{cursor:pointer;font-size:12px;font-weight:600;margin:5px 0}input{font:inherit;width:100%;box-sizing:border-box;padding:8px;margin:8px 0;border:1px solid #D9DFE5;border-radius:4px}section[hidden]{display:none}.directions h2{margin:0;line-height:1.4}.directions{margin-bottom:7px}.sens{margin:8px 0 0}.sens-title{font-weight:600;font-size:12px}.arrets{margin:6px 0;line-height:1.55;overflow-wrap:anywhere}.arrets p{margin:3px 0}.arrets-tools{font-size:12px;margin:10px 0}.arrets-tools input{width:auto;max-width:100%;padding:5px}.arrets-tools[hidden]{display:none}.via{font-weight:600;margin:4px 0}.pending{color:#8b5219;font-weight:600;margin:5px 0}.route-source{font-size:11px;color:#546579;overflow-wrap:anywhere;margin:7px 0}
-/* Gabarit commun : géométrie identique sur Y5500, 99555 et 99556. */
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>50000 – Inventaire intégral des trajets</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"><style>body{font:13px/1.6 Poppins,Arial,sans-serif;color:#002B59;background:#fff;margin:0}main{max-width:920px;margin:24px auto;padding:0 14px}h1{font-size:21px}h2{font-size:15px;margin:0 0 4px;font-weight:700}p{margin:0}section{margin:0 0 20px;padding:0 0 12px;border-bottom:1px solid #D9DFE5;break-inside:avoid}.id{font-size:11px;color:#546579;overflow-wrap:anywhere}.per{margin:5px 0}.pairs{margin:5px 0}a{color:#002B59}.source{font-size:11px;color:#546579;overflow-wrap:anywhere;margin:7px 0}.per{line-height:1.4}summary{cursor:pointer;font-size:12px;font-weight:600;margin:5px 0}input{font:inherit;width:100%;box-sizing:border-box;padding:8px;margin:8px 0;border:1px solid #D9DFE5;border-radius:4px}section[hidden]{display:none}.directions h2{margin:0;line-height:1.4}.directions{margin-bottom:7px}.sens{margin:8px 0 0}.sens-title{font-weight:600;font-size:12px}.arrets{margin:6px 0;line-height:1.55;overflow-wrap:anywhere}.arrets p{margin:3px 0}.arrets-tools{font-size:12px;margin:10px 0}.arrets-tools input{width:auto;max-width:100%;padding:5px}.arrets-tools[hidden]{display:none}.via{font-weight:600;margin:4px 0}.pending{color:#8b5219;font-weight:600;margin:5px 0}.route-source{font-size:11px;color:#546579;overflow-wrap:anywhere;margin:7px 0}
+
+/* Gabarit commun : géométrie synchronisée sur les trois documents. */
 :root{--document-largeur:1000px;--document-bleu:#002b59;--document-jaune:#ffce3e;--document-rouge:#ff3131}
 *,*::before,*::after{box-sizing:border-box}
-html{font-size:16px}
+html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;padding:0;font-family:"Poppins",Arial,sans-serif;color:var(--document-bleu);background:#fff}
 main>header{display:block;width:100%;min-width:0;max-width:none;margin:0 0 22px;padding:0 0 12px;border:0;border-bottom:4px solid var(--document-jaune)}
-main>header>.reference{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:0 8px;width:100%;min-width:0;min-height:18px;margin:0 0 8px;padding:0;font-size:12px;line-height:18px;font-weight:600;letter-spacing:.045em;color:var(--document-bleu)}
+main>header>.reference,main>header>.mesure-reference{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:0 8px;width:100%;min-width:0;margin:0;padding:0;font-family:inherit;font-size:12px;line-height:18px;font-weight:600;letter-spacing:.045em;color:var(--document-bleu)}
 main>header>.reference a{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none}
 main>header>.reference a:hover,main>header>.reference a:focus-visible{text-decoration:underline}
 main>header>.reference a[aria-current="page"]{font-weight:700}
-main>header>h1{display:block;width:100%;margin:0 0 8px;padding:0;font-family:inherit;font-size:clamp(20px,3vw,26.4px);line-height:1.2;font-weight:700;letter-spacing:normal;color:var(--document-bleu);overflow-wrap:anywhere}
-main>header>.presentation{display:block;width:100%;margin:0;padding:0;font-size:13px;line-height:1.65;font-weight:400;letter-spacing:normal;color:var(--document-bleu);overflow-wrap:anywhere}
+main>header>h1,main>header>.mesure-titre{display:block;width:100%;min-width:0;margin:0;padding:0;font-family:inherit;font-size:clamp(20px,3vw,26.4px);line-height:1.2;font-weight:700;letter-spacing:normal;color:var(--document-bleu);overflow-wrap:anywhere}
+main>header>.presentation,main>header>.mesure-presentation{display:block;width:100%;min-width:0;margin:0;padding:0;font-family:inherit;font-size:13px;line-height:1.65;font-weight:400;letter-spacing:normal;color:var(--document-bleu);overflow-wrap:anywhere}
+main>header>.gabarit-mesure{display:none}
 main>.version.version-generale{display:block;width:fit-content;max-width:100%;margin:0 0 22px;padding:4px 10px;background:var(--document-jaune);border:1px solid var(--document-bleu);border-radius:0;color:var(--document-bleu);font-family:inherit;font-size:12px;line-height:18px;font-weight:600;letter-spacing:.045em;white-space:normal;overflow-wrap:anywhere}
 main>.document-travail{display:block;width:100%;border:4px solid var(--document-rouge);margin:0 0 24px;padding:12px;background:#fff;text-align:center;overflow-wrap:anywhere}
 main>.document-travail>h2{color:var(--document-rouge);font-family:inherit;font-size:15px;line-height:1.35;font-weight:700;margin:0;padding:0}
 #trajets{overflow-wrap:anywhere}
 @media screen{
- html{overflow-y:scroll;scrollbar-gutter:stable}
+ html{overflow-y:scroll;scrollbar-gutter:stable both-edges}
  body>main{display:block;width:calc(100% - 32px);max-width:var(--document-largeur);min-width:0;margin:36px auto 44px;padding:0}
- /* Réserver une hauteur commune aux textes, même quand leur longueur diffère. */
- main>header>h1{min-height:1.2em}
- main>header>.presentation{min-height:3.3em}
-}
-@media screen and (max-width:900px){
- main>header>h1{min-height:2.4em}
+ main>header{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;row-gap:8px;align-items:start}
+ main>header>.reference,main>header>.mesure-reference{grid-column:1;grid-row:1}
+ main>header>h1,main>header>.mesure-titre{grid-column:1;grid-row:2}
+ main>header>.presentation,main>header>.mesure-presentation{grid-column:1;grid-row:3}
+ main>header>.gabarit-mesure{display:block;visibility:hidden;pointer-events:none;user-select:none}
+ main>header>.mesure-reference{display:flex;font-weight:700}
 }
 @media screen and (max-width:700px){
  body>main{width:calc(100% - 24px);margin:22px auto 30px}
  main>header{margin-bottom:18px;padding-bottom:10px}
- main>header>h1{font-size:clamp(18px,4.2vw,22px);line-height:1.3;min-height:2.6em}
- main>header>.presentation{min-height:4.95em}
+ main>header>h1,main>header>.mesure-titre{font-size:clamp(18px,4.2vw,22px);line-height:1.3}
  main>.version.version-generale{font-size:11px;line-height:16.5px;letter-spacing:0;margin-bottom:18px}
  main>.document-travail{padding:10px;margin-bottom:20px}
  main>.document-travail>h2{font-size:clamp(13px,3.7vw,15px)}
 }
-@media screen and (max-width:480px){
- main>header>h1{min-height:3.9em}
- main>header>.presentation{min-height:6.6em}
-}
 @media screen and (max-width:360px){
  body>main{width:calc(100% - 16px);margin-top:18px}
- main>header>.reference{gap:0 5px;min-height:36px}
- main>header>h1{min-height:3.9em}
- main>header>.presentation{min-height:8.25em}
+ main>header>.reference,main>header>.mesure-reference{gap:0 5px}
 }
 @media print{
  @page{size:A4;margin:1cm}
  body>main{width:19cm;max-width:100%;margin:0;padding:0}
  main>header{margin-bottom:9px;padding-bottom:6px}
+ main>header>.reference,main>header>h1{margin-bottom:8px}
  main>header>h1{font-size:16pt}
  main>.version.version-generale{margin-bottom:9px}
  main>.version.version-generale,main>.document-travail{break-inside:avoid}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-</style></head><body><main><header><nav class="reference" aria-label="Navigation des documents 50000"><a href="50000-Y5500.html">50000-Y5500</a><span aria-hidden="true">|</span><a href="50000-99555" aria-current="page">50000-99555</a><span aria-hidden="true">|</span><a href="50000-99556">50000-99556</a></nav><h1>INVENTAIRE INTÉGRAL DES TRAJETS DU FICHIER 45000</h1><p class="presentation">Page destinée à faciliter la répartition sur les regroupements, les secteurs et les périmètres.</p></header>
+</style></head><body><main><header><nav class="reference" aria-label="Navigation des documents 50000"><a href="50000-Y5500.html">50000-Y5500</a><span aria-hidden="true">|</span><a href="50000-99555" aria-current="page">50000-99555</a><span aria-hidden="true">|</span><a href="50000-99556">50000-99556</a></nav><h1>INVENTAIRE INTÉGRAL DES TRAJETS DU FICHIER 45000</h1><p class="presentation">Page destinée à faciliter la répartition sur les regroupements, les secteurs et les périmètres.</p>
+<div class="gabarit-mesure mesure-reference" aria-hidden="true" inert><span>50000-Y5500</span><span>|</span><span>50000-99555</span><span>|</span><span>50000-99556</span></div>
+<div class="gabarit-mesure mesure-titre" aria-hidden="true" inert>NOMENCLATURE DES SECTEURS ET DES PÉRIMÈTRES</div>
+<div class="gabarit-mesure mesure-titre" aria-hidden="true" inert>INVENTAIRE INTÉGRAL DES TRAJETS DU FICHIER 45000</div>
+<div class="gabarit-mesure mesure-titre" aria-hidden="true" inert>TRAJETS AFFECTÉS SUR LES DIFFÉRENTS PG, PC, PL</div>
+<div class="gabarit-mesure mesure-presentation" aria-hidden="true" inert>Cette version ne reprend que les secteurs et périmètres. Le détail des services ferroviaires affectés à chaque périmètre sera communiqué vers le 7 décembre 2026 une fois le service annuel chargé.</div>
+<div class="gabarit-mesure mesure-presentation" aria-hidden="true" inert>Page destinée à faciliter la répartition sur les regroupements, les secteurs et les périmètres.</div>
+<div class="gabarit-mesure mesure-presentation" aria-hidden="true" inert>Page destinée à garder une trace de l'extraction originale depuis l'inventaire intégral du fichier 45000.</div>
+</header>
 <div class="version version-generale">VERSION DU 20261129-2125</div>
 <aside class="document-travail" aria-label="Avertissement"><h2>DOCUMENT DE TRAVAIL À NE PAS COMMUNIQUER EN PUBLIC</h2></aside>
 <input id="recherche" type="search" aria-label="Rechercher un trajet, un arrêt, un périmètre ou une route source" placeholder="Ex. LILLE, ACHIET, CAVAILLON, 121A"><p id="resultat"></p><hr><div id="trajets"></div><noscript>Activez JavaScript pour afficher les trajets.</noscript></main><template id="trajets-affectes">
