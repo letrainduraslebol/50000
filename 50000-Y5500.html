@@ -63,25 +63,24 @@ a{color:var(--bleu)}
   .version{font-size:11px;line-height:1.5;letter-spacing:0}
   .version-generale{margin-bottom:18px}
   .fiche + .fiche{padding-top:25.5px}
-  .table-wrap{overflow-x:auto}
-  table,thead,tbody{display:block;width:100%;min-width:0;max-width:100%}
-  table{font-size:12px;line-height:1.45}
-  colgroup{display:none}
-  tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;min-width:0;max-width:100%}
-  th,td{display:block;min-width:0;padding:7px 3px 4px;white-space:normal;text-align:center;overflow-wrap:anywhere}
-  th:nth-child(-n+4),td:nth-child(-n+4){font-size:clamp(10px,3.1vw,13px);line-height:1.35;font-variant-numeric:tabular-nums}
-  th:nth-child(-n+4){font-size:clamp(9px,2.8vw,11px)}
-  th:last-child,td:last-child{grid-column:1/-1;text-align:left;padding:4px 10px 9px;white-space:normal;overflow-wrap:anywhere}
-  th:last-child{font-size:11px}
-  .etat-secteurs td[colspan]{grid-column:1/-1;white-space:normal;padding:10px 10px;font-size:12px;line-height:1.55}
-  .regroupement td{padding-top:7px;padding-bottom:4px;border-bottom:0}
-  .regroupement td:last-child{padding:4px 10px 10px;border-bottom:3px solid var(--blanc)}
+  .table-wrap{overflow-x:auto;overscroll-behavior-x:contain}
+  table{width:100%;min-width:290px;table-layout:fixed;font-size:clamp(9px,2.65vw,12px);line-height:1.35}
+  col.origine{width:14%}
+  col.code{width:12%}
+  col.ordre{width:13%}
+  col.appel{width:14%}
+  col.designation{width:47%}
+  th,td{padding:6px 2px;text-align:center;vertical-align:middle;white-space:nowrap}
+  thead,.secteur-menu{font-size:clamp(8px,2.3vw,11px)}
+  th:last-child,td:last-child{text-align:left;padding:6px 4px;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+  .etat-secteurs td[colspan]{white-space:normal;padding:10px;line-height:1.55;font-size:12px}
+  .regroupement td{padding-top:7px;padding-bottom:7px}
   footer{font-size:13px;overflow-wrap:anywhere}
 }
 @media screen and (max-width:360px){
   main{width:calc(100% - 16px);margin-top:18px}
-  th,td{padding-left:2px;padding-right:2px}
-  th:last-child,td:last-child{padding-left:8px;padding-right:8px}
+  th,td{padding-left:1px;padding-right:1px}
+  th:last-child,td:last-child{padding-left:3px;padding-right:3px}
   .etat-secteurs td[colspan]{padding:9px 8px}
 }
 @media print{@page{size:A4;margin:1cm}main{width:19cm;margin:0}header{margin-bottom:9px;padding-bottom:6px}h1{font-size:16pt}.fiche{break-after:page;margin:0}.fiche:last-of-type{break-after:auto}.table-wrap{overflow:visible}table{table-layout:fixed;width:100%;min-width:0;font-size:7.5pt;line-height:1.25}col.origine,col.code,col.ordre,col.appel{width:1.75cm}col.designation{width:12cm}thead{font-size:7.5pt}th,td{padding:3px 4px}th:last-child,td:last-child{padding-left:6px}tr{break-inside:avoid}thead{display:table-header-group}footer{margin-top:10px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
