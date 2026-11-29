@@ -91,6 +91,61 @@ a{color:var(--bleu)}
 @media screen and (max-width:700px){.avertissement{padding:12px 14px;margin-bottom:20px}.avertissement h2{font-size:clamp(13px,3.7vw,15px)}}
 @media screen and (max-width:360px){.avertissement{padding:10px 10px}}
 @media print{.avertissement{break-inside:avoid}.fiche + .fiche{padding-top:0}.version-generale{margin-bottom:9px}}
+
+/* Gabarit commun : géométrie identique sur Y5500, 99555 et 99556. */
+:root{--document-largeur:1000px;--document-bleu:#002b59;--document-jaune:#ffce3e;--document-rouge:#ff3131}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;padding:0;font-family:"Poppins",Arial,sans-serif;color:var(--document-bleu);background:#fff}
+main>header{display:block;width:100%;min-width:0;max-width:none;margin:0 0 22px;padding:0 0 12px;border:0;border-bottom:4px solid var(--document-jaune)}
+main>header>.reference{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:0 8px;width:100%;min-width:0;min-height:18px;margin:0 0 8px;padding:0;font-size:12px;line-height:18px;font-weight:600;letter-spacing:.045em;color:var(--document-bleu)}
+main>header>.reference a{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none}
+main>header>.reference a:hover,main>header>.reference a:focus-visible{text-decoration:underline}
+main>header>.reference a[aria-current="page"]{font-weight:700}
+main>header>h1{display:block;width:100%;margin:0 0 8px;padding:0;font-family:inherit;font-size:clamp(20px,3vw,26.4px);line-height:1.2;font-weight:700;letter-spacing:normal;color:var(--document-bleu);overflow-wrap:anywhere}
+main>header>.presentation{display:block;width:100%;margin:0;padding:0;font-size:13px;line-height:1.65;font-weight:400;letter-spacing:normal;color:var(--document-bleu);overflow-wrap:anywhere}
+main>.version.version-generale{display:block;width:fit-content;max-width:100%;margin:0 0 22px;padding:4px 10px;background:var(--document-jaune);border:1px solid var(--document-bleu);border-radius:0;color:var(--document-bleu);font-family:inherit;font-size:12px;line-height:18px;font-weight:600;letter-spacing:.045em;white-space:normal;overflow-wrap:anywhere}
+main>.document-travail{display:block;width:100%;border:4px solid var(--document-rouge);margin:0 0 24px;padding:12px;background:#fff;text-align:center;overflow-wrap:anywhere}
+main>.document-travail>h2{color:var(--document-rouge);font-family:inherit;font-size:15px;line-height:1.35;font-weight:700;margin:0;padding:0}
+#trajets{overflow-wrap:anywhere}
+@media screen{
+ html{overflow-y:scroll;scrollbar-gutter:stable}
+ body>main{display:block;width:calc(100% - 32px);max-width:var(--document-largeur);min-width:0;margin:36px auto 44px;padding:0}
+ /* Réserver une hauteur commune aux textes, même quand leur longueur diffère. */
+ main>header>h1{min-height:1.2em}
+ main>header>.presentation{min-height:3.3em}
+}
+@media screen and (max-width:900px){
+ main>header>h1{min-height:2.4em}
+}
+@media screen and (max-width:700px){
+ body>main{width:calc(100% - 24px);margin:22px auto 30px}
+ main>header{margin-bottom:18px;padding-bottom:10px}
+ main>header>h1{font-size:clamp(18px,4.2vw,22px);line-height:1.3;min-height:2.6em}
+ main>header>.presentation{min-height:4.95em}
+ main>.version.version-generale{font-size:11px;line-height:16.5px;letter-spacing:0;margin-bottom:18px}
+ main>.document-travail{padding:10px;margin-bottom:20px}
+ main>.document-travail>h2{font-size:clamp(13px,3.7vw,15px)}
+}
+@media screen and (max-width:480px){
+ main>header>h1{min-height:3.9em}
+ main>header>.presentation{min-height:6.6em}
+}
+@media screen and (max-width:360px){
+ body>main{width:calc(100% - 16px);margin-top:18px}
+ main>header>.reference{gap:0 5px;min-height:36px}
+ main>header>h1{min-height:3.9em}
+ main>header>.presentation{min-height:8.25em}
+}
+@media print{
+ @page{size:A4;margin:1cm}
+ body>main{width:19cm;max-width:100%;margin:0;padding:0}
+ main>header{margin-bottom:9px;padding-bottom:6px}
+ main>header>h1{font-size:16pt}
+ main>.version.version-generale{margin-bottom:9px}
+ main>.version.version-generale,main>.document-travail{break-inside:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
