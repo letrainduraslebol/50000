@@ -44,35 +44,53 @@ footer{border-top:1px solid var(--bleu);padding-top:12px;font-size:13px;line-hei
 footer p{margin:0 0 5px}
 footer p:first-child{color:#EE0000}
 a{color:var(--bleu)}
-/* Mobile : adaptation uniquement pour les petits écrans. */
-@media screen and (max-width:767px){
+/* Écrans : tableaux fluides et lecture adaptée aux petits écrans. */
+@media screen {
+  main{max-width:800px;min-width:0}
+  header,.fiche,.table-wrap,footer{min-width:0;max-width:100%}
+  h1,.presentation,footer,.avertissement{overflow-wrap:anywhere}
+  .version-generale{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  table{table-layout:fixed;width:100%;min-width:0}
+  th:last-child,td:last-child{white-space:normal;overflow-wrap:anywhere}
+  .etat-secteurs td[colspan]{white-space:normal;overflow-wrap:anywhere}
+}
+@media screen and (max-width:700px){
   main{width:calc(100% - 24px);margin:22px auto 30px}
-  h1{font-size:20px;line-height:1.3;overflow-wrap:break-word}
+  h1{font-size:clamp(18px,4.2vw,22px);line-height:1.3}
   header{margin-bottom:18px;padding-bottom:10px}
+  .presentation{font-size:13px;line-height:1.6}
   .fiche{margin-bottom:26px}
   .version{font-size:11px;line-height:1.5;letter-spacing:0}
   .version-generale{margin-bottom:18px}
   .fiche + .fiche{padding-top:25.5px}
-  .table-wrap{overflow-x:visible}
-  table,thead,tbody{display:block;width:100%;min-width:0}
+  .table-wrap{overflow-x:auto}
+  table,thead,tbody{display:block;width:100%;min-width:0;max-width:100%}
   table{font-size:12px;line-height:1.45}
   colgroup{display:none}
-  tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
-  th,td{display:block;min-width:0;padding:7px 3px 3px;white-space:normal;text-align:center;overflow-wrap:anywhere}
-  th:nth-child(-n+4),td:nth-child(-n+4){white-space:nowrap;overflow-wrap:normal}
-  th{font-size:11px}
-  th:last-child,td:last-child{grid-column:1/-1;text-align:left;padding:3px 10px 9px;white-space:normal;overflow-wrap:break-word}
-  .etat-secteurs td[colspan]{grid-column:1/-1;white-space:normal;padding:9px 10px}
-  .regroupement td{padding-top:7px;padding-bottom:3px;border-bottom:0}
-  .regroupement td:last-child{padding:3px 10px 10px;border-bottom:3px solid var(--blanc)}
+  tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;min-width:0;max-width:100%}
+  th,td{display:block;min-width:0;padding:7px 3px 4px;white-space:normal;text-align:center;overflow-wrap:anywhere}
+  th:nth-child(-n+4),td:nth-child(-n+4){font-size:clamp(10px,3.1vw,13px);line-height:1.35;font-variant-numeric:tabular-nums}
+  th:nth-child(-n+4){font-size:clamp(9px,2.8vw,11px)}
+  th:last-child,td:last-child{grid-column:1/-1;text-align:left;padding:4px 10px 9px;white-space:normal;overflow-wrap:anywhere}
+  th:last-child{font-size:11px}
+  .etat-secteurs td[colspan]{grid-column:1/-1;white-space:normal;padding:10px 10px;font-size:12px;line-height:1.55}
+  .regroupement td{padding-top:7px;padding-bottom:4px;border-bottom:0}
+  .regroupement td:last-child{padding:4px 10px 10px;border-bottom:3px solid var(--blanc)}
   footer{font-size:13px;overflow-wrap:anywhere}
+}
+@media screen and (max-width:360px){
+  main{width:calc(100% - 16px);margin-top:18px}
+  th,td{padding-left:2px;padding-right:2px}
+  th:last-child,td:last-child{padding-left:8px;padding-right:8px}
+  .etat-secteurs td[colspan]{padding:9px 8px}
 }
 @media print{@page{size:A4;margin:1cm}main{width:19cm;margin:0}header{margin-bottom:9px;padding-bottom:6px}h1{font-size:16pt}.fiche{break-after:page;margin:0}.fiche:last-of-type{break-after:auto}.table-wrap{overflow:visible}table{table-layout:fixed;width:100%;min-width:0;font-size:7.5pt;line-height:1.25}col.origine,col.code,col.ordre,col.appel{width:1.75cm}col.designation{width:12cm}thead{font-size:7.5pt}th,td{padding:3px 4px}th:last-child,td:last-child{padding-left:6px}tr{break-inside:avoid}thead{display:table-header-group}footer{margin-top:10px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .avertissement{width:100%;margin:0 0 24px;padding:16px 18px;border:4px solid #ff3131;background:var(--blanc);color:var(--bleu);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
 .avertissement h2{margin:0 0 12px;font-size:15px;line-height:1.35;font-weight:700;color:#ff3131}
 .avertissement p{margin:0 0 10px}
 .avertissement p:last-child{margin-bottom:0}
-@media screen and (max-width:767px){.avertissement{padding:12px 14px;margin-bottom:20px}}
+@media screen and (max-width:700px){.avertissement{padding:12px 14px;margin-bottom:20px}.avertissement h2{font-size:clamp(13px,3.7vw,15px)}}
+@media screen and (max-width:360px){.avertissement{padding:10px 10px}}
 @media print{.avertissement{break-inside:avoid}.fiche + .fiche{padding-top:0}.version-generale{margin-bottom:9px}}
 </style>
 </head>
