@@ -11,7 +11,7 @@
 :root{--bleu:#002B59;--jaune:#FFCD3C;--blanc:#FFFFFF}
 *{box-sizing:border-box}
 body{margin:0;background:var(--blanc);color:var(--bleu);font-family:"Poppins",Arial,sans-serif}
-main{width:min(800px,calc(100% - 32px));margin:36px auto 44px}
+main{width:min(1000px,calc(100% - 32px));margin:36px auto 44px}
 h1{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.2;margin:0 0 8px;font-weight:700}
 header{border-bottom:4px solid var(--jaune);padding-bottom:12px;margin-bottom:22px}
 .reference,.version{font-size:.75rem;letter-spacing:.045em;font-weight:600}
@@ -46,7 +46,7 @@ footer p:first-child{color:#EE0000}
 a{color:var(--bleu)}
 /* Écrans : tableaux fluides et lecture adaptée aux petits écrans. */
 @media screen {
-  main{max-width:800px;min-width:0}
+  main{max-width:1000px;min-width:0}
   header,.fiche,.table-wrap,footer{min-width:0;max-width:100%}
   h1,.presentation,footer,.avertissement{overflow-wrap:anywhere}
   .version-generale{max-width:100%;white-space:normal;overflow-wrap:anywhere}
