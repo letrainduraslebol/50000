@@ -4212,7 +4212,7 @@ function filter(){
 formulaireRecherche.addEventListener('input',filter);
 formulaireRecherche.addEventListener('change',filter);
 formulaireRecherche.addEventListener('submit',e=>{e.preventDefault();filter();});
-formulaireRecherche.addEventListener('reset',e=>{e.preventDefault();champsRecherche.forEach(id=>{document.getElementById(id).value='';});filtreEtat.value='';filtrePerimetreAffecte.value='';filter();});filter();});filter();
+formulaireRecherche.addEventListener('reset',e=>{e.preventDefault();champsRecherche.forEach(id=>{document.getElementById(id).value='';});filtreEtat.value='';filtrePerimetreAffecte.value='';filter();});filter();
 </script><script type="module">
 const etat=document.getElementById('auth-50000-etat');
 const compte=document.getElementById('auth-50000-compte');
