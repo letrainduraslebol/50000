@@ -74,6 +74,15 @@ main>.document-travail>h2{color:var(--document-rouge);font-family:inherit;font-s
 .filtres-actions button{border:1px solid var(--document-bleu);background:var(--document-bleu);color:var(--document-jaune);font:600 12px Poppins,Arial,sans-serif;padding:8px 14px;cursor:pointer}
 #resultat{font-weight:600;margin:10px 0}
 @media screen and (max-width:700px){.filtres-grille{grid-template-columns:minmax(0,1fr);gap:9px}.filtres-actions button{width:100%}}
+
+/* Connexion Google : étape préparatoire, sans accès Firestore. */
+#auth-50000{margin:0 0 18px;padding:12px 0;border-top:4px solid var(--document-jaune)}
+#auth-50000 h2{margin:0 0 7px}
+#auth-50000 p{margin:4px 0;overflow-wrap:anywhere}
+#auth-50000 button{font:600 12px Poppins,Arial,sans-serif;padding:8px 14px;border:1px solid var(--document-bleu);background:var(--document-bleu);color:var(--document-jaune);cursor:pointer;margin:8px 8px 0 0}
+#auth-50000 button:disabled{opacity:.55;cursor:default}
+#auth-50000 [hidden]{display:none}
+#auth-50000 button:focus-visible{outline:2px solid var(--document-bleu);outline-offset:2px}
 </style></head><body><main><header><nav class="reference" aria-label="Navigation des documents 50000"><a href="50000-Y5500.html">50000-Y5500</a><span aria-hidden="true">|</span><a href="50000-99555" aria-current="page">50000-99555</a><span aria-hidden="true">|</span><a href="50000-99556">50000-99556</a></nav><h1>INVENTAIRE INTÉGRAL DES TRAJETS DU FICHIER 45000</h1><p class="presentation">Page destinée à faciliter la répartition sur les regroupements, les secteurs et les périmètres.</p>
 <div class="gabarit-mesure mesure-reference" aria-hidden="true" inert><span>50000-Y5500</span><span>|</span><span>50000-99555</span><span>|</span><span>50000-99556</span></div>
 <div class="gabarit-mesure mesure-titre" aria-hidden="true" inert>NOMENCLATURE DES SECTEURS ET DES PÉRIMÈTRES</div>
@@ -85,6 +94,7 @@ main>.document-travail>h2{color:var(--document-rouge);font-family:inherit;font-s
 </header>
 <div class="version version-generale">VERSION DU 20261129-2125</div>
 <aside class="document-travail" aria-label="Avertissement"><h2>DOCUMENT DE TRAVAIL À NE PAS COMMUNIQUER EN PUBLIC</h2></aside>
+<section id="auth-50000" aria-labelledby="auth-50000-titre"><h2 id="auth-50000-titre">ESPACE D’ADMINISTRATION</h2><p id="auth-50000-etat" role="status" aria-live="polite">Initialisation de la connexion Google…</p><p id="auth-50000-compte" hidden></p><p id="auth-50000-info">Les fonctions d’affectation seront activées après la configuration des droits d’accès.</p><button id="auth-50000-connexion" type="button" disabled>SE CONNECTER AVEC GOOGLE</button><button id="auth-50000-deconnexion" type="button" hidden>SE DÉCONNECTER</button></section>
 <form id="moteur-recherche" role="search" aria-label="Recherche de trajets"><h2>RECHERCHER UN TRAJET</h2><label class="filtre-champ" for="recherche"><span>Recherche libre — tous les critères</span><input id="recherche" type="search" placeholder="Ex. BEAUVAIS - CREIL, P30, PLBVS" autocomplete="off"></label><details id="criteres-avances"><summary>Critères de recherche avancés</summary><div class="filtres-grille"><label class="filtre-champ" for="origine"><span>Origine du trajet</span><input id="origine" type="search" placeholder="Ex. BEAUVAIS" autocomplete="off"></label><label class="filtre-champ" for="terminus"><span>Terminus du trajet</span><input id="terminus" type="search" placeholder="Ex. ABANCOURT" autocomplete="off"></label><label class="filtre-champ" for="relation"><span>Relation entre plusieurs gares desservies</span><input id="relation" type="search" placeholder="Ex. BEAUVAIS - CREIL" autocomplete="off"></label><label class="filtre-champ" for="arret"><span>Arrêt desservi</span><input id="arret" type="search" placeholder="Ex. GRANDVILLIERS" autocomplete="off"></label><label class="filtre-champ" for="etape"><span>Arrêt étape</span><input id="etape" type="search" placeholder="Ex. VALENCE-VILLE" autocomplete="off"></label><label class="filtre-champ" for="perimetre"><span>Périmètre suggéré</span><input id="perimetre" type="search" placeholder="Ex. PLASS, 51120, GRENOBLE, AUCUN" autocomplete="off"></label><label class="filtre-champ" for="route-id"><span>ID ROUTE</span><input id="route-id" type="search" placeholder="Ex. 6a7e9883" autocomplete="off"></label><label class="filtre-champ" for="route-nom"><span>NOM ROUTE</span><input id="route-nom" type="search" placeholder="Ex. P30, Beauvais ↔ Abancourt" autocomplete="off"></label></div></details><div class="filtres-grille filtres-etats"><label class="filtre-champ" for="qualification"><span>Qualification du périmètre</span><select id="qualification"><option value="">Toutes les qualifications</option><option value="prioritaire">Périmètre prioritaire</option><option value="arbitré">Périmètre arbitré</option><option value="conseillé">Périmètre conseillé</option><option value="non trouvé">Périmètre non trouvé</option></select></label><label class="filtre-champ" for="etat-affectation"><span>État d’affectation</span><select id="etat-affectation" disabled><option>Tous les trajets</option><option>Uniquement les trajets non affectés</option><option>Uniquement les trajets affectés</option></select><small>Disponible après la connexion de la sauvegarde des affectations.</small></label></div><div class="filtres-actions"><button type="reset">RÉINITIALISER</button></div></form><p id="resultat" role="status" aria-live="polite"></p><hr><div id="trajets"></div><noscript>Activez JavaScript pour afficher les trajets.</noscript></main><template id="trajets-affectes">
 <section>
 <h2>ABBEVILLE → ALBERT</h2>
@@ -4164,4 +4174,51 @@ const formulaireRecherche=document.getElementById('moteur-recherche');
 const donneesRecherche=sections.map((section,i)=>{const [qualification,nom]=classementsPerimetres[i];const [origine,terminus,etape]=presentationTrajets[i];const stops=[...section.querySelectorAll('.arrets-deux-sens tbody tr')].map(tr=>tr.cells[0].textContent);const source=section.querySelector('.route-source').textContent.replace(/^Routes sources\s*:\s*/,'');const items=source.split(/\s*;\s*/).map(s=>{const m=s.match(/^(.*)\s+\(([^()]*)\)\s*$/);return m?[m[1],m[2]]:[s,''];});const p=nomenclatureRecherche.find(p=>p[0]===nom);const perimetre=searchNormalize(p?p.join(' '):nom);return {origine,terminus,etape,stops,qualification,perimetre,ids:items.map(x=>searchNormalize(x[1])),names:items.map(x=>searchNormalize(x[0])),free:searchNormalize(index[i]+' '+perimetre)};});
 function filter(){const q=Object.fromEntries(champsRecherche.map(id=>[id,document.getElementById(id).value]));const actif=champsRecherche.some(id=>searchNormalize(q[id]));let count=0;sections.forEach((section,i)=>{const visible=actif&&searchMatches(donneesRecherche[i],q);section.hidden=!visible;if(visible)count++;});result.textContent=!actif?'Renseignez un critère pour afficher les trajets. ('+sections.length+' blocs dans l’inventaire)':count===0?'Aucun trajet ne correspond aux critères.':count+' bloc'+(count===1?'':'s')+' affiché'+(count===1?'':'s')+' ('+(2*count)+' sens)';}
 formulaireRecherche.addEventListener('input',filter);formulaireRecherche.addEventListener('change',filter);formulaireRecherche.addEventListener('submit',e=>{e.preventDefault();filter();});formulaireRecherche.addEventListener('reset',e=>{e.preventDefault();champsRecherche.forEach(id=>{document.getElementById(id).value='';});filter();});filter();
-</script></body></html>
+</script><script type="module">
+const etat=document.getElementById('auth-50000-etat');
+const compte=document.getElementById('auth-50000-compte');
+const connecter=document.getElementById('auth-50000-connexion');
+const deconnecter=document.getElementById('auth-50000-deconnexion');
+try {
+  const [{initializeApp},{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}]=await Promise.all([
+    import('https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js')
+  ]);
+  const firebaseConfig={
+    apiKey:"AIzaSyBXoJSPawIYHqt4jPRHe1PbLRJ3-LOrlj8",
+    authDomain:"le-train-du-ras-le-bol---50000.firebaseapp.com",
+    projectId:"le-train-du-ras-le-bol---50000",
+    storageBucket:"le-train-du-ras-le-bol---50000.firebasestorage.app",
+    messagingSenderId:"453520001054",
+    appId:"1:453520001054:web:f6a1b2d384ef34bc79c60f"
+  };
+  const app=initializeApp(firebaseConfig);
+  const auth=getAuth(app);
+  auth.languageCode='fr';
+  const provider=new GoogleAuthProvider();
+  provider.setCustomParameters({prompt:'select_account'});
+  const afficherErreur=e=>{
+    const messages={'auth/popup-blocked':'La fenêtre Google est bloquée. Autorisez les fenêtres contextuelles pour ce site.','auth/popup-closed-by-user':'Connexion annulée. Vous pouvez réessayer.','auth/unauthorized-domain':'Ce domaine n’est pas autorisé dans Firebase Authentication.','auth/network-request-failed':'La connexion réseau a échoué. Réessayez.'};
+    etat.textContent=messages[e.code]||'Connexion impossible : '+(e.code||'erreur inconnue');
+  };
+  onAuthStateChanged(auth,user=>{
+    compte.hidden=!user;
+    compte.textContent=user?'Compte connecté : '+(user.email||'Compte Google'):'';
+    connecter.hidden=!!user;
+    connecter.disabled=false;
+    deconnecter.hidden=!user;
+    deconnecter.disabled=false;
+    etat.textContent=user?'Connexion Google réussie. Droits d’affectation non activés.':'Vous n’êtes pas connecté.';
+  },afficherErreur);
+  connecter.addEventListener('click',async()=>{
+    connecter.disabled=true;
+    etat.textContent='Connexion Google en cours…';
+    try{await signInWithPopup(auth,provider);}catch(e){afficherErreur(e);}finally{connecter.disabled=false;}
+  });
+  deconnecter.addEventListener('click',async()=>{
+    deconnecter.disabled=true;
+    try{await signOut(auth);}catch(e){afficherErreur(e);}finally{deconnecter.disabled=false;}
+  });
+}catch(e){etat.textContent='Impossible de charger Firebase. Actualisez la page ou vérifiez la connexion réseau.';}
+</script>
+</body></html>
