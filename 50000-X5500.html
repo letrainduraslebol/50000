@@ -155,6 +155,21 @@ main>.document-travail>h2{color:var(--document-rouge);font-family:inherit;font-s
 
 
 main>header>.presentation.travail-rouge,.etat-secteurs td.travail-table{color:#ff3131}.etat-secteurs td.travail-table{font-weight:700;text-align:center}.fiche a{color:inherit;text-decoration:underline;text-underline-offset:2px}.fiche a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* Recherche indépendante des périmètres du X5500. */
+#recherche-perimetres-x5500{margin:0 0 24px;padding:12px 0;border-top:4px solid var(--document-jaune);font-size:13px}
+#recherche-perimetres-x5500 h2{margin:0 0 8px;font-size:15px}
+#recherche-perimetres-x5500 label{display:block;font-weight:600;margin-bottom:5px}
+#recherche-perimetres-x5500 .recherche-perimetres-champs{display:flex;flex-wrap:wrap;gap:8px}
+#recherche-perimetres-x5500 input{flex:1 1 220px;min-width:0;max-width:100%;padding:9px 10px;border:1px solid var(--document-bleu);border-radius:0;font:inherit;color:inherit;background:#fff}
+#recherche-perimetres-x5500 button{padding:8px 14px;border:1px solid var(--document-bleu);border-radius:0;background:var(--document-bleu);color:var(--document-jaune);font:600 12px Poppins,Arial,sans-serif;cursor:pointer}
+#recherche-perimetres-x5500 :focus-visible{outline:2px solid var(--document-bleu);outline-offset:2px}
+#recherche-perimetres-x5500 p{margin:8px 0 0}
+#recherche-perimetres-x5500 ul{list-style:none;margin:8px 0 0;padding:0;border:1px solid var(--document-bleu)}
+#recherche-perimetres-x5500 li+li{border-top:1px solid var(--document-bleu)}
+#recherche-perimetres-x5500 li a{display:block;padding:8px 10px;font-weight:600;overflow-wrap:anywhere}
+#recherche-perimetres-x5500 [hidden]{display:none}
+@media print{#recherche-perimetres-x5500{display:none}}
 </style>
 </head>
 <body data-affectation-scope="menu">
@@ -169,6 +184,19 @@ main>header>.presentation.travail-rouge,.etat-secteurs td.travail-table{color:#f
 </header>
 <div class="version version-generale">VERSION DU 20261129-2125</div>
 <aside class="document-travail" aria-label="Avertissement"><h2>DOCUMENT DE TRAVAIL À NE PAS COMMUNIQUER EN PUBLIC</h2></aside><section id="auth-50000" aria-labelledby="auth-50000-titre"><h2 id="auth-50000-titre">ESPACE D’ADMINISTRATION</h2><p id="auth-50000-etat" role="status" aria-live="polite">Initialisation de la connexion Google…</p><p id="auth-50000-compte" hidden></p><p id="auth-50000-info">Connectez-vous avec le compte administrateur pour gérer les affectations.</p><button id="auth-50000-connexion" type="button" disabled>SE CONNECTER AVEC GOOGLE</button><button id="auth-50000-deconnexion" type="button" hidden>SE DÉCONNECTER</button></section><div hidden><form id="moteur-recherche" role="search" aria-label="Recherche de trajets"><h2>RECHERCHER UN TRAJET</h2><label class="filtre-champ" for="recherche"><span>Recherche libre — tous les critères</span><input id="recherche" type="search" placeholder="Ex. BEAUVAIS - CREIL, P30, PLBVS" autocomplete="off"></label><details id="criteres-avances"><summary>Critères de recherche avancés</summary><div class="filtres-grille"><label class="filtre-champ" for="origine"><span>Origine du trajet</span><input id="origine" type="search" placeholder="Ex. BEAUVAIS" autocomplete="off"></label><label class="filtre-champ" for="terminus"><span>Terminus du trajet</span><input id="terminus" type="search" placeholder="Ex. ABANCOURT" autocomplete="off"></label><label class="filtre-champ" for="relation"><span>Relation entre plusieurs gares desservies</span><input id="relation" type="search" placeholder="Ex. BEAUVAIS - CREIL" autocomplete="off"></label><label class="filtre-champ" for="arret"><span>Arrêt desservi</span><input id="arret" type="search" placeholder="Ex. GRANDVILLIERS" autocomplete="off"></label><label class="filtre-champ" for="etape"><span>Arrêt étape</span><input id="etape" type="search" placeholder="Ex. VALENCE-VILLE" autocomplete="off"></label><label class="filtre-champ" for="perimetre"><span>Périmètre suggéré</span><input id="perimetre" type="search" placeholder="Ex. PLASS, 51120, GRENOBLE, AUCUN" autocomplete="off"></label><label class="filtre-champ" for="route-id"><span>ID ROUTE</span><input id="route-id" type="search" placeholder="Ex. 6a7e9883" autocomplete="off"></label><label class="filtre-champ" for="route-nom"><span>NOM ROUTE</span><input id="route-nom" type="search" placeholder="Ex. P30, Beauvais ↔ Abancourt" autocomplete="off"></label><label class="filtre-champ" for="perimetre-affectation"><span>Périmètre d’affectation</span><input id="perimetre-affectation" type="search" placeholder="Ex. PLASS, 51120, AMIENS" autocomplete="off" disabled></label></div></details><div class="filtres-grille filtres-etats"><label class="filtre-champ" for="qualification"><span>Qualification du périmètre</span><select id="qualification"><option value="">Toutes les qualifications</option><option value="prioritaire">Périmètre prioritaire</option><option value="arbitré">Périmètre arbitré</option><option value="conseillé">Périmètre conseillé</option><option value="non trouvé">Périmètre non trouvé</option></select></label><label class="filtre-champ" for="etat-affectation"><span>État d’affectation</span><select id="etat-affectation" disabled><option value="">Tous les trajets</option><option value="non">Uniquement les trajets non affectés</option><option value="oui">Uniquement les trajets affectés</option></select><small id="etat-affectation-info">Connectez-vous pour consulter les affectations.</small></label></div><div class="filtres-actions"><button type="reset">RÉINITIALISER</button></div></form><p id="resultat" role="status" aria-live="polite"></p><div id="trajets"></div></div>
+
+<section id="recherche-perimetres-x5500" aria-labelledby="recherche-perimetres-titre" hidden>
+<h2 id="recherche-perimetres-titre">RECHERCHER UN PÉRIMÈTRE</h2>
+<form id="recherche-perimetres-formulaire" role="search" aria-label="Recherche de périmètres">
+<label for="recherche-perimetres-saisie">Code, indicatif d’appel ou désignation</label>
+<div class="recherche-perimetres-champs">
+<input id="recherche-perimetres-saisie" type="search" placeholder="Ex. 52120, PLCHY, CHAMBÉRY" autocomplete="off" aria-controls="recherche-perimetres-resultats">
+<button type="reset">RÉINITIALISER</button>
+</div>
+</form>
+<p id="recherche-perimetres-etat" role="status" aria-live="polite"></p>
+<ul id="recherche-perimetres-resultats" hidden></ul>
+</section>
 <section class="fiche" aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST">
 <div class="table-wrap" tabindex="0" role="region" aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST">
 <table aria-label="REGROUPEMENT DES MOBILITÉS DU SUD-EST">
@@ -299,5 +327,62 @@ main>header>.presentation.travail-rouge,.etat-secteurs td.travail-table{color:#f
 </section>
 <footer><p><strong>Ce document n’a aucune vocation à servir de référentiel de gestion ou d’application en matière d’exploitation ferroviaire.</strong></p><p><strong>Si vous avez une question sur ce document, contactez-nous à : <a href="mailto:contact@letrainduraslebol.fr">contact@letrainduraslebol.fr</a> et joignez ce document.</strong></p></footer>
 </main>
-<template id="trajets-affectes"></template><script src="50000-affectations-inventaire-v1.js"></script><script type="module" src="50000-affectations-firebase-v1.js"></script></body>
+<template id="trajets-affectes"></template><script src="50000-affectations-inventaire-v1.js"></script><script type="module" src="50000-affectations-firebase-v1.js"></script>
+<script>
+(function () {
+  'use strict';
+  const zone = document.getElementById('recherche-perimetres-x5500');
+  const formulaire = document.getElementById('recherche-perimetres-formulaire');
+  const saisie = document.getElementById('recherche-perimetres-saisie');
+  const etat = document.getElementById('recherche-perimetres-etat');
+  const resultats = document.getElementById('recherche-perimetres-resultats');
+  function normaliser(texte) {
+    return texte.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+  const perimetres = Array.from(document.querySelectorAll('.fiche tr.perimetre, .fiche tr.local')).map(function (ligne) {
+    const code = ligne.cells[1].textContent.trim();
+    const appel = ligne.cells[3].querySelector('a').textContent.trim();
+    const lien = ligne.cells[4].querySelector('a');
+    const designation = lien.textContent.trim();
+    return { code, appel, designation, href: lien.getAttribute('href'),
+      recherche: normaliser(code + ' ' + appel + ' ' + designation) };
+  });
+  function afficher() {
+    const terme = normaliser(saisie.value);
+    resultats.replaceChildren();
+    resultats.hidden = true;
+    if (!terme) {
+      etat.textContent = 'Recherchez parmi les ' + perimetres.length + ' périmètres.';
+      return;
+    }
+    const mots = terme.split(' ');
+    const trouves = perimetres.filter(function (p) {
+      return mots.every(function (mot) { return p.recherche.includes(mot); });
+    });
+    etat.textContent = trouves.length === 0 ? 'Aucun périmètre trouvé.' :
+      trouves.length + (trouves.length === 1 ? ' périmètre trouvé.' : ' périmètres trouvés.');
+    trouves.forEach(function (p) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.setAttribute('href', p.href);
+      a.textContent = p.code + ' — ' + p.appel + ' — ' + p.designation;
+      li.appendChild(a);
+      resultats.appendChild(li);
+    });
+    resultats.hidden = trouves.length === 0;
+  }
+  formulaire.addEventListener('submit', function (event) { event.preventDefault(); afficher(); });
+  formulaire.addEventListener('reset', function (event) {
+    event.preventDefault();
+    saisie.value = '';
+    afficher();
+    saisie.focus();
+  });
+  saisie.addEventListener('input', afficher);
+  afficher();
+  zone.hidden = false;
+})();
+</script>
+</body>
 </html>
