@@ -16,3 +16,16 @@
 .avertissement[open] summary{border-bottom:2px solid var(--bleu);margin-bottom:14px}
 .avertissement summary:focus-visible{outline-offset:3px}
 @media screen and (max-width:767px){.avertissement{padding:0 12px}.avertissement summary{margin-left:-12px;margin-right:-12px;padding:13px 12px}}
+
+/* Harmonisation du menu avec le projet 70000 — écran uniquement. */
+@media screen{
+  main>header>nav.navigation{gap:10px;width:100%;min-width:0;margin:0 0 8px;padding:12px;background:#002b59;font-family:Poppins,Arial,sans-serif}
+  main>header>nav.navigation a{min-width:0;max-width:100%;border-color:#ffffff;background:#002b59;color:#ffce3e;font-family:inherit;font-size:12px;line-height:1.5;text-align:center;overflow-wrap:anywhere}
+  main>header>nav.navigation a[aria-current="page"],main>header>nav.navigation a:hover{background:#ffce3e;color:#002b59;border-color:#ffce3e}
+  main>header>nav.navigation .navigation-separator{background:#ffffff}
+}
+@media screen and (max-width:700px){
+  main>header>nav.navigation{padding:10px;gap:7px}
+  main>header>nav.navigation a{min-height:44px;padding:8px 12px}
+  main>header>nav.navigation .navigation-separator{display:none}
+}

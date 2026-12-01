@@ -104,3 +104,17 @@ main>header>.reference a[aria-current="page"]{font-weight:700;text-decoration:un
 main>header>.reference a{white-space:nowrap}
 #trajets [hidden],#moteur-recherche[hidden],#resultat[hidden],#trajets[hidden]{display:none}
 .affectation-bloc a{font-weight:600}
+
+/* Harmonisation du menu avec le projet 70000 — écran uniquement. */
+@media screen{
+  main>header>nav.reference,main>header>.mesure-reference{display:flex;align-items:center;align-content:flex-start;flex-wrap:wrap;gap:10px;width:100%;min-width:0;margin:0 0 8px;padding:12px;background:#002b59;font-family:Poppins,Arial,sans-serif;box-sizing:border-box}
+  main>header>nav.reference a,main>header>.mesure-reference>span:nth-child(odd){display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:0;max-width:100%;padding:8px 17px;border:2px solid #ffffff;border-radius:4px;background:#002b59;color:#ffce3e;font-family:inherit;font-size:12px;line-height:1.5;font-weight:600;letter-spacing:.035em;text-align:center;text-decoration:none;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
+  main>header>nav.reference a[aria-current="page"],main>header>nav.reference a:hover{background:#ffce3e;color:#002b59;border-color:#ffce3e;text-decoration:none;font-weight:600}
+  main>header>nav.reference a:focus-visible{outline:2px solid #ffffff;outline-offset:3px;text-decoration:none}
+  main>header>nav.reference>span[aria-hidden="true"],main>header>.mesure-reference>span:nth-child(even){flex:0 0 1px;width:1px;height:26px;background:#ffffff;color:transparent;font-size:0;line-height:0;overflow:hidden}
+}
+@media screen and (max-width:700px){
+  main>header>nav.reference,main>header>.mesure-reference{padding:10px;gap:7px}
+  main>header>nav.reference a,main>header>.mesure-reference>span:nth-child(odd){min-height:44px;padding:8px 12px}
+  main>header>nav.reference>span[aria-hidden="true"],main>header>.mesure-reference>span:nth-child(even){display:none}
+}
