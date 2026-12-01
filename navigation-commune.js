@@ -32,6 +32,24 @@
     const mq=window.matchMedia("(max-width:900px)");if(mq.addEventListener)mq.addEventListener("change",()=>setOpen(false));
     inner.append(current,toggle,links);bar.appendChild(inner);document.body.prepend(bar);
     source.classList.add("tdrb-original");document.body.classList.add("tdrb-menu-ready");
+    function fitMenu(){
+      bar.classList.remove("tdrb-menu-compact");
+      if(mq.matches)return;
+      const compact=links.scrollWidth>links.clientWidth+1;
+      bar.classList.toggle("tdrb-menu-compact",compact);
+      if(!compact)setOpen(false);
+    }
+    fitMenu();
+    window.addEventListener("resize",fitMenu,{passive:true});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitMenu);
+    if(typeof ResizeObserver==="function"){
+      let lastWidth=bar.clientWidth;
+      const observer=new ResizeObserver(()=>{
+        const width=bar.clientWidth;
+        if(width!==lastWidth){lastWidth=width;fitMenu();}
+      });
+      observer.observe(bar);
+    }
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
