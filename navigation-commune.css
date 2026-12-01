@@ -58,3 +58,16 @@
 @media screen and (max-width:360px){
   body>.tdrb-menu,body>.tdrb-source{width:calc(100% - 16px)}
 }
+
+/* Menu maintenu en haut de l’écran pendant le défilement. */
+@media screen{
+  body>.tdrb-menu,body>.tdrb-source{
+    position:sticky;
+    top:0;
+    z-index:3000;
+    max-height:100vh;
+    max-height:100dvh;
+    overflow-y:auto;
+    overscroll-behavior-y:contain;
+  }
+}
