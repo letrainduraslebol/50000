@@ -31,3 +31,6 @@ else{result.innerHTML='<section class="bloc">'+table(current.v[4],geo(current))+
 result.addEventListener("click",e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.target.closest("a")||String(window.getSelection()).length)return;const row=e.target.closest("tr.ligne-navigation");const a=row?.querySelector("a");if(a)location.href=a.href;});
 window.addEventListener("beforeprint",()=>{document.querySelectorAll("details").forEach(d=>{d.dataset.printWasOpen=d.open?"1":"0";d.open=true;});});window.addEventListener("afterprint",()=>{document.querySelectorAll("details").forEach(d=>{if(d.dataset.printWasOpen!==undefined){d.open=d.dataset.printWasOpen==="1";delete d.dataset.printWasOpen;}});});
 })();
+
+/* Navigation commune, indépendante des fonctions métier. */
+import("/navigation-commune.js").catch(()=>{});

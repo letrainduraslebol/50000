@@ -74,3 +74,6 @@ formulaireRecherche.addEventListener('input',filter);
 formulaireRecherche.addEventListener('change',filter);
 formulaireRecherche.addEventListener('submit',e=>{e.preventDefault();filter();});
 formulaireRecherche.addEventListener('reset',e=>{e.preventDefault();champsRecherche.forEach(id=>{document.getElementById(id).value='';});filtreEtat.value='';filtrePerimetreAffecte.value='';filter();});filter();
+
+/* Navigation commune, indépendante des fonctions métier. */
+import("/navigation-commune.js").catch(()=>{});
