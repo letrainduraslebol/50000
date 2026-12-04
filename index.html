@@ -74,6 +74,7 @@
     @media screen and (max-width:700px){.avertissement{padding:12px 14px;margin-bottom:20px}.avertissement h2{font-size:clamp(13px,3.7vw,15px)}}
     @media screen and (max-width:360px){.avertissement{padding:10px 10px}}
     @media print{.avertissement{break-inside:avoid}}
+      .carte .acces-lien:disabled{opacity:.55;cursor:default}
   </style>
 </head>
 <body>
@@ -89,12 +90,12 @@
         <li><article class="carte carte-visiteur">
           <div class="entete-carte"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><h3 class="capsule capsule-visiteur">Un visiteur</h3></div>
           <p class="description">Vous pouvez consulter les notions de référence de nos activités.</p>
-          <a class="acces-lien" href="/50000-public.html">ACCÉDER À L’ESPACE PUBLIC <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+          <a class="acces-lien" href="/50000-00500">ACCÉDER À L’ESPACE PUBLIC <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
         </article></li>
         <li><article class="carte carte-administrateur">
           <div class="entete-carte"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 4 8 8 10 4-2 8-5 8-10V6z"/><path d="m8 12 3 3 5-6"/></svg><h3 class="capsule capsule-administrateur">Un administrateur</h3></div>
           <p class="description">Accès réservé aux administrateurs.</p>
-          <a class="acces-lien" href="/50000-administrateur.html">ACCÉDER À L’ADMINISTRATION <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+          <button class="acces-lien" id="acces-administrateur" type="button" disabled>ACCÉDER À L’ADMINISTRATION <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><p class="etat" id="etat-connexion" role="status" aria-live="polite" hidden></p>
         </article></li>
       </ul>
     </section>
@@ -111,5 +112,33 @@
 <p><strong>Toute question relative à cette nomenclature doit nous être adressée directement à l’adresse <a href="mailto:contact@letrainduraslebol.fr">contact@letrainduraslebol.fr</a>, en joignant le lien de cette nomenclature.</strong></p>
 </aside>
   </main>
+<script type="module">
+const ADMIN_UID="jRBgNwyjApYB6MW6SO0bjMdtXAI3";
+const bouton=document.getElementById("acces-administrateur"),etat=document.getElementById("etat-connexion");
+function message(texte){etat.hidden=!texte;etat.textContent=texte;}
+function autorise(user){return !!user&&user.uid===ADMIN_UID;}
+try{
+  const [{initializeApp},{getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged}]=await Promise.all([import("https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js"),import("https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js")]);
+  const app=initializeApp({
+    apiKey:"AIzaSyBXoJSPawIYHqt4jPRHe1PbLRJ3-LOrlj8",
+    authDomain:"le-train-du-ras-le-bol---50000.firebaseapp.com",
+    projectId:"le-train-du-ras-le-bol---50000",
+    storageBucket:"le-train-du-ras-le-bol---50000.firebasestorage.app",
+    messagingSenderId:"453520001054",
+    appId:"1:453520001054:web:f6a1b2d384ef34bc79c60f"
+  }),auth=getAuth(app);
+  auth.languageCode="fr";const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});
+  onAuthStateChanged(auth,()=>{bouton.disabled=false;},e=>{bouton.disabled=true;message("Connexion indisponible : "+(e.code||e.message));});
+  bouton.addEventListener("click",async()=>{
+    bouton.disabled=true;message("Connexion Google en cours…");
+    try{
+      const user=autorise(auth.currentUser)?auth.currentUser:(await signInWithPopup(auth,provider)).user;
+      if(!autorise(user)||!autorise(auth.currentUser)){message("Ce compte n’est pas autorisé à accéder à l’administration.");return;}
+      window.location.assign("/50000-00900");
+    }catch(e){message(e.code==="auth/popup-closed-by-user"?"Connexion annulée. Vous pouvez réessayer.":"Connexion impossible : "+(e.code||e.message));}
+    finally{bouton.disabled=false;}
+  });
+}catch(e){bouton.disabled=true;message("Impossible de charger l’authentification Google.");}
+</script>
 </body>
 </html>
