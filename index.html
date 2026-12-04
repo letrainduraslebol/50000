@@ -1,4 +1,115 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>50000</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="/navigation-commune.css">
-<script defer src="/navigation-commune.js"></script>
-<style>body{margin:0;background:#ffffff;color:#002b59;font-family:Poppins,Arial,sans-serif}</style></head><body><nav class="tdrb-source" aria-label="Navigation principale"><a href="/" aria-current="page">ACCUEIL</a><a href="/50000.html">50000</a></nav></body></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>50000 – Les notions de référence | LE TRAIN DU RAS-LE-BOL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/navigation-commune.css">
+  <script defer src="/navigation-commune.js"></script>
+  <style>
+    :root{--document-largeur:1000px;--document-bleu:#002b59;--document-jaune:#ffce3e;--document-rouge:#ff3131}
+    *,*::before,*::after{box-sizing:border-box}
+    html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{margin:0;padding:0;font:13px/1.6 Poppins,Arial,sans-serif;color:var(--document-bleu);background:#fff}
+    p{margin:0}
+    main>header{display:block;width:100%;min-width:0;margin:0 0 22px;padding:0 0 12px;border-bottom:4px solid var(--document-jaune)}
+    .reference{display:block;margin:0;font-size:12px;line-height:18px;font-weight:600;letter-spacing:.045em}
+    main>header>h1{margin:0;padding:0;font-size:clamp(20px,3vw,26.4px);line-height:1.2;font-weight:700;overflow-wrap:anywhere}
+    .presentation{font-size:13px;line-height:1.65;font-weight:400}
+    h2{font-size:19px;line-height:1.4;margin:0 0 14px;font-weight:700}
+    .acces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+    @media screen and (min-width:701px){
+      .acces{position:relative}
+      .acces::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:4px;transform:translateX(-50%);background:#ffce3e;pointer-events:none}
+    }
+    .acces li{display:flex;min-width:0}
+    .carte{display:flex;flex-direction:column;align-items:stretch;width:100%;border:1px solid #d9dfe5;border-top:4px solid var(--document-jaune);background:#fff;padding:18px;gap:12px}
+    .carte-visiteur{border-color:#007700}
+    .carte-restreint{border-color:#550c80}
+    .carte-equipier,.carte-administrateur{border-color:#002b59}
+    .carte h3{margin:0;font-size:16px;line-height:1.4;font-weight:700}
+    .carte h3.capsule{display:inline-flex;flex:0 1 224px;align-items:center;justify-content:center;min-width:0;max-width:100%;height:42px;padding:4px 10px;border-radius:999px;overflow-wrap:anywhere;color:#ffffff;background:#002b59;text-align:center;line-height:1.2}
+    .carte h3.capsule-visiteur{background:#007700}
+    .carte h3.capsule-restreint{background:#550c80}
+    .carte h3.capsule-administrateur{color:#ffce3e}
+    .carte p{line-height:1.65}
+    .carte .description{flex:1}
+    .icone{width:36px;height:36px;display:block;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .entete-carte{display:flex;align-items:center;gap:14px;min-width:0}
+    .carte .acces-lien{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:4px;border:1px solid var(--document-bleu);background:var(--document-bleu);color:var(--document-jaune);font:600 12px/1.5 Poppins,Arial,sans-serif;text-align:left;padding:10px 12px;cursor:pointer;text-decoration:none}
+    .carte .acces-lien:hover{background:#16456f}
+    .carte .acces-lien:focus-visible{outline:2px solid var(--document-bleu);outline-offset:3px}
+    .carte .acces-lien svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+    .note{font-size:12px;color:#546579;margin:16px 0 0}
+    .etat{margin:0;padding:9px 10px;background:#f4f6f8;border-left:3px solid var(--document-jaune);font-size:12px}
+    .protection-donnees{margin:24px 0 0;color:#002b59;font-size:13px;line-height:1.65}
+    .protection-donnees h2{margin:0 0 14px;padding:10px 14px;background:#002b59;color:#ffce3e;font-size:15px;line-height:1.4;font-weight:700}
+    .protection-donnees p+p{margin-top:12px}
+    [hidden]{display:none!important}
+    @media screen{
+      html{overflow-y:scroll;scrollbar-gutter:stable both-edges}
+      body>main{display:block;width:calc(100% - 32px);max-width:var(--document-largeur);min-width:0;margin:36px auto 44px;padding:0}
+      main>header{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;row-gap:8px;align-items:start}
+    }
+    @media screen and (max-width:700px){
+      body>main{width:calc(100% - 24px);margin:22px auto 30px}
+      main>header{margin-bottom:18px;padding-bottom:10px}
+      main>header>h1{font-size:clamp(18px,4.2vw,22px);line-height:1.3}
+      .acces{grid-template-columns:minmax(0,1fr);gap:12px}
+      .carte{padding:14px}
+      .icone{width:32px;height:32px}
+      .entete-carte{gap:10px}
+      .carte h3.capsule{flex-basis:210px;height:40px;font-size:15px}
+    }
+    @media screen and (max-width:360px){body>main{width:calc(100% - 16px);margin-top:18px}}
+    @media print{@page{size:A4;margin:1cm}body>main{width:19cm;max-width:100%;margin:0;padding:0}.carte{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+      .avertissement{width:100%;margin:24px 0;padding:16px 18px;border:4px solid #ff3131;background:#fff;color:#002b59;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+    .avertissement h2{margin:0 0 12px;font-size:15px;line-height:1.35;font-weight:700;color:#ff3131}
+    .avertissement p{margin:0 0 10px}
+    .avertissement p:last-child{margin-bottom:0}
+    .avertissement a{color:#002b59}
+    @media screen and (max-width:700px){.avertissement{padding:12px 14px;margin-bottom:20px}.avertissement h2{font-size:clamp(13px,3.7vw,15px)}}
+    @media screen and (max-width:360px){.avertissement{padding:10px 10px}}
+    @media print{.avertissement{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <nav class="navigation-70000 tdrb-source" aria-label="Navigation principale"><a href="/" aria-current="page">ACCUEIL</a></nav>
+      <h1>LES NOTIONS DE REFERENCE.</h1>
+      <p class="presentation">Bienvenue sur le site des notions de référence de nos activités.</p>
+    </header>
+    <section aria-labelledby="titre-acces">
+      <h2 id="titre-acces">Vous êtes...</h2>
+      <ul class="acces">
+        <li><article class="carte carte-visiteur">
+          <div class="entete-carte"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><h3 class="capsule capsule-visiteur">Un visiteur</h3></div>
+          <p class="description">Vous pouvez consulter les notions de référence de nos activités.</p>
+          <a class="acces-lien" href="/50000-public.html">ACCÉDER À L’ESPACE PUBLIC <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        </article></li>
+        <li><article class="carte carte-administrateur">
+          <div class="entete-carte"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 4 8 8 10 4-2 8-5 8-10V6z"/><path d="m8 12 3 3 5-6"/></svg><h3 class="capsule capsule-administrateur">Un administrateur</h3></div>
+          <p class="description">Accès réservé aux administrateurs.</p>
+          <a class="acces-lien" href="/50000-administrateur.html">ACCÉDER À L’ADMINISTRATION <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        </article></li>
+      </ul>
+    </section>
+    <aside class="avertissement" aria-labelledby="avertissement-titre">
+<h2 id="avertissement-titre">PRÉCISIONS ET AVERTISSEMENT</h2>
+<p>Cette nomenclature concerne exclusivement notre fonctionnement, notre organisation géographique et nos méthodes de travail.</p>
+<p>Nos regroupements, nos secteurs et nos périmètres constituent un découpage géographique propre à nos activités, totalement indépendant de ceux établis par les transporteurs ferroviaires, les autorités organisatrices, les collectifs et les associations.</p>
+<p>Il s'agit de nos notions de référence.</p>
+<p>Cette organisation n’a en aucun cas pour objectif d’organiser ou de réorganiser les transports ferroviaires.</p>
+<p>Nous n’intervenons à aucun titre dans la gestion, l’organisation opérationnelle ou l’exécution des services de transport ferroviaire.</p>
+<p>Nous fonctionnons en toute autonomie, indépendamment de toute autre partie.</p>
+<p><strong>Nous ne sommes pas une entreprise ferroviaire.</strong></p>
+<p style="color:#ff3131"><strong>Ne sollicitez pas les transporteurs ferroviaires, les autorités organisatrices, les collectifs ou les associations au sujet de cette nomenclature.</strong></p>
+<p><strong>Toute question relative à cette nomenclature doit nous être adressée directement à l’adresse <a href="mailto:contact@letrainduraslebol.fr">contact@letrainduraslebol.fr</a>, en joignant le lien de cette nomenclature.</strong></p>
+</aside>
+  </main>
+</body>
+</html>
