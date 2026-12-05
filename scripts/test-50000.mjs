@@ -52,7 +52,7 @@ async function setup(cloud){const context=await browser.newContext();await conte
 try{
  for(const cloud of [false,true]){
  const {context,page}=await setup(cloud);const perim="/50000-00953-53000-54100-54135-PLBVS";await page.goto(origin+perim);await page.locator(".work-block").first().waitFor();
- const first=page.locator(".work-block").first();assert.match(await first.locator("summary").innerText(),/BEAUVAIS — GRANDVILLIERS — ABANCOURT/);
+ const first=page.locator(".work-block").first();assert.match(await first.locator(":scope > summary").innerText(),/BEAUVAIS — GRANDVILLIERS — ABANCOURT/);
  await first.locator('summary button[data-work-open]').click();await first.locator(".work-edit").waitFor();
  const rows=first.locator('[data-side="first"] .stop-row');const initial=await rows.nth(1).locator("input").inputValue(),next=await rows.nth(2).locator("input").inputValue();
  await rows.nth(1).locator('[data-stop="down"]').click();assert.equal(await rows.nth(1).locator("input").inputValue(),next);
