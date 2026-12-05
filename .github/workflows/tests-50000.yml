@@ -1,0 +1,25 @@
+name: Contrôles fonctionnels du 50000
+on:
+  push:
+    branches: [main]
+    paths:
+      - '50000-*.js'
+      - '50000-*.mjs'
+      - '50000-*.html'
+      - '50000-*.css'
+      - 'scripts/test-50000.mjs'
+      - '.github/workflows/tests-50000.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-50000.mjs
