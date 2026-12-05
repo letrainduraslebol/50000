@@ -77,3 +77,6 @@ formulaireRecherche.addEventListener('reset',e=>{e.preventDefault();champsRecher
 
 /* Navigation commune, indépendante des fonctions métier. */
 import("/navigation-commune.js").catch(()=>{});
+
+/* Migration de la navigation seulement : le référentiel Y5500 est retiré. */
+(function(){function redirectLegacyLinks(){for(const a of document.querySelectorAll('a[href="50000-Y5500.html"],a[href="/50000-Y5500.html"],a[href="/50000-Y5500"]')){a.setAttribute("href","/50000-00950");if(a.textContent.trim()==="50000-Y5500")a.textContent="50000-00950";}for(const s of document.querySelectorAll(".mesure-reference span"))if(s.textContent.trim()==="50000-Y5500")s.textContent="50000-00950";}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",redirectLegacyLinks,{once:true});else redirectLegacyLinks();})();
