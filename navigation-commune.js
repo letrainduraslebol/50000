@@ -2,6 +2,13 @@
 (function(){
   "use strict";
   function init(){
+    // Rediriger la navigation des anciens outils avant de construire le menu.
+    for(const a of document.querySelectorAll("a[href]")){
+      const ref=a.getAttribute("href").replace(/^\//,"").replace(/\.html$/,"");
+      const targets={"50000-99555":["/50000-00986#inventaire","INVENTAIRE"],"50000-99556":["/50000-00986?etat=oui#inventaire","TRAJETS AFFECTÉS"],"50000-Y5500":["/50000-00550","ORGANIGRAMME"]};
+      if(Object.hasOwn(targets,ref)){const [href,label]=targets[ref];a.setAttribute("href",href);if(a.textContent.trim()===ref)a.textContent=label;}
+    }
+    for(const span of document.querySelectorAll(".mesure-reference span")){const labels={"50000-99555":"INVENTAIRE","50000-99556":"TRAJETS AFFECTÉS"};if(Object.hasOwn(labels,span.textContent.trim()))span.textContent=labels[span.textContent.trim()];}
     if(document.querySelector(".tdrb-menu"))return;
     const source=document.querySelector("body > .tdrb-source, main > header > nav.navigation-70000, main > header > nav.navigation, main > header > nav.reference");
     if(!source)return;
