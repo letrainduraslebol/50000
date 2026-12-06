@@ -12,7 +12,7 @@ let rows=[],token="";
 do{const res=await fetch(base+"?pageSize=200"+(token?"&pageToken="+encodeURIComponent(token):""));if(res.status===403){console.log("Firebase public non activé ; aucune modification.");process.exit(0);}if(!res.ok)throw Error("Lecture des publications : "+res.status);const data=await res.json();rows.push(...(data.documents||[]).map(d=>Object.fromEntries(Object.entries(d.fields||{}).map(([k,v])=>[k,decode(v)]))));token=data.nextPageToken||"";}while(token);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const files=[],manifest=[],seen=new Set();
-for(const s of rows.filter(x=>x.published===true&&x.family==="SF").sort((a,b)=>a.publicRef.localeCompare(b.publicRef))){
+for(const s of rows.filter(x=>x.published===true&&x.family==="SF"&&!String(x.publicRef||"").startsWith("00554-")).sort((a,b)=>a.publicRef.localeCompare(b.publicRef))){
  if(!/^[a-zA-Z0-9_-]{1,80}$/.test(s.id)||!/^5[1-4]\d{3}$/.test(s.code)||!/^SF(?:[A-Z]{3})?$/.test(s.call)||typeof s.name!=="string")throw Error("SF publié non conforme.");
  const refs=serviceRefs(geo,s);if(refs.publicRef!==s.publicRef||refs.adminRef!==s.adminRef)throw Error("Référence publique incohérente : "+s.code);
  const title=s.code+" — "+s.call+" — "+s.name;
