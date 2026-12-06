@@ -90,7 +90,7 @@
         <li><article class="carte carte-visiteur">
           <div class="entete-carte"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><h3 class="capsule capsule-visiteur">Un visiteur</h3></div>
           <p class="description">Vous pouvez consulter les notions de référence de nos activités.</p>
-          <a class="acces-lien" href="/50000-00500">ACCÉDER À L’ESPACE PUBLIC <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+          <a class="acces-lien" href="/00500">ACCÉDER À L’ESPACE PUBLIC <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
         </article></li>
         <li><article class="carte carte-administrateur">
           <div class="entete-carte"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 4 8 8 10 4-2 8-5 8-10V6z"/><path d="m8 12 3 3 5-6"/></svg><h3 class="capsule capsule-administrateur">Un administrateur</h3></div>
@@ -134,7 +134,7 @@ try{
     try{
       const user=autorise(auth.currentUser)?auth.currentUser:(await signInWithPopup(auth,provider)).user;
       if(!autorise(user)||!autorise(auth.currentUser)){message("Ce compte n’est pas autorisé à accéder à l’administration.");return;}
-      window.location.assign("/50000-00900");
+      window.location.assign("/00980");
     }catch(e){message(e.code==="auth/popup-closed-by-user"?"Connexion annulée. Vous pouvez réessayer.":"Connexion impossible : "+(e.code||e.message));}
     finally{bouton.disabled=false;}
   });

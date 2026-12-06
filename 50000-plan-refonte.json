@@ -1,0 +1,3717 @@
+{
+  "": {
+    "title": "Page de connexion",
+    "kind": "home",
+    "entity": ""
+  },
+  "00500": {
+    "title": "Page d’accueil des visiteurs",
+    "kind": "visitor",
+    "entity": ""
+  },
+  "00510": {
+    "title": "Page d’accueil des cours sur les notions de référence",
+    "kind": "courses",
+    "entity": ""
+  },
+  "00511": {
+    "title": "Définition et utilité des notions de référence",
+    "kind": "empty",
+    "entity": ""
+  },
+  "00512": {
+    "title": "Architecture des notions de référence",
+    "kind": "empty",
+    "entity": ""
+  },
+  "00513": {
+    "title": "Système de codification des notions de référence",
+    "kind": "empty",
+    "entity": ""
+  },
+  "00514": {
+    "title": "Déclinaisons de la codification des notions de référence",
+    "kind": "empty",
+    "entity": ""
+  },
+  "00515": {
+    "title": "Trajectoires, l’actualité des notions de référence",
+    "kind": "news",
+    "entity": ""
+  },
+  "00516": {
+    "title": "Édition nationale",
+    "kind": "empty",
+    "entity": ""
+  },
+  "00517": {
+    "title": "Édition Sud-Est",
+    "kind": "edition",
+    "entity": ""
+  },
+  "00518": {
+    "title": "Édition Grand-Ouest",
+    "kind": "edition",
+    "entity": ""
+  },
+  "00519": {
+    "title": "Édition Grand-Nord",
+    "kind": "edition",
+    "entity": ""
+  },
+  "00550": {
+    "title": "Les regroupements, les secteurs, les périmètres et leurs services",
+    "kind": "public-index",
+    "entity": ""
+  },
+  "00954": {
+    "title": "Nomenclature des arrêts",
+    "kind": "stops",
+    "entity": ""
+  },
+  "00971": {
+    "title": "Mode opératoire",
+    "kind": "guide",
+    "entity": ""
+  },
+  "00972": {
+    "title": "Calendriers des mises à jour",
+    "kind": "empty",
+    "entity": ""
+  },
+  "00973": {
+    "title": "Importation des données",
+    "kind": "import",
+    "entity": ""
+  },
+  "00974": {
+    "title": "Tri et répartition",
+    "kind": "org",
+    "entity": ""
+  },
+  "00976": {
+    "title": "Suivi des opérations",
+    "kind": "history",
+    "entity": ""
+  },
+  "00977": {
+    "title": "Consignes sur les cas particuliers",
+    "kind": "empty",
+    "entity": ""
+  },
+  "00979": {
+    "title": "Réservé",
+    "kind": "empty",
+    "entity": ""
+  },
+  "00980": {
+    "title": "Les regroupements, les secteurs, les périmètres et leurs services",
+    "kind": "admin-index",
+    "entity": ""
+  },
+  "00517-51100": {
+    "title": "Édition Vallée du Rhône, Préalpes et Terres Lémaniques et Savoyardes.",
+    "kind": "edition-sector",
+    "entity": "SGVRP"
+  },
+  "00517-51100-51100": {
+    "title": "Édition du Périmètre Gestionnaire de Lyon",
+    "kind": "empty",
+    "entity": "PGLYN"
+  },
+  "00517-51100-51120": {
+    "title": "Édition du Périmètre Local de Grenoble",
+    "kind": "empty",
+    "entity": "PLGBL"
+  },
+  "00517-51100-51135": {
+    "title": "Édition du Périmètre Local de Saint-Étienne",
+    "kind": "empty",
+    "entity": "PLSET"
+  },
+  "00517-52100-52100": {
+    "title": "Édition du Périmètre Coordinateur d’Annecy",
+    "kind": "empty",
+    "entity": "PCACY"
+  },
+  "00517-52100-52120": {
+    "title": "Édition du Périmètre Local de Chambéry",
+    "kind": "empty",
+    "entity": "PLCHY"
+  },
+  "00517-52100-52135": {
+    "title": "Édition du Périmètre Local d’Annemasse",
+    "kind": "empty",
+    "entity": "PLASS"
+  },
+  "00517-51200": {
+    "title": "Édition Rhône Méditerranéen, Languedoc, Alpes et Littoral Azuréen",
+    "kind": "edition-sector",
+    "entity": "SGRML"
+  },
+  "00517-51200-51200": {
+    "title": "Édition du Périmètre Gestionnaire d’Avignon",
+    "kind": "empty",
+    "entity": "PGAVG"
+  },
+  "00517-51200-51220": {
+    "title": "Édition du Périmètre Local de Nîmes",
+    "kind": "empty",
+    "entity": "PLNMS"
+  },
+  "00517-51200-51235": {
+    "title": "Édition du Périmètre Local de Narbonne",
+    "kind": "empty",
+    "entity": "PLNBN"
+  },
+  "00517-52200-52200": {
+    "title": "Édition du Périmètre Coordinateur de Toulon",
+    "kind": "empty",
+    "entity": "PCTLN"
+  },
+  "00517-52200-52220": {
+    "title": "Édition du Périmètre Local de Nice",
+    "kind": "empty",
+    "entity": "PLNCE"
+  },
+  "00517-52200-52235": {
+    "title": "Édition du Périmètre Local de Gap",
+    "kind": "empty",
+    "entity": "PLGAP"
+  },
+  "00517-51300": {
+    "title": "Édition Massifs Auvergnats et Lozériens, Plateaux Bourguignons et Morvan",
+    "kind": "edition-sector",
+    "entity": "SGMAL"
+  },
+  "00517-51300-51300": {
+    "title": "Édition du Périmètre Gestionnaire de Clermont-Ferrand",
+    "kind": "empty",
+    "entity": "PGCLF"
+  },
+  "00517-51300-51320": {
+    "title": "Édition du Périmètre Local de Montluçon",
+    "kind": "empty",
+    "entity": "PLMLC"
+  },
+  "00517-51300-51335": {
+    "title": "Édition du Périmètre Local de Mende",
+    "kind": "empty",
+    "entity": "PLMDE"
+  },
+  "00517-52300-52300": {
+    "title": "Édition du Périmètre Coordinateur de Dijon",
+    "kind": "empty",
+    "entity": "PCDJN"
+  },
+  "00517-52300-52320": {
+    "title": "Édition du Périmètre Local de Nevers",
+    "kind": "empty",
+    "entity": "PLNVS"
+  },
+  "00517-52300-52335": {
+    "title": "Édition du Périmètre Local de Laroche-Migennes",
+    "kind": "empty",
+    "entity": "PLLRM"
+  },
+  "00517-51400": {
+    "title": "Édition Jura et Trouée de Belfort",
+    "kind": "edition-sector",
+    "entity": "SGJTB"
+  },
+  "00517-51400-51400": {
+    "title": "Édition du Périmètre Gestionnaire de Besançon",
+    "kind": "empty",
+    "entity": "PGBSN"
+  },
+  "00517-51400-51420": {
+    "title": "Édition du Périmètre Local de Belfort",
+    "kind": "empty",
+    "entity": "PLBFT"
+  },
+  "00517-51400-51435": {
+    "title": "Édition du Périmètre Local de Frasne",
+    "kind": "empty",
+    "entity": "PLFSN"
+  },
+  "00518-51600": {
+    "title": "Édition Bassin Garonnais, Pyrénées et Terres du Limousin et du Périgord",
+    "kind": "edition-sector",
+    "entity": "SGBGP"
+  },
+  "00518-51600-51600": {
+    "title": "Édition du Périmètre Gestionnaire de Toulouse",
+    "kind": "empty",
+    "entity": "PGTLS"
+  },
+  "00518-51600-51620": {
+    "title": "Édition du Périmètre Local de Dax",
+    "kind": "empty",
+    "entity": "PLDAX"
+  },
+  "00518-51600-51635": {
+    "title": "Édition du Périmètre Local de Foix",
+    "kind": "empty",
+    "entity": "PLFOX"
+  },
+  "00518-52600-52600": {
+    "title": "Édition du Périmètre Coordinateur de Limoges",
+    "kind": "empty",
+    "entity": "PCLMG"
+  },
+  "00518-52600-52620": {
+    "title": "Édition du Périmètre Local de Brive-la-Gaillarde",
+    "kind": "empty",
+    "entity": "PLBLG"
+  },
+  "00518-52600-52635": {
+    "title": "Édition du Périmètre Local de Périgueux",
+    "kind": "empty",
+    "entity": "PLPGX"
+  },
+  "00518-51700": {
+    "title": "Édition Littoral Atlantique, Poitou, Vallée de la Loire et Beauce",
+    "kind": "edition-sector",
+    "entity": "SGLAP"
+  },
+  "00518-51700-51700": {
+    "title": "Édition du Périmètre Gestionnaire de Bordeaux",
+    "kind": "empty",
+    "entity": "PGBDX"
+  },
+  "00518-51700-51720": {
+    "title": "Édition du Périmètre Local de Poitiers",
+    "kind": "empty",
+    "entity": "PLPTS"
+  },
+  "00518-51700-51735": {
+    "title": "Édition du Périmètre Local de Saintes",
+    "kind": "empty",
+    "entity": "PLSTS"
+  },
+  "00518-52700-52700": {
+    "title": "Édition du Périmètre Coordinateur de Tours",
+    "kind": "empty",
+    "entity": "PCTRS"
+  },
+  "00518-52700-52720": {
+    "title": "Édition du Périmètre Local d’Orléans",
+    "kind": "empty",
+    "entity": "PLOLS"
+  },
+  "00518-52700-52735": {
+    "title": "Édition du Périmètre Local de Chartres",
+    "kind": "empty",
+    "entity": "PLCHS"
+  },
+  "00518-51800": {
+    "title": "Édition Littoraux Bretons, Armorique, Loire Océane et Maine",
+    "kind": "edition-sector",
+    "entity": "SGLBA"
+  },
+  "00518-51800-51800": {
+    "title": "Édition du Périmètre Gestionnaire de Rennes",
+    "kind": "empty",
+    "entity": "PGRNS"
+  },
+  "00518-51800-51820": {
+    "title": "Édition du Périmètre Local de Brest",
+    "kind": "empty",
+    "entity": "PLBST"
+  },
+  "00518-51800-51835": {
+    "title": "Édition du Périmètre Local de Saint-Brieuc",
+    "kind": "empty",
+    "entity": "PLSBC"
+  },
+  "00518-52800-52800": {
+    "title": "Édition du Périmètre Coordinateur de Nantes",
+    "kind": "empty",
+    "entity": "PCNTS"
+  },
+  "00518-52800-52820": {
+    "title": "Édition du Périmètre Local du Mans",
+    "kind": "empty",
+    "entity": "PLLMS"
+  },
+  "00518-52800-52835": {
+    "title": "Édition du Périmètre Local d’Angers",
+    "kind": "empty",
+    "entity": "PLAGS"
+  },
+  "00518-51900": {
+    "title": "Édition Côtes Normandes et Seine",
+    "kind": "edition-sector",
+    "entity": "SGCNS"
+  },
+  "00518-51900-51900": {
+    "title": "Édition du Périmètre Gestionnaire de Caen",
+    "kind": "empty",
+    "entity": "PGCEN"
+  },
+  "00518-51900-51920": {
+    "title": "Édition du Périmètre Local de Rouen",
+    "kind": "empty",
+    "entity": "PLREN"
+  },
+  "00518-51900-51935": {
+    "title": "Édition du Périmètre Local du Havre",
+    "kind": "empty",
+    "entity": "PLLHV"
+  },
+  "00519-53100": {
+    "title": "Édition Flandres, Hainaut, Picardie et Côte d’Opale",
+    "kind": "edition-sector",
+    "entity": "SGFLH"
+  },
+  "00519-53100-53100": {
+    "title": "Édition du Périmètre Gestionnaire de Lille",
+    "kind": "empty",
+    "entity": "PGLLE"
+  },
+  "00519-53100-53120": {
+    "title": "Édition du Périmètre Local d’Aulnoye-Aymeries",
+    "kind": "empty",
+    "entity": "PLAYA"
+  },
+  "00519-53100-53135": {
+    "title": "Édition du Périmètre Local de Dunkerque",
+    "kind": "empty",
+    "entity": "PLDKQ"
+  },
+  "00519-54100-54100": {
+    "title": "Édition du Périmètre Coordinateur d’Amiens",
+    "kind": "empty",
+    "entity": "PCAMN"
+  },
+  "00519-54100-54120": {
+    "title": "Édition du Périmètre Local de Tergnier",
+    "kind": "empty",
+    "entity": "PLTGN"
+  },
+  "00519-54100-54135": {
+    "title": "Édition du Périmètre Local de Beauvais",
+    "kind": "empty",
+    "entity": "PLBVS"
+  },
+  "00519-53200": {
+    "title": "Édition Pays Champenois et Ardennais, Parcs Vosgiens et Moselle",
+    "kind": "edition-sector",
+    "entity": "SGPCA"
+  },
+  "00519-53200-53200": {
+    "title": "Édition du Périmètre Gestionnaire de Reims",
+    "kind": "empty",
+    "entity": "PGRMS"
+  },
+  "00519-53200-53220": {
+    "title": "Édition du Périmètre Local de Charleville-Mézières",
+    "kind": "empty",
+    "entity": "PLCMZ"
+  },
+  "00519-53200-53235": {
+    "title": "Édition du Périmètre Local de Châlons-en-Champagne",
+    "kind": "empty",
+    "entity": "PLCCG"
+  },
+  "00519-54200-54200": {
+    "title": "Édition du Périmètre Coordinateur de Metz",
+    "kind": "empty",
+    "entity": "PCMTZ"
+  },
+  "00519-54200-54220": {
+    "title": "Édition du Périmètre Local de Nancy",
+    "kind": "empty",
+    "entity": "PLNCY"
+  },
+  "00519-54200-54235": {
+    "title": "Édition du Périmètre Local d’Épinal",
+    "kind": "empty",
+    "entity": "PLEPL"
+  },
+  "00519-53300": {
+    "title": "Édition Pays Alsaciens et Rhénans",
+    "kind": "edition-sector",
+    "entity": "SGPAR"
+  },
+  "00519-53300-53300": {
+    "title": "Édition du Périmètre Gestionnaire de Strasbourg",
+    "kind": "empty",
+    "entity": "PGSBG"
+  },
+  "00519-53300-53320": {
+    "title": "Édition du Périmètre Local de Mulhouse",
+    "kind": "empty",
+    "entity": "PLMHS"
+  },
+  "00519-53300-53335": {
+    "title": "Édition du Périmètre Local de Colmar",
+    "kind": "empty",
+    "entity": "PLCLM"
+  },
+  "00978-00200": {
+    "title": "Mode opératoire : accueil",
+    "kind": "guide",
+    "entity": ""
+  },
+  "00978-00201-50500": {
+    "title": "Présentation générale des notions de référence",
+    "kind": "guide",
+    "entity": ""
+  },
+  "00978-00201-50555": {
+    "title": "Organisation des notions de référence",
+    "kind": "guide",
+    "entity": ""
+  },
+  "00978-00201-50555-00101": {
+    "title": "Règles de nomenclature et de codification",
+    "kind": "guide",
+    "entity": ""
+  },
+  "00978-00201-50555-00106": {
+    "title": "Importation des données",
+    "kind": "guide",
+    "entity": ""
+  },
+  "00978-00201-50555-00107": {
+    "title": "Tri et répartition",
+    "kind": "guide",
+    "entity": ""
+  },
+  "00978-00201-50555-00111": {
+    "title": "Construction des services ferroviaires",
+    "kind": "guide",
+    "entity": ""
+  },
+  "00978-00201-50555-00112": {
+    "title": "Codification des services ferroviaires",
+    "kind": "guide",
+    "entity": ""
+  },
+  "00978-00201-50555-00113": {
+    "title": "Classement des services ferroviaires",
+    "kind": "guide",
+    "entity": ""
+  },
+  "00978-00201-50555-00114": {
+    "title": "Publication des services ferroviaires",
+    "kind": "guide",
+    "entity": ""
+  },
+  "00978-00201-50555-00116": {
+    "title": "Nomenclature finalisée et référentiel des arrêts",
+    "kind": "guide",
+    "entity": ""
+  },
+  "00978-00201-50555-00117": {
+    "title": "Historique, sauvegarde et restauration",
+    "kind": "guide",
+    "entity": ""
+  },
+  "00978-00201-50555-00118": {
+    "title": "Gestion des anomalies et résolution des difficultés",
+    "kind": "guide",
+    "entity": ""
+  },
+  "00551": {
+    "title": "La présentation des regroupements, des secteurs, des périmètres : pavés",
+    "kind": "tiles",
+    "entity": ""
+  },
+  "00551-51000": {
+    "title": "Le Regroupement des Mobilités du Sud-Est",
+    "kind": "tiles",
+    "entity": "RMSUE"
+  },
+  "00551-51100": {
+    "title": "Le Secteur Gestionnaire de la Vallée du Rhône et des Préalpes",
+    "kind": "tiles",
+    "entity": "SGVRP"
+  },
+  "00551-51100-51100-PGLYN": {
+    "title": "Le Périmètre Gestionnaire de Lyon",
+    "kind": "tiles",
+    "entity": "PGLYN"
+  },
+  "00551-51100-51120-PLGBL": {
+    "title": "Le Périmètre Local de Grenoble",
+    "kind": "tiles",
+    "entity": "PLGBL"
+  },
+  "00551-51100-51135-PLSET": {
+    "title": "Le Périmètre Local de Saint-Étienne",
+    "kind": "tiles",
+    "entity": "PLSET"
+  },
+  "00551-51200": {
+    "title": "Le Secteur Gestionnaire du Rhône Méditerranéen et du Languedoc",
+    "kind": "tiles",
+    "entity": "SGRML"
+  },
+  "00551-51200-51200-PGAVG": {
+    "title": "Le Périmètre Gestionnaire d’Avignon",
+    "kind": "tiles",
+    "entity": "PGAVG"
+  },
+  "00551-51200-51220-PLNMS": {
+    "title": "Le Périmètre Local de Nîmes",
+    "kind": "tiles",
+    "entity": "PLNMS"
+  },
+  "00551-51200-51235-PLNBN": {
+    "title": "Le Périmètre Local de Narbonne",
+    "kind": "tiles",
+    "entity": "PLNBN"
+  },
+  "00551-51300": {
+    "title": "Le Secteur Gestionnaire des Massifs Auvergnats et Lozériens",
+    "kind": "tiles",
+    "entity": "SGMAL"
+  },
+  "00551-51300-51300-PGCLF": {
+    "title": "Le Périmètre Gestionnaire de Clermont-Ferrand",
+    "kind": "tiles",
+    "entity": "PGCLF"
+  },
+  "00551-51300-51320-PLMLC": {
+    "title": "Le Périmètre Local de Montluçon",
+    "kind": "tiles",
+    "entity": "PLMLC"
+  },
+  "00551-51300-51335-PLMDE": {
+    "title": "Le Périmètre Local de Mende",
+    "kind": "tiles",
+    "entity": "PLMDE"
+  },
+  "00551-51400": {
+    "title": "Le Secteur Gestionnaire du Jura et de la Trouée de Belfort",
+    "kind": "tiles",
+    "entity": "SGJTB"
+  },
+  "00551-51400-51400-PGBSN": {
+    "title": "Le Périmètre Gestionnaire de Besançon",
+    "kind": "tiles",
+    "entity": "PGBSN"
+  },
+  "00551-51400-51420-PLBFT": {
+    "title": "Le Périmètre Local de Belfort",
+    "kind": "tiles",
+    "entity": "PLBFT"
+  },
+  "00551-51400-51435-PLFSN": {
+    "title": "Le Périmètre Local de Frasne",
+    "kind": "tiles",
+    "entity": "PLFSN"
+  },
+  "00551-51500": {
+    "title": "Le Regroupement des Mobilités du Grand-Ouest",
+    "kind": "tiles",
+    "entity": "RMGRO"
+  },
+  "00551-51600": {
+    "title": "Le Secteur Gestionnaire du Bassin Garonnais et des Pyrénées",
+    "kind": "tiles",
+    "entity": "SGBGP"
+  },
+  "00551-51600-51600-PGTLS": {
+    "title": "Le Périmètre Gestionnaire de Toulouse",
+    "kind": "tiles",
+    "entity": "PGTLS"
+  },
+  "00551-51600-51620-PLDAX": {
+    "title": "Le Périmètre Local de Dax",
+    "kind": "tiles",
+    "entity": "PLDAX"
+  },
+  "00551-51600-51635-PLFOX": {
+    "title": "Le Périmètre Local de Foix",
+    "kind": "tiles",
+    "entity": "PLFOX"
+  },
+  "00551-51700": {
+    "title": "Le Secteur Gestionnaire du Littoral Atlantique et du Poitou",
+    "kind": "tiles",
+    "entity": "SGLAP"
+  },
+  "00551-51700-51700-PGBDX": {
+    "title": "Le Périmètre Gestionnaire de Bordeaux",
+    "kind": "tiles",
+    "entity": "PGBDX"
+  },
+  "00551-51700-51720-PLPTS": {
+    "title": "Le Périmètre Local de Poitiers",
+    "kind": "tiles",
+    "entity": "PLPTS"
+  },
+  "00551-51700-51735-PLSTS": {
+    "title": "Le Périmètre Local de Saintes",
+    "kind": "tiles",
+    "entity": "PLSTS"
+  },
+  "00551-51800": {
+    "title": "Le Secteur Gestionnaire des Littoraux Bretons et d’Armorique",
+    "kind": "tiles",
+    "entity": "SGLBA"
+  },
+  "00551-51800-51800-PGRNS": {
+    "title": "Le Périmètre Gestionnaire de Rennes",
+    "kind": "tiles",
+    "entity": "PGRNS"
+  },
+  "00551-51800-51820-PLBST": {
+    "title": "Le Périmètre Local de Brest",
+    "kind": "tiles",
+    "entity": "PLBST"
+  },
+  "00551-51800-51835-PLSBC": {
+    "title": "Le Périmètre Local de Saint-Brieuc",
+    "kind": "tiles",
+    "entity": "PLSBC"
+  },
+  "00551-51900": {
+    "title": "Le Secteur Gestionnaire des Côtes Normandes et de la Seine",
+    "kind": "tiles",
+    "entity": "SGCNS"
+  },
+  "00551-51900-51900-PGCEN": {
+    "title": "Le Périmètre Gestionnaire de Caen",
+    "kind": "tiles",
+    "entity": "PGCEN"
+  },
+  "00551-51900-51920-PLREN": {
+    "title": "Le Périmètre Local de Rouen",
+    "kind": "tiles",
+    "entity": "PLREN"
+  },
+  "00551-51900-51935-PLLHV": {
+    "title": "Le Périmètre Local du Havre",
+    "kind": "tiles",
+    "entity": "PLLHV"
+  },
+  "00551-52100": {
+    "title": "Le Secteur Coordinateur des Terres Savoyardes et Lémaniques",
+    "kind": "tiles",
+    "entity": "SCTSL"
+  },
+  "00551-52100-52100-PCACY": {
+    "title": "Le Périmètre Coordinateur d’Annecy",
+    "kind": "tiles",
+    "entity": "PCACY"
+  },
+  "00551-52100-52120-PLCHY": {
+    "title": "Le Périmètre Local de Chambéry",
+    "kind": "tiles",
+    "entity": "PLCHY"
+  },
+  "00551-52100-52135-PLASS": {
+    "title": "Le Périmètre Local d’Annemasse",
+    "kind": "tiles",
+    "entity": "PLASS"
+  },
+  "00551-52200": {
+    "title": "Le Secteur Coordinateur des Alpes et du Littoral Azuréen",
+    "kind": "tiles",
+    "entity": "SCALA"
+  },
+  "00551-52200-52200-PCTLN": {
+    "title": "Le Périmètre Coordinateur de Toulon",
+    "kind": "tiles",
+    "entity": "PCTLN"
+  },
+  "00551-52200-52220-PLNCE": {
+    "title": "Le Périmètre Local de Nice",
+    "kind": "tiles",
+    "entity": "PLNCE"
+  },
+  "00551-52200-52235-PLGAP": {
+    "title": "Le Périmètre Local de Gap",
+    "kind": "tiles",
+    "entity": "PLGAP"
+  },
+  "00551-52300": {
+    "title": "Le Secteur Coordinateur des Plateaux Bourguignons et du Morvan",
+    "kind": "tiles",
+    "entity": "SCPBM"
+  },
+  "00551-52300-52300-PCDJN": {
+    "title": "Le Périmètre Coordinateur de Dijon",
+    "kind": "tiles",
+    "entity": "PCDJN"
+  },
+  "00551-52300-52320-PLNVS": {
+    "title": "Le Périmètre Local de Nevers",
+    "kind": "tiles",
+    "entity": "PLNVS"
+  },
+  "00551-52300-52335-PLLRM": {
+    "title": "Le Périmètre Local de Laroche-Migennes",
+    "kind": "tiles",
+    "entity": "PLLRM"
+  },
+  "00551-52600": {
+    "title": "Le Secteur Coordinateur des Terres du Limousin et du Périgord",
+    "kind": "tiles",
+    "entity": "SCTLP"
+  },
+  "00551-52600-52600-PCLMG": {
+    "title": "Le Périmètre Coordinateur de Limoges",
+    "kind": "tiles",
+    "entity": "PCLMG"
+  },
+  "00551-52600-52620-PLBLG": {
+    "title": "Le Périmètre Local de Brive-la-Gaillarde",
+    "kind": "tiles",
+    "entity": "PLBLG"
+  },
+  "00551-52600-52635-PLPGX": {
+    "title": "Le Périmètre Local de Périgueux",
+    "kind": "tiles",
+    "entity": "PLPGX"
+  },
+  "00551-52700": {
+    "title": "Le Secteur Coordinateur de la Vallée de la Loire et de la Beauce",
+    "kind": "tiles",
+    "entity": "SCVLB"
+  },
+  "00551-52700-52700-PCTRS": {
+    "title": "Le Périmètre Coordinateur de Tours",
+    "kind": "tiles",
+    "entity": "PCTRS"
+  },
+  "00551-52700-52720-PLOLS": {
+    "title": "Le Périmètre Local d’Orléans",
+    "kind": "tiles",
+    "entity": "PLOLS"
+  },
+  "00551-52700-52735-PLCHS": {
+    "title": "Le Périmètre Local de Chartres",
+    "kind": "tiles",
+    "entity": "PLCHS"
+  },
+  "00551-52800": {
+    "title": "Le Secteur Coordinateur de la Loire Océane et du Maine",
+    "kind": "tiles",
+    "entity": "SCLOM"
+  },
+  "00551-52800-52800-PCNTS": {
+    "title": "Le Périmètre Coordinateur de Nantes",
+    "kind": "tiles",
+    "entity": "PCNTS"
+  },
+  "00551-52800-52820-PLLMS": {
+    "title": "Le Périmètre Local du Mans",
+    "kind": "tiles",
+    "entity": "PLLMS"
+  },
+  "00551-52800-52835-PLAGS": {
+    "title": "Le Périmètre Local d’Angers",
+    "kind": "tiles",
+    "entity": "PLAGS"
+  },
+  "00551-53000": {
+    "title": "Le Regroupement des Mobilités du Grand-Nord",
+    "kind": "tiles",
+    "entity": "RMGRN"
+  },
+  "00551-53100": {
+    "title": "Le Secteur Gestionnaire des Flandres et du Hainaut",
+    "kind": "tiles",
+    "entity": "SGFLH"
+  },
+  "00551-53100-53100-PGLLE": {
+    "title": "Le Périmètre Gestionnaire de Lille",
+    "kind": "tiles",
+    "entity": "PGLLE"
+  },
+  "00551-53100-53120-PLAYA": {
+    "title": "Le Périmètre Local d’Aulnoye-Aymeries",
+    "kind": "tiles",
+    "entity": "PLAYA"
+  },
+  "00551-53100-53135-PLDKQ": {
+    "title": "Le Périmètre Local de Dunkerque",
+    "kind": "tiles",
+    "entity": "PLDKQ"
+  },
+  "00551-53200": {
+    "title": "Le Secteur Gestionnaire des Pays Champenois et Ardennais",
+    "kind": "tiles",
+    "entity": "SGPCA"
+  },
+  "00551-53200-53200-PGRMS": {
+    "title": "Le Périmètre Gestionnaire de Reims",
+    "kind": "tiles",
+    "entity": "PGRMS"
+  },
+  "00551-53200-53220-PLCMZ": {
+    "title": "Le Périmètre Local de Charleville-Mézières",
+    "kind": "tiles",
+    "entity": "PLCMZ"
+  },
+  "00551-53200-53235-PLCCG": {
+    "title": "Le Périmètre Local de Châlons-en-Champagne",
+    "kind": "tiles",
+    "entity": "PLCCG"
+  },
+  "00551-53300": {
+    "title": "Le Secteur Gestionnaire des Pays Alsaciens et Rhénans",
+    "kind": "tiles",
+    "entity": "SGPAR"
+  },
+  "00551-53300-53300-PGSBG": {
+    "title": "Le Périmètre Gestionnaire de Strasbourg",
+    "kind": "tiles",
+    "entity": "PGSBG"
+  },
+  "00551-53300-53320-PLMHS": {
+    "title": "Le Périmètre Local de Mulhouse",
+    "kind": "tiles",
+    "entity": "PLMHS"
+  },
+  "00551-53300-53335-PLCLM": {
+    "title": "Le Périmètre Local de Colmar",
+    "kind": "tiles",
+    "entity": "PLCLM"
+  },
+  "00551-54100": {
+    "title": "Le Secteur Coordinateur de la Picardie et de la Côte d’Opale",
+    "kind": "tiles",
+    "entity": "SCPCO"
+  },
+  "00551-54100-54100-PCAMN": {
+    "title": "Le Périmètre Coordinateur d’Amiens",
+    "kind": "tiles",
+    "entity": "PCAMN"
+  },
+  "00551-54100-54120-PLTGN": {
+    "title": "Le Périmètre Local de Tergnier",
+    "kind": "tiles",
+    "entity": "PLTGN"
+  },
+  "00551-54100-54135-PLBVS": {
+    "title": "Le Périmètre Local de Beauvais",
+    "kind": "tiles",
+    "entity": "PLBVS"
+  },
+  "00551-54200": {
+    "title": "Le Secteur Coordinateur des Parcs Vosgiens et de la Moselle",
+    "kind": "tiles",
+    "entity": "SCPVM"
+  },
+  "00551-54200-54200-PCMTZ": {
+    "title": "Le Périmètre Coordinateur de Metz",
+    "kind": "tiles",
+    "entity": "PCMTZ"
+  },
+  "00551-54200-54220-PLNCY": {
+    "title": "Le Périmètre Local de Nancy",
+    "kind": "tiles",
+    "entity": "PLNCY"
+  },
+  "00551-54200-54235-PLEPL": {
+    "title": "Le Périmètre Local d’Épinal",
+    "kind": "tiles",
+    "entity": "PLEPL"
+  },
+  "00552": {
+    "title": "La présentation des regroupements, des secteurs, des périmètres : organigramme",
+    "kind": "diagram",
+    "entity": ""
+  },
+  "00552-51000": {
+    "title": "Le Regroupement des Mobilités du Sud-Est",
+    "kind": "diagram",
+    "entity": "RMSUE"
+  },
+  "00552-51100": {
+    "title": "Le Secteur Gestionnaire de la Vallée du Rhône et des Préalpes",
+    "kind": "diagram",
+    "entity": "SGVRP"
+  },
+  "00552-51100-51100-PGLYN": {
+    "title": "Le Périmètre Gestionnaire de Lyon",
+    "kind": "diagram",
+    "entity": "PGLYN"
+  },
+  "00552-51100-51120-PLGBL": {
+    "title": "Le Périmètre Local de Grenoble",
+    "kind": "diagram",
+    "entity": "PLGBL"
+  },
+  "00552-51100-51135-PLSET": {
+    "title": "Le Périmètre Local de Saint-Étienne",
+    "kind": "diagram",
+    "entity": "PLSET"
+  },
+  "00552-51200": {
+    "title": "Le Secteur Gestionnaire du Rhône Méditerranéen et du Languedoc",
+    "kind": "diagram",
+    "entity": "SGRML"
+  },
+  "00552-51200-51200-PGAVG": {
+    "title": "Le Périmètre Gestionnaire d’Avignon",
+    "kind": "diagram",
+    "entity": "PGAVG"
+  },
+  "00552-51200-51220-PLNMS": {
+    "title": "Le Périmètre Local de Nîmes",
+    "kind": "diagram",
+    "entity": "PLNMS"
+  },
+  "00552-51200-51235-PLNBN": {
+    "title": "Le Périmètre Local de Narbonne",
+    "kind": "diagram",
+    "entity": "PLNBN"
+  },
+  "00552-51300": {
+    "title": "Le Secteur Gestionnaire des Massifs Auvergnats et Lozériens",
+    "kind": "diagram",
+    "entity": "SGMAL"
+  },
+  "00552-51300-51300-PGCLF": {
+    "title": "Le Périmètre Gestionnaire de Clermont-Ferrand",
+    "kind": "diagram",
+    "entity": "PGCLF"
+  },
+  "00552-51300-51320-PLMLC": {
+    "title": "Le Périmètre Local de Montluçon",
+    "kind": "diagram",
+    "entity": "PLMLC"
+  },
+  "00552-51300-51335-PLMDE": {
+    "title": "Le Périmètre Local de Mende",
+    "kind": "diagram",
+    "entity": "PLMDE"
+  },
+  "00552-51400": {
+    "title": "Le Secteur Gestionnaire du Jura et de la Trouée de Belfort",
+    "kind": "diagram",
+    "entity": "SGJTB"
+  },
+  "00552-51400-51400-PGBSN": {
+    "title": "Le Périmètre Gestionnaire de Besançon",
+    "kind": "diagram",
+    "entity": "PGBSN"
+  },
+  "00552-51400-51420-PLBFT": {
+    "title": "Le Périmètre Local de Belfort",
+    "kind": "diagram",
+    "entity": "PLBFT"
+  },
+  "00552-51400-51435-PLFSN": {
+    "title": "Le Périmètre Local de Frasne",
+    "kind": "diagram",
+    "entity": "PLFSN"
+  },
+  "00552-51500": {
+    "title": "Le Regroupement des Mobilités du Grand-Ouest",
+    "kind": "diagram",
+    "entity": "RMGRO"
+  },
+  "00552-51600": {
+    "title": "Le Secteur Gestionnaire du Bassin Garonnais et des Pyrénées",
+    "kind": "diagram",
+    "entity": "SGBGP"
+  },
+  "00552-51600-51600-PGTLS": {
+    "title": "Le Périmètre Gestionnaire de Toulouse",
+    "kind": "diagram",
+    "entity": "PGTLS"
+  },
+  "00552-51600-51620-PLDAX": {
+    "title": "Le Périmètre Local de Dax",
+    "kind": "diagram",
+    "entity": "PLDAX"
+  },
+  "00552-51600-51635-PLFOX": {
+    "title": "Le Périmètre Local de Foix",
+    "kind": "diagram",
+    "entity": "PLFOX"
+  },
+  "00552-51700": {
+    "title": "Le Secteur Gestionnaire du Littoral Atlantique et du Poitou",
+    "kind": "diagram",
+    "entity": "SGLAP"
+  },
+  "00552-51700-51700-PGBDX": {
+    "title": "Le Périmètre Gestionnaire de Bordeaux",
+    "kind": "diagram",
+    "entity": "PGBDX"
+  },
+  "00552-51700-51720-PLPTS": {
+    "title": "Le Périmètre Local de Poitiers",
+    "kind": "diagram",
+    "entity": "PLPTS"
+  },
+  "00552-51700-51735-PLSTS": {
+    "title": "Le Périmètre Local de Saintes",
+    "kind": "diagram",
+    "entity": "PLSTS"
+  },
+  "00552-51800": {
+    "title": "Le Secteur Gestionnaire des Littoraux Bretons et d’Armorique",
+    "kind": "diagram",
+    "entity": "SGLBA"
+  },
+  "00552-51800-51800-PGRNS": {
+    "title": "Le Périmètre Gestionnaire de Rennes",
+    "kind": "diagram",
+    "entity": "PGRNS"
+  },
+  "00552-51800-51820-PLBST": {
+    "title": "Le Périmètre Local de Brest",
+    "kind": "diagram",
+    "entity": "PLBST"
+  },
+  "00552-51800-51835-PLSBC": {
+    "title": "Le Périmètre Local de Saint-Brieuc",
+    "kind": "diagram",
+    "entity": "PLSBC"
+  },
+  "00552-51900": {
+    "title": "Le Secteur Gestionnaire des Côtes Normandes et de la Seine",
+    "kind": "diagram",
+    "entity": "SGCNS"
+  },
+  "00552-51900-51900-PGCEN": {
+    "title": "Le Périmètre Gestionnaire de Caen",
+    "kind": "diagram",
+    "entity": "PGCEN"
+  },
+  "00552-51900-51920-PLREN": {
+    "title": "Le Périmètre Local de Rouen",
+    "kind": "diagram",
+    "entity": "PLREN"
+  },
+  "00552-51900-51935-PLLHV": {
+    "title": "Le Périmètre Local du Havre",
+    "kind": "diagram",
+    "entity": "PLLHV"
+  },
+  "00552-52100": {
+    "title": "Le Secteur Coordinateur des Terres Savoyardes et Lémaniques",
+    "kind": "diagram",
+    "entity": "SCTSL"
+  },
+  "00552-52100-52100-PCACY": {
+    "title": "Le Périmètre Coordinateur d’Annecy",
+    "kind": "diagram",
+    "entity": "PCACY"
+  },
+  "00552-52100-52120-PLCHY": {
+    "title": "Le Périmètre Local de Chambéry",
+    "kind": "diagram",
+    "entity": "PLCHY"
+  },
+  "00552-52100-52135-PLASS": {
+    "title": "Le Périmètre Local d’Annemasse",
+    "kind": "diagram",
+    "entity": "PLASS"
+  },
+  "00552-52200": {
+    "title": "Le Secteur Coordinateur des Alpes et du Littoral Azuréen",
+    "kind": "diagram",
+    "entity": "SCALA"
+  },
+  "00552-52200-52200-PCTLN": {
+    "title": "Le Périmètre Coordinateur de Toulon",
+    "kind": "diagram",
+    "entity": "PCTLN"
+  },
+  "00552-52200-52220-PLNCE": {
+    "title": "Le Périmètre Local de Nice",
+    "kind": "diagram",
+    "entity": "PLNCE"
+  },
+  "00552-52200-52235-PLGAP": {
+    "title": "Le Périmètre Local de Gap",
+    "kind": "diagram",
+    "entity": "PLGAP"
+  },
+  "00552-52300": {
+    "title": "Le Secteur Coordinateur des Plateaux Bourguignons et du Morvan",
+    "kind": "diagram",
+    "entity": "SCPBM"
+  },
+  "00552-52300-52300-PCDJN": {
+    "title": "Le Périmètre Coordinateur de Dijon",
+    "kind": "diagram",
+    "entity": "PCDJN"
+  },
+  "00552-52300-52320-PLNVS": {
+    "title": "Le Périmètre Local de Nevers",
+    "kind": "diagram",
+    "entity": "PLNVS"
+  },
+  "00552-52300-52335-PLLRM": {
+    "title": "Le Périmètre Local de Laroche-Migennes",
+    "kind": "diagram",
+    "entity": "PLLRM"
+  },
+  "00552-52600": {
+    "title": "Le Secteur Coordinateur des Terres du Limousin et du Périgord",
+    "kind": "diagram",
+    "entity": "SCTLP"
+  },
+  "00552-52600-52600-PCLMG": {
+    "title": "Le Périmètre Coordinateur de Limoges",
+    "kind": "diagram",
+    "entity": "PCLMG"
+  },
+  "00552-52600-52620-PLBLG": {
+    "title": "Le Périmètre Local de Brive-la-Gaillarde",
+    "kind": "diagram",
+    "entity": "PLBLG"
+  },
+  "00552-52600-52635-PLPGX": {
+    "title": "Le Périmètre Local de Périgueux",
+    "kind": "diagram",
+    "entity": "PLPGX"
+  },
+  "00552-52700": {
+    "title": "Le Secteur Coordinateur de la Vallée de la Loire et de la Beauce",
+    "kind": "diagram",
+    "entity": "SCVLB"
+  },
+  "00552-52700-52700-PCTRS": {
+    "title": "Le Périmètre Coordinateur de Tours",
+    "kind": "diagram",
+    "entity": "PCTRS"
+  },
+  "00552-52700-52720-PLOLS": {
+    "title": "Le Périmètre Local d’Orléans",
+    "kind": "diagram",
+    "entity": "PLOLS"
+  },
+  "00552-52700-52735-PLCHS": {
+    "title": "Le Périmètre Local de Chartres",
+    "kind": "diagram",
+    "entity": "PLCHS"
+  },
+  "00552-52800": {
+    "title": "Le Secteur Coordinateur de la Loire Océane et du Maine",
+    "kind": "diagram",
+    "entity": "SCLOM"
+  },
+  "00552-52800-52800-PCNTS": {
+    "title": "Le Périmètre Coordinateur de Nantes",
+    "kind": "diagram",
+    "entity": "PCNTS"
+  },
+  "00552-52800-52820-PLLMS": {
+    "title": "Le Périmètre Local du Mans",
+    "kind": "diagram",
+    "entity": "PLLMS"
+  },
+  "00552-52800-52835-PLAGS": {
+    "title": "Le Périmètre Local d’Angers",
+    "kind": "diagram",
+    "entity": "PLAGS"
+  },
+  "00552-53000": {
+    "title": "Le Regroupement des Mobilités du Grand-Nord",
+    "kind": "diagram",
+    "entity": "RMGRN"
+  },
+  "00552-53100": {
+    "title": "Le Secteur Gestionnaire des Flandres et du Hainaut",
+    "kind": "diagram",
+    "entity": "SGFLH"
+  },
+  "00552-53100-53100-PGLLE": {
+    "title": "Le Périmètre Gestionnaire de Lille",
+    "kind": "diagram",
+    "entity": "PGLLE"
+  },
+  "00552-53100-53120-PLAYA": {
+    "title": "Le Périmètre Local d’Aulnoye-Aymeries",
+    "kind": "diagram",
+    "entity": "PLAYA"
+  },
+  "00552-53100-53135-PLDKQ": {
+    "title": "Le Périmètre Local de Dunkerque",
+    "kind": "diagram",
+    "entity": "PLDKQ"
+  },
+  "00552-53200": {
+    "title": "Le Secteur Gestionnaire des Pays Champenois et Ardennais",
+    "kind": "diagram",
+    "entity": "SGPCA"
+  },
+  "00552-53200-53200-PGRMS": {
+    "title": "Le Périmètre Gestionnaire de Reims",
+    "kind": "diagram",
+    "entity": "PGRMS"
+  },
+  "00552-53200-53220-PLCMZ": {
+    "title": "Le Périmètre Local de Charleville-Mézières",
+    "kind": "diagram",
+    "entity": "PLCMZ"
+  },
+  "00552-53200-53235-PLCCG": {
+    "title": "Le Périmètre Local de Châlons-en-Champagne",
+    "kind": "diagram",
+    "entity": "PLCCG"
+  },
+  "00552-53300": {
+    "title": "Le Secteur Gestionnaire des Pays Alsaciens et Rhénans",
+    "kind": "diagram",
+    "entity": "SGPAR"
+  },
+  "00552-53300-53300-PGSBG": {
+    "title": "Le Périmètre Gestionnaire de Strasbourg",
+    "kind": "diagram",
+    "entity": "PGSBG"
+  },
+  "00552-53300-53320-PLMHS": {
+    "title": "Le Périmètre Local de Mulhouse",
+    "kind": "diagram",
+    "entity": "PLMHS"
+  },
+  "00552-53300-53335-PLCLM": {
+    "title": "Le Périmètre Local de Colmar",
+    "kind": "diagram",
+    "entity": "PLCLM"
+  },
+  "00552-54100": {
+    "title": "Le Secteur Coordinateur de la Picardie et de la Côte d’Opale",
+    "kind": "diagram",
+    "entity": "SCPCO"
+  },
+  "00552-54100-54100-PCAMN": {
+    "title": "Le Périmètre Coordinateur d’Amiens",
+    "kind": "diagram",
+    "entity": "PCAMN"
+  },
+  "00552-54100-54120-PLTGN": {
+    "title": "Le Périmètre Local de Tergnier",
+    "kind": "diagram",
+    "entity": "PLTGN"
+  },
+  "00552-54100-54135-PLBVS": {
+    "title": "Le Périmètre Local de Beauvais",
+    "kind": "diagram",
+    "entity": "PLBVS"
+  },
+  "00552-54200": {
+    "title": "Le Secteur Coordinateur des Parcs Vosgiens et de la Moselle",
+    "kind": "diagram",
+    "entity": "SCPVM"
+  },
+  "00552-54200-54200-PCMTZ": {
+    "title": "Le Périmètre Coordinateur de Metz",
+    "kind": "diagram",
+    "entity": "PCMTZ"
+  },
+  "00552-54200-54220-PLNCY": {
+    "title": "Le Périmètre Local de Nancy",
+    "kind": "diagram",
+    "entity": "PLNCY"
+  },
+  "00552-54200-54235-PLEPL": {
+    "title": "Le Périmètre Local d’Épinal",
+    "kind": "diagram",
+    "entity": "PLEPL"
+  },
+  "00553": {
+    "title": "La présentation des regroupements, des secteurs, des périmètres : cartes",
+    "kind": "map",
+    "entity": ""
+  },
+  "00553-51000": {
+    "title": "Le Regroupement des Mobilités du Sud-Est",
+    "kind": "map",
+    "entity": "RMSUE"
+  },
+  "00553-51100": {
+    "title": "Le Secteur Gestionnaire de la Vallée du Rhône et des Préalpes",
+    "kind": "map",
+    "entity": "SGVRP"
+  },
+  "00553-51100-51100-PGLYN": {
+    "title": "Le Périmètre Gestionnaire de Lyon",
+    "kind": "map",
+    "entity": "PGLYN"
+  },
+  "00553-51100-51120-PLGBL": {
+    "title": "Le Périmètre Local de Grenoble",
+    "kind": "map",
+    "entity": "PLGBL"
+  },
+  "00553-51100-51135-PLSET": {
+    "title": "Le Périmètre Local de Saint-Étienne",
+    "kind": "map",
+    "entity": "PLSET"
+  },
+  "00553-51200": {
+    "title": "Le Secteur Gestionnaire du Rhône Méditerranéen et du Languedoc",
+    "kind": "map",
+    "entity": "SGRML"
+  },
+  "00553-51200-51200-PGAVG": {
+    "title": "Le Périmètre Gestionnaire d’Avignon",
+    "kind": "map",
+    "entity": "PGAVG"
+  },
+  "00553-51200-51220-PLNMS": {
+    "title": "Le Périmètre Local de Nîmes",
+    "kind": "map",
+    "entity": "PLNMS"
+  },
+  "00553-51200-51235-PLNBN": {
+    "title": "Le Périmètre Local de Narbonne",
+    "kind": "map",
+    "entity": "PLNBN"
+  },
+  "00553-51300": {
+    "title": "Le Secteur Gestionnaire des Massifs Auvergnats et Lozériens",
+    "kind": "map",
+    "entity": "SGMAL"
+  },
+  "00553-51300-51300-PGCLF": {
+    "title": "Le Périmètre Gestionnaire de Clermont-Ferrand",
+    "kind": "map",
+    "entity": "PGCLF"
+  },
+  "00553-51300-51320-PLMLC": {
+    "title": "Le Périmètre Local de Montluçon",
+    "kind": "map",
+    "entity": "PLMLC"
+  },
+  "00553-51300-51335-PLMDE": {
+    "title": "Le Périmètre Local de Mende",
+    "kind": "map",
+    "entity": "PLMDE"
+  },
+  "00553-51400": {
+    "title": "Le Secteur Gestionnaire du Jura et de la Trouée de Belfort",
+    "kind": "map",
+    "entity": "SGJTB"
+  },
+  "00553-51400-51400-PGBSN": {
+    "title": "Le Périmètre Gestionnaire de Besançon",
+    "kind": "map",
+    "entity": "PGBSN"
+  },
+  "00553-51400-51420-PLBFT": {
+    "title": "Le Périmètre Local de Belfort",
+    "kind": "map",
+    "entity": "PLBFT"
+  },
+  "00553-51400-51435-PLFSN": {
+    "title": "Le Périmètre Local de Frasne",
+    "kind": "map",
+    "entity": "PLFSN"
+  },
+  "00553-51500": {
+    "title": "Le Regroupement des Mobilités du Grand-Ouest",
+    "kind": "map",
+    "entity": "RMGRO"
+  },
+  "00553-51600": {
+    "title": "Le Secteur Gestionnaire du Bassin Garonnais et des Pyrénées",
+    "kind": "map",
+    "entity": "SGBGP"
+  },
+  "00553-51600-51600-PGTLS": {
+    "title": "Le Périmètre Gestionnaire de Toulouse",
+    "kind": "map",
+    "entity": "PGTLS"
+  },
+  "00553-51600-51620-PLDAX": {
+    "title": "Le Périmètre Local de Dax",
+    "kind": "map",
+    "entity": "PLDAX"
+  },
+  "00553-51600-51635-PLFOX": {
+    "title": "Le Périmètre Local de Foix",
+    "kind": "map",
+    "entity": "PLFOX"
+  },
+  "00553-51700": {
+    "title": "Le Secteur Gestionnaire du Littoral Atlantique et du Poitou",
+    "kind": "map",
+    "entity": "SGLAP"
+  },
+  "00553-51700-51700-PGBDX": {
+    "title": "Le Périmètre Gestionnaire de Bordeaux",
+    "kind": "map",
+    "entity": "PGBDX"
+  },
+  "00553-51700-51720-PLPTS": {
+    "title": "Le Périmètre Local de Poitiers",
+    "kind": "map",
+    "entity": "PLPTS"
+  },
+  "00553-51700-51735-PLSTS": {
+    "title": "Le Périmètre Local de Saintes",
+    "kind": "map",
+    "entity": "PLSTS"
+  },
+  "00553-51800": {
+    "title": "Le Secteur Gestionnaire des Littoraux Bretons et d’Armorique",
+    "kind": "map",
+    "entity": "SGLBA"
+  },
+  "00553-51800-51800-PGRNS": {
+    "title": "Le Périmètre Gestionnaire de Rennes",
+    "kind": "map",
+    "entity": "PGRNS"
+  },
+  "00553-51800-51820-PLBST": {
+    "title": "Le Périmètre Local de Brest",
+    "kind": "map",
+    "entity": "PLBST"
+  },
+  "00553-51800-51835-PLSBC": {
+    "title": "Le Périmètre Local de Saint-Brieuc",
+    "kind": "map",
+    "entity": "PLSBC"
+  },
+  "00553-51900": {
+    "title": "Le Secteur Gestionnaire des Côtes Normandes et de la Seine",
+    "kind": "map",
+    "entity": "SGCNS"
+  },
+  "00553-51900-51900-PGCEN": {
+    "title": "Le Périmètre Gestionnaire de Caen",
+    "kind": "map",
+    "entity": "PGCEN"
+  },
+  "00553-51900-51920-PLREN": {
+    "title": "Le Périmètre Local de Rouen",
+    "kind": "map",
+    "entity": "PLREN"
+  },
+  "00553-51900-51935-PLLHV": {
+    "title": "Le Périmètre Local du Havre",
+    "kind": "map",
+    "entity": "PLLHV"
+  },
+  "00553-52100": {
+    "title": "Le Secteur Coordinateur des Terres Savoyardes et Lémaniques",
+    "kind": "map",
+    "entity": "SCTSL"
+  },
+  "00553-52100-52100-PCACY": {
+    "title": "Le Périmètre Coordinateur d’Annecy",
+    "kind": "map",
+    "entity": "PCACY"
+  },
+  "00553-52100-52120-PLCHY": {
+    "title": "Le Périmètre Local de Chambéry",
+    "kind": "map",
+    "entity": "PLCHY"
+  },
+  "00553-52100-52135-PLASS": {
+    "title": "Le Périmètre Local d’Annemasse",
+    "kind": "map",
+    "entity": "PLASS"
+  },
+  "00553-52200": {
+    "title": "Le Secteur Coordinateur des Alpes et du Littoral Azuréen",
+    "kind": "map",
+    "entity": "SCALA"
+  },
+  "00553-52200-52200-PCTLN": {
+    "title": "Le Périmètre Coordinateur de Toulon",
+    "kind": "map",
+    "entity": "PCTLN"
+  },
+  "00553-52200-52220-PLNCE": {
+    "title": "Le Périmètre Local de Nice",
+    "kind": "map",
+    "entity": "PLNCE"
+  },
+  "00553-52200-52235-PLGAP": {
+    "title": "Le Périmètre Local de Gap",
+    "kind": "map",
+    "entity": "PLGAP"
+  },
+  "00553-52300": {
+    "title": "Le Secteur Coordinateur des Plateaux Bourguignons et du Morvan",
+    "kind": "map",
+    "entity": "SCPBM"
+  },
+  "00553-52300-52300-PCDJN": {
+    "title": "Le Périmètre Coordinateur de Dijon",
+    "kind": "map",
+    "entity": "PCDJN"
+  },
+  "00553-52300-52320-PLNVS": {
+    "title": "Le Périmètre Local de Nevers",
+    "kind": "map",
+    "entity": "PLNVS"
+  },
+  "00553-52300-52335-PLLRM": {
+    "title": "Le Périmètre Local de Laroche-Migennes",
+    "kind": "map",
+    "entity": "PLLRM"
+  },
+  "00553-52600": {
+    "title": "Le Secteur Coordinateur des Terres du Limousin et du Périgord",
+    "kind": "map",
+    "entity": "SCTLP"
+  },
+  "00553-52600-52600-PCLMG": {
+    "title": "Le Périmètre Coordinateur de Limoges",
+    "kind": "map",
+    "entity": "PCLMG"
+  },
+  "00553-52600-52620-PLBLG": {
+    "title": "Le Périmètre Local de Brive-la-Gaillarde",
+    "kind": "map",
+    "entity": "PLBLG"
+  },
+  "00553-52600-52635-PLPGX": {
+    "title": "Le Périmètre Local de Périgueux",
+    "kind": "map",
+    "entity": "PLPGX"
+  },
+  "00553-52700": {
+    "title": "Le Secteur Coordinateur de la Vallée de la Loire et de la Beauce",
+    "kind": "map",
+    "entity": "SCVLB"
+  },
+  "00553-52700-52700-PCTRS": {
+    "title": "Le Périmètre Coordinateur de Tours",
+    "kind": "map",
+    "entity": "PCTRS"
+  },
+  "00553-52700-52720-PLOLS": {
+    "title": "Le Périmètre Local d’Orléans",
+    "kind": "map",
+    "entity": "PLOLS"
+  },
+  "00553-52700-52735-PLCHS": {
+    "title": "Le Périmètre Local de Chartres",
+    "kind": "map",
+    "entity": "PLCHS"
+  },
+  "00553-52800": {
+    "title": "Le Secteur Coordinateur de la Loire Océane et du Maine",
+    "kind": "map",
+    "entity": "SCLOM"
+  },
+  "00553-52800-52800-PCNTS": {
+    "title": "Le Périmètre Coordinateur de Nantes",
+    "kind": "map",
+    "entity": "PCNTS"
+  },
+  "00553-52800-52820-PLLMS": {
+    "title": "Le Périmètre Local du Mans",
+    "kind": "map",
+    "entity": "PLLMS"
+  },
+  "00553-52800-52835-PLAGS": {
+    "title": "Le Périmètre Local d’Angers",
+    "kind": "map",
+    "entity": "PLAGS"
+  },
+  "00553-53000": {
+    "title": "Le Regroupement des Mobilités du Grand-Nord",
+    "kind": "map",
+    "entity": "RMGRN"
+  },
+  "00553-53100": {
+    "title": "Le Secteur Gestionnaire des Flandres et du Hainaut",
+    "kind": "map",
+    "entity": "SGFLH"
+  },
+  "00553-53100-53100-PGLLE": {
+    "title": "Le Périmètre Gestionnaire de Lille",
+    "kind": "map",
+    "entity": "PGLLE"
+  },
+  "00553-53100-53120-PLAYA": {
+    "title": "Le Périmètre Local d’Aulnoye-Aymeries",
+    "kind": "map",
+    "entity": "PLAYA"
+  },
+  "00553-53100-53135-PLDKQ": {
+    "title": "Le Périmètre Local de Dunkerque",
+    "kind": "map",
+    "entity": "PLDKQ"
+  },
+  "00553-53200": {
+    "title": "Le Secteur Gestionnaire des Pays Champenois et Ardennais",
+    "kind": "map",
+    "entity": "SGPCA"
+  },
+  "00553-53200-53200-PGRMS": {
+    "title": "Le Périmètre Gestionnaire de Reims",
+    "kind": "map",
+    "entity": "PGRMS"
+  },
+  "00553-53200-53220-PLCMZ": {
+    "title": "Le Périmètre Local de Charleville-Mézières",
+    "kind": "map",
+    "entity": "PLCMZ"
+  },
+  "00553-53200-53235-PLCCG": {
+    "title": "Le Périmètre Local de Châlons-en-Champagne",
+    "kind": "map",
+    "entity": "PLCCG"
+  },
+  "00553-53300": {
+    "title": "Le Secteur Gestionnaire des Pays Alsaciens et Rhénans",
+    "kind": "map",
+    "entity": "SGPAR"
+  },
+  "00553-53300-53300-PGSBG": {
+    "title": "Le Périmètre Gestionnaire de Strasbourg",
+    "kind": "map",
+    "entity": "PGSBG"
+  },
+  "00553-53300-53320-PLMHS": {
+    "title": "Le Périmètre Local de Mulhouse",
+    "kind": "map",
+    "entity": "PLMHS"
+  },
+  "00553-53300-53335-PLCLM": {
+    "title": "Le Périmètre Local de Colmar",
+    "kind": "map",
+    "entity": "PLCLM"
+  },
+  "00553-54100": {
+    "title": "Le Secteur Coordinateur de la Picardie et de la Côte d’Opale",
+    "kind": "map",
+    "entity": "SCPCO"
+  },
+  "00553-54100-54100-PCAMN": {
+    "title": "Le Périmètre Coordinateur d’Amiens",
+    "kind": "map",
+    "entity": "PCAMN"
+  },
+  "00553-54100-54120-PLTGN": {
+    "title": "Le Périmètre Local de Tergnier",
+    "kind": "map",
+    "entity": "PLTGN"
+  },
+  "00553-54100-54135-PLBVS": {
+    "title": "Le Périmètre Local de Beauvais",
+    "kind": "map",
+    "entity": "PLBVS"
+  },
+  "00553-54200": {
+    "title": "Le Secteur Coordinateur des Parcs Vosgiens et de la Moselle",
+    "kind": "map",
+    "entity": "SCPVM"
+  },
+  "00553-54200-54200-PCMTZ": {
+    "title": "Le Périmètre Coordinateur de Metz",
+    "kind": "map",
+    "entity": "PCMTZ"
+  },
+  "00553-54200-54220-PLNCY": {
+    "title": "Le Périmètre Local de Nancy",
+    "kind": "map",
+    "entity": "PLNCY"
+  },
+  "00553-54200-54235-PLEPL": {
+    "title": "Le Périmètre Local d’Épinal",
+    "kind": "map",
+    "entity": "PLEPL"
+  },
+  "00554": {
+    "title": "La présentation des regroupements, des secteurs, des périmètres : nomenclature",
+    "kind": "table",
+    "entity": ""
+  },
+  "00554-51000": {
+    "title": "Le Regroupement des Mobilités du Sud-Est",
+    "kind": "table",
+    "entity": "RMSUE"
+  },
+  "00554-51100": {
+    "title": "Le Secteur Gestionnaire de la Vallée du Rhône et des Préalpes",
+    "kind": "table",
+    "entity": "SGVRP"
+  },
+  "00554-51100-51100-PGLYN": {
+    "title": "Le Périmètre Gestionnaire de Lyon",
+    "kind": "table",
+    "entity": "PGLYN"
+  },
+  "00554-51100-51120-PLGBL": {
+    "title": "Le Périmètre Local de Grenoble",
+    "kind": "table",
+    "entity": "PLGBL"
+  },
+  "00554-51100-51135-PLSET": {
+    "title": "Le Périmètre Local de Saint-Étienne",
+    "kind": "table",
+    "entity": "PLSET"
+  },
+  "00554-51200": {
+    "title": "Le Secteur Gestionnaire du Rhône Méditerranéen et du Languedoc",
+    "kind": "table",
+    "entity": "SGRML"
+  },
+  "00554-51200-51200-PGAVG": {
+    "title": "Le Périmètre Gestionnaire d’Avignon",
+    "kind": "table",
+    "entity": "PGAVG"
+  },
+  "00554-51200-51220-PLNMS": {
+    "title": "Le Périmètre Local de Nîmes",
+    "kind": "table",
+    "entity": "PLNMS"
+  },
+  "00554-51200-51235-PLNBN": {
+    "title": "Le Périmètre Local de Narbonne",
+    "kind": "table",
+    "entity": "PLNBN"
+  },
+  "00554-51300": {
+    "title": "Le Secteur Gestionnaire des Massifs Auvergnats et Lozériens",
+    "kind": "table",
+    "entity": "SGMAL"
+  },
+  "00554-51300-51300-PGCLF": {
+    "title": "Le Périmètre Gestionnaire de Clermont-Ferrand",
+    "kind": "table",
+    "entity": "PGCLF"
+  },
+  "00554-51300-51320-PLMLC": {
+    "title": "Le Périmètre Local de Montluçon",
+    "kind": "table",
+    "entity": "PLMLC"
+  },
+  "00554-51300-51335-PLMDE": {
+    "title": "Le Périmètre Local de Mende",
+    "kind": "table",
+    "entity": "PLMDE"
+  },
+  "00554-51400": {
+    "title": "Le Secteur Gestionnaire du Jura et de la Trouée de Belfort",
+    "kind": "table",
+    "entity": "SGJTB"
+  },
+  "00554-51400-51400-PGBSN": {
+    "title": "Le Périmètre Gestionnaire de Besançon",
+    "kind": "table",
+    "entity": "PGBSN"
+  },
+  "00554-51400-51420-PLBFT": {
+    "title": "Le Périmètre Local de Belfort",
+    "kind": "table",
+    "entity": "PLBFT"
+  },
+  "00554-51400-51435-PLFSN": {
+    "title": "Le Périmètre Local de Frasne",
+    "kind": "table",
+    "entity": "PLFSN"
+  },
+  "00554-51500": {
+    "title": "Le Regroupement des Mobilités du Grand-Ouest",
+    "kind": "table",
+    "entity": "RMGRO"
+  },
+  "00554-51600": {
+    "title": "Le Secteur Gestionnaire du Bassin Garonnais et des Pyrénées",
+    "kind": "table",
+    "entity": "SGBGP"
+  },
+  "00554-51600-51600-PGTLS": {
+    "title": "Le Périmètre Gestionnaire de Toulouse",
+    "kind": "table",
+    "entity": "PGTLS"
+  },
+  "00554-51600-51620-PLDAX": {
+    "title": "Le Périmètre Local de Dax",
+    "kind": "table",
+    "entity": "PLDAX"
+  },
+  "00554-51600-51635-PLFOX": {
+    "title": "Le Périmètre Local de Foix",
+    "kind": "table",
+    "entity": "PLFOX"
+  },
+  "00554-51700": {
+    "title": "Le Secteur Gestionnaire du Littoral Atlantique et du Poitou",
+    "kind": "table",
+    "entity": "SGLAP"
+  },
+  "00554-51700-51700-PGBDX": {
+    "title": "Le Périmètre Gestionnaire de Bordeaux",
+    "kind": "table",
+    "entity": "PGBDX"
+  },
+  "00554-51700-51720-PLPTS": {
+    "title": "Le Périmètre Local de Poitiers",
+    "kind": "table",
+    "entity": "PLPTS"
+  },
+  "00554-51700-51735-PLSTS": {
+    "title": "Le Périmètre Local de Saintes",
+    "kind": "table",
+    "entity": "PLSTS"
+  },
+  "00554-51800": {
+    "title": "Le Secteur Gestionnaire des Littoraux Bretons et d’Armorique",
+    "kind": "table",
+    "entity": "SGLBA"
+  },
+  "00554-51800-51800-PGRNS": {
+    "title": "Le Périmètre Gestionnaire de Rennes",
+    "kind": "table",
+    "entity": "PGRNS"
+  },
+  "00554-51800-51820-PLBST": {
+    "title": "Le Périmètre Local de Brest",
+    "kind": "table",
+    "entity": "PLBST"
+  },
+  "00554-51800-51835-PLSBC": {
+    "title": "Le Périmètre Local de Saint-Brieuc",
+    "kind": "table",
+    "entity": "PLSBC"
+  },
+  "00554-51900": {
+    "title": "Le Secteur Gestionnaire des Côtes Normandes et de la Seine",
+    "kind": "table",
+    "entity": "SGCNS"
+  },
+  "00554-51900-51900-PGCEN": {
+    "title": "Le Périmètre Gestionnaire de Caen",
+    "kind": "table",
+    "entity": "PGCEN"
+  },
+  "00554-51900-51920-PLREN": {
+    "title": "Le Périmètre Local de Rouen",
+    "kind": "table",
+    "entity": "PLREN"
+  },
+  "00554-51900-51935-PLLHV": {
+    "title": "Le Périmètre Local du Havre",
+    "kind": "table",
+    "entity": "PLLHV"
+  },
+  "00554-52100": {
+    "title": "Le Secteur Coordinateur des Terres Savoyardes et Lémaniques",
+    "kind": "table",
+    "entity": "SCTSL"
+  },
+  "00554-52100-52100-PCACY": {
+    "title": "Le Périmètre Coordinateur d’Annecy",
+    "kind": "table",
+    "entity": "PCACY"
+  },
+  "00554-52100-52120-PLCHY": {
+    "title": "Le Périmètre Local de Chambéry",
+    "kind": "table",
+    "entity": "PLCHY"
+  },
+  "00554-52100-52135-PLASS": {
+    "title": "Le Périmètre Local d’Annemasse",
+    "kind": "table",
+    "entity": "PLASS"
+  },
+  "00554-52200": {
+    "title": "Le Secteur Coordinateur des Alpes et du Littoral Azuréen",
+    "kind": "table",
+    "entity": "SCALA"
+  },
+  "00554-52200-52200-PCTLN": {
+    "title": "Le Périmètre Coordinateur de Toulon",
+    "kind": "table",
+    "entity": "PCTLN"
+  },
+  "00554-52200-52220-PLNCE": {
+    "title": "Le Périmètre Local de Nice",
+    "kind": "table",
+    "entity": "PLNCE"
+  },
+  "00554-52200-52235-PLGAP": {
+    "title": "Le Périmètre Local de Gap",
+    "kind": "table",
+    "entity": "PLGAP"
+  },
+  "00554-52300": {
+    "title": "Le Secteur Coordinateur des Plateaux Bourguignons et du Morvan",
+    "kind": "table",
+    "entity": "SCPBM"
+  },
+  "00554-52300-52300-PCDJN": {
+    "title": "Le Périmètre Coordinateur de Dijon",
+    "kind": "table",
+    "entity": "PCDJN"
+  },
+  "00554-52300-52320-PLNVS": {
+    "title": "Le Périmètre Local de Nevers",
+    "kind": "table",
+    "entity": "PLNVS"
+  },
+  "00554-52300-52335-PLLRM": {
+    "title": "Le Périmètre Local de Laroche-Migennes",
+    "kind": "table",
+    "entity": "PLLRM"
+  },
+  "00554-52600": {
+    "title": "Le Secteur Coordinateur des Terres du Limousin et du Périgord",
+    "kind": "table",
+    "entity": "SCTLP"
+  },
+  "00554-52600-52600-PCLMG": {
+    "title": "Le Périmètre Coordinateur de Limoges",
+    "kind": "table",
+    "entity": "PCLMG"
+  },
+  "00554-52600-52620-PLBLG": {
+    "title": "Le Périmètre Local de Brive-la-Gaillarde",
+    "kind": "table",
+    "entity": "PLBLG"
+  },
+  "00554-52600-52635-PLPGX": {
+    "title": "Le Périmètre Local de Périgueux",
+    "kind": "table",
+    "entity": "PLPGX"
+  },
+  "00554-52700": {
+    "title": "Le Secteur Coordinateur de la Vallée de la Loire et de la Beauce",
+    "kind": "table",
+    "entity": "SCVLB"
+  },
+  "00554-52700-52700-PCTRS": {
+    "title": "Le Périmètre Coordinateur de Tours",
+    "kind": "table",
+    "entity": "PCTRS"
+  },
+  "00554-52700-52720-PLOLS": {
+    "title": "Le Périmètre Local d’Orléans",
+    "kind": "table",
+    "entity": "PLOLS"
+  },
+  "00554-52700-52735-PLCHS": {
+    "title": "Le Périmètre Local de Chartres",
+    "kind": "table",
+    "entity": "PLCHS"
+  },
+  "00554-52800": {
+    "title": "Le Secteur Coordinateur de la Loire Océane et du Maine",
+    "kind": "table",
+    "entity": "SCLOM"
+  },
+  "00554-52800-52800-PCNTS": {
+    "title": "Le Périmètre Coordinateur de Nantes",
+    "kind": "table",
+    "entity": "PCNTS"
+  },
+  "00554-52800-52820-PLLMS": {
+    "title": "Le Périmètre Local du Mans",
+    "kind": "table",
+    "entity": "PLLMS"
+  },
+  "00554-52800-52835-PLAGS": {
+    "title": "Le Périmètre Local d’Angers",
+    "kind": "table",
+    "entity": "PLAGS"
+  },
+  "00554-53000": {
+    "title": "Le Regroupement des Mobilités du Grand-Nord",
+    "kind": "table",
+    "entity": "RMGRN"
+  },
+  "00554-53100": {
+    "title": "Le Secteur Gestionnaire des Flandres et du Hainaut",
+    "kind": "table",
+    "entity": "SGFLH"
+  },
+  "00554-53100-53100-PGLLE": {
+    "title": "Le Périmètre Gestionnaire de Lille",
+    "kind": "table",
+    "entity": "PGLLE"
+  },
+  "00554-53100-53120-PLAYA": {
+    "title": "Le Périmètre Local d’Aulnoye-Aymeries",
+    "kind": "table",
+    "entity": "PLAYA"
+  },
+  "00554-53100-53135-PLDKQ": {
+    "title": "Le Périmètre Local de Dunkerque",
+    "kind": "table",
+    "entity": "PLDKQ"
+  },
+  "00554-53200": {
+    "title": "Le Secteur Gestionnaire des Pays Champenois et Ardennais",
+    "kind": "table",
+    "entity": "SGPCA"
+  },
+  "00554-53200-53200-PGRMS": {
+    "title": "Le Périmètre Gestionnaire de Reims",
+    "kind": "table",
+    "entity": "PGRMS"
+  },
+  "00554-53200-53220-PLCMZ": {
+    "title": "Le Périmètre Local de Charleville-Mézières",
+    "kind": "table",
+    "entity": "PLCMZ"
+  },
+  "00554-53200-53235-PLCCG": {
+    "title": "Le Périmètre Local de Châlons-en-Champagne",
+    "kind": "table",
+    "entity": "PLCCG"
+  },
+  "00554-53300": {
+    "title": "Le Secteur Gestionnaire des Pays Alsaciens et Rhénans",
+    "kind": "table",
+    "entity": "SGPAR"
+  },
+  "00554-53300-53300-PGSBG": {
+    "title": "Le Périmètre Gestionnaire de Strasbourg",
+    "kind": "table",
+    "entity": "PGSBG"
+  },
+  "00554-53300-53320-PLMHS": {
+    "title": "Le Périmètre Local de Mulhouse",
+    "kind": "table",
+    "entity": "PLMHS"
+  },
+  "00554-53300-53335-PLCLM": {
+    "title": "Le Périmètre Local de Colmar",
+    "kind": "table",
+    "entity": "PLCLM"
+  },
+  "00554-54100": {
+    "title": "Le Secteur Coordinateur de la Picardie et de la Côte d’Opale",
+    "kind": "table",
+    "entity": "SCPCO"
+  },
+  "00554-54100-54100-PCAMN": {
+    "title": "Le Périmètre Coordinateur d’Amiens",
+    "kind": "table",
+    "entity": "PCAMN"
+  },
+  "00554-54100-54120-PLTGN": {
+    "title": "Le Périmètre Local de Tergnier",
+    "kind": "table",
+    "entity": "PLTGN"
+  },
+  "00554-54100-54135-PLBVS": {
+    "title": "Le Périmètre Local de Beauvais",
+    "kind": "table",
+    "entity": "PLBVS"
+  },
+  "00554-54200": {
+    "title": "Le Secteur Coordinateur des Parcs Vosgiens et de la Moselle",
+    "kind": "table",
+    "entity": "SCPVM"
+  },
+  "00554-54200-54200-PCMTZ": {
+    "title": "Le Périmètre Coordinateur de Metz",
+    "kind": "table",
+    "entity": "PCMTZ"
+  },
+  "00554-54200-54220-PLNCY": {
+    "title": "Le Périmètre Local de Nancy",
+    "kind": "table",
+    "entity": "PLNCY"
+  },
+  "00554-54200-54235-PLEPL": {
+    "title": "Le Périmètre Local d’Épinal",
+    "kind": "table",
+    "entity": "PLEPL"
+  },
+  "00981": {
+    "title": "Construction des services ferroviaires",
+    "kind": "construction",
+    "entity": ""
+  },
+  "00981-51000": {
+    "title": "Regroupement des Mobilités du Sud-Est",
+    "kind": "construction",
+    "entity": "RMSUE"
+  },
+  "00981-51100": {
+    "title": "Secteur Gestionnaire de la Vallée du Rhône et des Préalpes",
+    "kind": "construction",
+    "entity": "SGVRP"
+  },
+  "00981-51100-51100-PGLYN": {
+    "title": "Périmètre Gestionnaire de Lyon",
+    "kind": "construction",
+    "entity": "PGLYN"
+  },
+  "00981-51100-51120-PLGBL": {
+    "title": "Périmètre Local de Grenoble",
+    "kind": "construction",
+    "entity": "PLGBL"
+  },
+  "00981-51100-51135-PLSET": {
+    "title": "Périmètre Local de Saint-Étienne",
+    "kind": "construction",
+    "entity": "PLSET"
+  },
+  "00981-51200": {
+    "title": "Secteur Gestionnaire du Rhône Méditerranéen et du Languedoc",
+    "kind": "construction",
+    "entity": "SGRML"
+  },
+  "00981-51200-51200-PGAVG": {
+    "title": "Périmètre Gestionnaire d’Avignon",
+    "kind": "construction",
+    "entity": "PGAVG"
+  },
+  "00981-51200-51220-PLNMS": {
+    "title": "Périmètre Local de Nîmes",
+    "kind": "construction",
+    "entity": "PLNMS"
+  },
+  "00981-51200-51235-PLNBN": {
+    "title": "Périmètre Local de Narbonne",
+    "kind": "construction",
+    "entity": "PLNBN"
+  },
+  "00981-51300": {
+    "title": "Secteur Gestionnaire des Massifs Auvergnats et Lozériens",
+    "kind": "construction",
+    "entity": "SGMAL"
+  },
+  "00981-51300-51300-PGCLF": {
+    "title": "Périmètre Gestionnaire de Clermont-Ferrand",
+    "kind": "construction",
+    "entity": "PGCLF"
+  },
+  "00981-51300-51320-PLMLC": {
+    "title": "Périmètre Local de Montluçon",
+    "kind": "construction",
+    "entity": "PLMLC"
+  },
+  "00981-51300-51335-PLMDE": {
+    "title": "Périmètre Local de Mende",
+    "kind": "construction",
+    "entity": "PLMDE"
+  },
+  "00981-51400": {
+    "title": "Secteur Gestionnaire du Jura et de la Trouée de Belfort",
+    "kind": "construction",
+    "entity": "SGJTB"
+  },
+  "00981-51400-51400-PGBSN": {
+    "title": "Périmètre Gestionnaire de Besançon",
+    "kind": "construction",
+    "entity": "PGBSN"
+  },
+  "00981-51400-51420-PLBFT": {
+    "title": "Périmètre Local de Belfort",
+    "kind": "construction",
+    "entity": "PLBFT"
+  },
+  "00981-51400-51435-PLFSN": {
+    "title": "Périmètre Local de Frasne",
+    "kind": "construction",
+    "entity": "PLFSN"
+  },
+  "00981-51500": {
+    "title": "Regroupement des Mobilités du Grand-Ouest",
+    "kind": "construction",
+    "entity": "RMGRO"
+  },
+  "00981-51600": {
+    "title": "Secteur Gestionnaire du Bassin Garonnais et des Pyrénées",
+    "kind": "construction",
+    "entity": "SGBGP"
+  },
+  "00981-51600-51600-PGTLS": {
+    "title": "Périmètre Gestionnaire de Toulouse",
+    "kind": "construction",
+    "entity": "PGTLS"
+  },
+  "00981-51600-51620-PLDAX": {
+    "title": "Périmètre Local de Dax",
+    "kind": "construction",
+    "entity": "PLDAX"
+  },
+  "00981-51600-51635-PLFOX": {
+    "title": "Périmètre Local de Foix",
+    "kind": "construction",
+    "entity": "PLFOX"
+  },
+  "00981-51700": {
+    "title": "Secteur Gestionnaire du Littoral Atlantique et du Poitou",
+    "kind": "construction",
+    "entity": "SGLAP"
+  },
+  "00981-51700-51700-PGBDX": {
+    "title": "Périmètre Gestionnaire de Bordeaux",
+    "kind": "construction",
+    "entity": "PGBDX"
+  },
+  "00981-51700-51720-PLPTS": {
+    "title": "Périmètre Local de Poitiers",
+    "kind": "construction",
+    "entity": "PLPTS"
+  },
+  "00981-51700-51735-PLSTS": {
+    "title": "Périmètre Local de Saintes",
+    "kind": "construction",
+    "entity": "PLSTS"
+  },
+  "00981-51800": {
+    "title": "Secteur Gestionnaire des Littoraux Bretons et d’Armorique",
+    "kind": "construction",
+    "entity": "SGLBA"
+  },
+  "00981-51800-51800-PGRNS": {
+    "title": "Périmètre Gestionnaire de Rennes",
+    "kind": "construction",
+    "entity": "PGRNS"
+  },
+  "00981-51800-51820-PLBST": {
+    "title": "Périmètre Local de Brest",
+    "kind": "construction",
+    "entity": "PLBST"
+  },
+  "00981-51800-51835-PLSBC": {
+    "title": "Périmètre Local de Saint-Brieuc",
+    "kind": "construction",
+    "entity": "PLSBC"
+  },
+  "00981-51900": {
+    "title": "Secteur Gestionnaire des Côtes Normandes et de la Seine",
+    "kind": "construction",
+    "entity": "SGCNS"
+  },
+  "00981-51900-51900-PGCEN": {
+    "title": "Périmètre Gestionnaire de Caen",
+    "kind": "construction",
+    "entity": "PGCEN"
+  },
+  "00981-51900-51920-PLREN": {
+    "title": "Périmètre Local de Rouen",
+    "kind": "construction",
+    "entity": "PLREN"
+  },
+  "00981-51900-51935-PLLHV": {
+    "title": "Périmètre Local du Havre",
+    "kind": "construction",
+    "entity": "PLLHV"
+  },
+  "00981-52100": {
+    "title": "Secteur Coordinateur des Terres Savoyardes et Lémaniques",
+    "kind": "construction",
+    "entity": "SCTSL"
+  },
+  "00981-52100-52100-PCACY": {
+    "title": "Périmètre Coordinateur d’Annecy",
+    "kind": "construction",
+    "entity": "PCACY"
+  },
+  "00981-52100-52120-PLCHY": {
+    "title": "Périmètre Local de Chambéry",
+    "kind": "construction",
+    "entity": "PLCHY"
+  },
+  "00981-52100-52135-PLASS": {
+    "title": "Périmètre Local d’Annemasse",
+    "kind": "construction",
+    "entity": "PLASS"
+  },
+  "00981-52200": {
+    "title": "Secteur Coordinateur des Alpes et du Littoral Azuréen",
+    "kind": "construction",
+    "entity": "SCALA"
+  },
+  "00981-52200-52200-PCTLN": {
+    "title": "Périmètre Coordinateur de Toulon",
+    "kind": "construction",
+    "entity": "PCTLN"
+  },
+  "00981-52200-52220-PLNCE": {
+    "title": "Périmètre Local de Nice",
+    "kind": "construction",
+    "entity": "PLNCE"
+  },
+  "00981-52200-52235-PLGAP": {
+    "title": "Périmètre Local de Gap",
+    "kind": "construction",
+    "entity": "PLGAP"
+  },
+  "00981-52300": {
+    "title": "Secteur Coordinateur des Plateaux Bourguignons et du Morvan",
+    "kind": "construction",
+    "entity": "SCPBM"
+  },
+  "00981-52300-52300-PCDJN": {
+    "title": "Périmètre Coordinateur de Dijon",
+    "kind": "construction",
+    "entity": "PCDJN"
+  },
+  "00981-52300-52320-PLNVS": {
+    "title": "Périmètre Local de Nevers",
+    "kind": "construction",
+    "entity": "PLNVS"
+  },
+  "00981-52300-52335-PLLRM": {
+    "title": "Périmètre Local de Laroche-Migennes",
+    "kind": "construction",
+    "entity": "PLLRM"
+  },
+  "00981-52600": {
+    "title": "Secteur Coordinateur des Terres du Limousin et du Périgord",
+    "kind": "construction",
+    "entity": "SCTLP"
+  },
+  "00981-52600-52600-PCLMG": {
+    "title": "Périmètre Coordinateur de Limoges",
+    "kind": "construction",
+    "entity": "PCLMG"
+  },
+  "00981-52600-52620-PLBLG": {
+    "title": "Périmètre Local de Brive-la-Gaillarde",
+    "kind": "construction",
+    "entity": "PLBLG"
+  },
+  "00981-52600-52635-PLPGX": {
+    "title": "Périmètre Local de Périgueux",
+    "kind": "construction",
+    "entity": "PLPGX"
+  },
+  "00981-52700": {
+    "title": "Secteur Coordinateur de la Vallée de la Loire et de la Beauce",
+    "kind": "construction",
+    "entity": "SCVLB"
+  },
+  "00981-52700-52700-PCTRS": {
+    "title": "Périmètre Coordinateur de Tours",
+    "kind": "construction",
+    "entity": "PCTRS"
+  },
+  "00981-52700-52720-PLOLS": {
+    "title": "Périmètre Local d’Orléans",
+    "kind": "construction",
+    "entity": "PLOLS"
+  },
+  "00981-52700-52735-PLCHS": {
+    "title": "Périmètre Local de Chartres",
+    "kind": "construction",
+    "entity": "PLCHS"
+  },
+  "00981-52800": {
+    "title": "Secteur Coordinateur de la Loire Océane et du Maine",
+    "kind": "construction",
+    "entity": "SCLOM"
+  },
+  "00981-52800-52800-PCNTS": {
+    "title": "Périmètre Coordinateur de Nantes",
+    "kind": "construction",
+    "entity": "PCNTS"
+  },
+  "00981-52800-52820-PLLMS": {
+    "title": "Périmètre Local du Mans",
+    "kind": "construction",
+    "entity": "PLLMS"
+  },
+  "00981-52800-52835-PLAGS": {
+    "title": "Périmètre Local d’Angers",
+    "kind": "construction",
+    "entity": "PLAGS"
+  },
+  "00981-53000": {
+    "title": "Regroupement des Mobilités du Grand-Nord",
+    "kind": "construction",
+    "entity": "RMGRN"
+  },
+  "00981-53100": {
+    "title": "Secteur Gestionnaire des Flandres et du Hainaut",
+    "kind": "construction",
+    "entity": "SGFLH"
+  },
+  "00981-53100-53100-PGLLE": {
+    "title": "Périmètre Gestionnaire de Lille",
+    "kind": "construction",
+    "entity": "PGLLE"
+  },
+  "00981-53100-53120-PLAYA": {
+    "title": "Périmètre Local d’Aulnoye-Aymeries",
+    "kind": "construction",
+    "entity": "PLAYA"
+  },
+  "00981-53100-53135-PLDKQ": {
+    "title": "Périmètre Local de Dunkerque",
+    "kind": "construction",
+    "entity": "PLDKQ"
+  },
+  "00981-53200": {
+    "title": "Secteur Gestionnaire des Pays Champenois et Ardennais",
+    "kind": "construction",
+    "entity": "SGPCA"
+  },
+  "00981-53200-53200-PGRMS": {
+    "title": "Périmètre Gestionnaire de Reims",
+    "kind": "construction",
+    "entity": "PGRMS"
+  },
+  "00981-53200-53220-PLCMZ": {
+    "title": "Périmètre Local de Charleville-Mézières",
+    "kind": "construction",
+    "entity": "PLCMZ"
+  },
+  "00981-53200-53235-PLCCG": {
+    "title": "Périmètre Local de Châlons-en-Champagne",
+    "kind": "construction",
+    "entity": "PLCCG"
+  },
+  "00981-53300": {
+    "title": "Secteur Gestionnaire des Pays Alsaciens et Rhénans",
+    "kind": "construction",
+    "entity": "SGPAR"
+  },
+  "00981-53300-53300-PGSBG": {
+    "title": "Périmètre Gestionnaire de Strasbourg",
+    "kind": "construction",
+    "entity": "PGSBG"
+  },
+  "00981-53300-53320-PLMHS": {
+    "title": "Périmètre Local de Mulhouse",
+    "kind": "construction",
+    "entity": "PLMHS"
+  },
+  "00981-53300-53335-PLCLM": {
+    "title": "Périmètre Local de Colmar",
+    "kind": "construction",
+    "entity": "PLCLM"
+  },
+  "00981-54100": {
+    "title": "Secteur Coordinateur de la Picardie et de la Côte d’Opale",
+    "kind": "construction",
+    "entity": "SCPCO"
+  },
+  "00981-54100-54100-PCAMN": {
+    "title": "Périmètre Coordinateur d’Amiens",
+    "kind": "construction",
+    "entity": "PCAMN"
+  },
+  "00981-54100-54120-PLTGN": {
+    "title": "Périmètre Local de Tergnier",
+    "kind": "construction",
+    "entity": "PLTGN"
+  },
+  "00981-54100-54135-PLBVS": {
+    "title": "Périmètre Local de Beauvais",
+    "kind": "construction",
+    "entity": "PLBVS"
+  },
+  "00981-54200": {
+    "title": "Secteur Coordinateur des Parcs Vosgiens et de la Moselle",
+    "kind": "construction",
+    "entity": "SCPVM"
+  },
+  "00981-54200-54200-PCMTZ": {
+    "title": "Périmètre Coordinateur de Metz",
+    "kind": "construction",
+    "entity": "PCMTZ"
+  },
+  "00981-54200-54220-PLNCY": {
+    "title": "Périmètre Local de Nancy",
+    "kind": "construction",
+    "entity": "PLNCY"
+  },
+  "00981-54200-54235-PLEPL": {
+    "title": "Périmètre Local d’Épinal",
+    "kind": "construction",
+    "entity": "PLEPL"
+  },
+  "00982": {
+    "title": "Codification des services ferroviaires",
+    "kind": "coding",
+    "entity": ""
+  },
+  "00982-51000": {
+    "title": "Regroupement des Mobilités du Sud-Est",
+    "kind": "coding",
+    "entity": "RMSUE"
+  },
+  "00982-51100": {
+    "title": "Secteur Gestionnaire de la Vallée du Rhône et des Préalpes",
+    "kind": "coding",
+    "entity": "SGVRP"
+  },
+  "00982-51100-51100-PGLYN": {
+    "title": "Périmètre Gestionnaire de Lyon",
+    "kind": "coding",
+    "entity": "PGLYN"
+  },
+  "00982-51100-51120-PLGBL": {
+    "title": "Périmètre Local de Grenoble",
+    "kind": "coding",
+    "entity": "PLGBL"
+  },
+  "00982-51100-51135-PLSET": {
+    "title": "Périmètre Local de Saint-Étienne",
+    "kind": "coding",
+    "entity": "PLSET"
+  },
+  "00982-51200": {
+    "title": "Secteur Gestionnaire du Rhône Méditerranéen et du Languedoc",
+    "kind": "coding",
+    "entity": "SGRML"
+  },
+  "00982-51200-51200-PGAVG": {
+    "title": "Périmètre Gestionnaire d’Avignon",
+    "kind": "coding",
+    "entity": "PGAVG"
+  },
+  "00982-51200-51220-PLNMS": {
+    "title": "Périmètre Local de Nîmes",
+    "kind": "coding",
+    "entity": "PLNMS"
+  },
+  "00982-51200-51235-PLNBN": {
+    "title": "Périmètre Local de Narbonne",
+    "kind": "coding",
+    "entity": "PLNBN"
+  },
+  "00982-51300": {
+    "title": "Secteur Gestionnaire des Massifs Auvergnats et Lozériens",
+    "kind": "coding",
+    "entity": "SGMAL"
+  },
+  "00982-51300-51300-PGCLF": {
+    "title": "Périmètre Gestionnaire de Clermont-Ferrand",
+    "kind": "coding",
+    "entity": "PGCLF"
+  },
+  "00982-51300-51320-PLMLC": {
+    "title": "Périmètre Local de Montluçon",
+    "kind": "coding",
+    "entity": "PLMLC"
+  },
+  "00982-51300-51335-PLMDE": {
+    "title": "Périmètre Local de Mende",
+    "kind": "coding",
+    "entity": "PLMDE"
+  },
+  "00982-51400": {
+    "title": "Secteur Gestionnaire du Jura et de la Trouée de Belfort",
+    "kind": "coding",
+    "entity": "SGJTB"
+  },
+  "00982-51400-51400-PGBSN": {
+    "title": "Périmètre Gestionnaire de Besançon",
+    "kind": "coding",
+    "entity": "PGBSN"
+  },
+  "00982-51400-51420-PLBFT": {
+    "title": "Périmètre Local de Belfort",
+    "kind": "coding",
+    "entity": "PLBFT"
+  },
+  "00982-51400-51435-PLFSN": {
+    "title": "Périmètre Local de Frasne",
+    "kind": "coding",
+    "entity": "PLFSN"
+  },
+  "00982-51500": {
+    "title": "Regroupement des Mobilités du Grand-Ouest",
+    "kind": "coding",
+    "entity": "RMGRO"
+  },
+  "00982-51600": {
+    "title": "Secteur Gestionnaire du Bassin Garonnais et des Pyrénées",
+    "kind": "coding",
+    "entity": "SGBGP"
+  },
+  "00982-51600-51600-PGTLS": {
+    "title": "Périmètre Gestionnaire de Toulouse",
+    "kind": "coding",
+    "entity": "PGTLS"
+  },
+  "00982-51600-51620-PLDAX": {
+    "title": "Périmètre Local de Dax",
+    "kind": "coding",
+    "entity": "PLDAX"
+  },
+  "00982-51600-51635-PLFOX": {
+    "title": "Périmètre Local de Foix",
+    "kind": "coding",
+    "entity": "PLFOX"
+  },
+  "00982-51700": {
+    "title": "Secteur Gestionnaire du Littoral Atlantique et du Poitou",
+    "kind": "coding",
+    "entity": "SGLAP"
+  },
+  "00982-51700-51700-PGBDX": {
+    "title": "Périmètre Gestionnaire de Bordeaux",
+    "kind": "coding",
+    "entity": "PGBDX"
+  },
+  "00982-51700-51720-PLPTS": {
+    "title": "Périmètre Local de Poitiers",
+    "kind": "coding",
+    "entity": "PLPTS"
+  },
+  "00982-51700-51735-PLSTS": {
+    "title": "Périmètre Local de Saintes",
+    "kind": "coding",
+    "entity": "PLSTS"
+  },
+  "00982-51800": {
+    "title": "Secteur Gestionnaire des Littoraux Bretons et d’Armorique",
+    "kind": "coding",
+    "entity": "SGLBA"
+  },
+  "00982-51800-51800-PGRNS": {
+    "title": "Périmètre Gestionnaire de Rennes",
+    "kind": "coding",
+    "entity": "PGRNS"
+  },
+  "00982-51800-51820-PLBST": {
+    "title": "Périmètre Local de Brest",
+    "kind": "coding",
+    "entity": "PLBST"
+  },
+  "00982-51800-51835-PLSBC": {
+    "title": "Périmètre Local de Saint-Brieuc",
+    "kind": "coding",
+    "entity": "PLSBC"
+  },
+  "00982-51900": {
+    "title": "Secteur Gestionnaire des Côtes Normandes et de la Seine",
+    "kind": "coding",
+    "entity": "SGCNS"
+  },
+  "00982-51900-51900-PGCEN": {
+    "title": "Périmètre Gestionnaire de Caen",
+    "kind": "coding",
+    "entity": "PGCEN"
+  },
+  "00982-51900-51920-PLREN": {
+    "title": "Périmètre Local de Rouen",
+    "kind": "coding",
+    "entity": "PLREN"
+  },
+  "00982-51900-51935-PLLHV": {
+    "title": "Périmètre Local du Havre",
+    "kind": "coding",
+    "entity": "PLLHV"
+  },
+  "00982-52100": {
+    "title": "Secteur Coordinateur des Terres Savoyardes et Lémaniques",
+    "kind": "coding",
+    "entity": "SCTSL"
+  },
+  "00982-52100-52100-PCACY": {
+    "title": "Périmètre Coordinateur d’Annecy",
+    "kind": "coding",
+    "entity": "PCACY"
+  },
+  "00982-52100-52120-PLCHY": {
+    "title": "Périmètre Local de Chambéry",
+    "kind": "coding",
+    "entity": "PLCHY"
+  },
+  "00982-52100-52135-PLASS": {
+    "title": "Périmètre Local d’Annemasse",
+    "kind": "coding",
+    "entity": "PLASS"
+  },
+  "00982-52200": {
+    "title": "Secteur Coordinateur des Alpes et du Littoral Azuréen",
+    "kind": "coding",
+    "entity": "SCALA"
+  },
+  "00982-52200-52200-PCTLN": {
+    "title": "Périmètre Coordinateur de Toulon",
+    "kind": "coding",
+    "entity": "PCTLN"
+  },
+  "00982-52200-52220-PLNCE": {
+    "title": "Périmètre Local de Nice",
+    "kind": "coding",
+    "entity": "PLNCE"
+  },
+  "00982-52200-52235-PLGAP": {
+    "title": "Périmètre Local de Gap",
+    "kind": "coding",
+    "entity": "PLGAP"
+  },
+  "00982-52300": {
+    "title": "Secteur Coordinateur des Plateaux Bourguignons et du Morvan",
+    "kind": "coding",
+    "entity": "SCPBM"
+  },
+  "00982-52300-52300-PCDJN": {
+    "title": "Périmètre Coordinateur de Dijon",
+    "kind": "coding",
+    "entity": "PCDJN"
+  },
+  "00982-52300-52320-PLNVS": {
+    "title": "Périmètre Local de Nevers",
+    "kind": "coding",
+    "entity": "PLNVS"
+  },
+  "00982-52300-52335-PLLRM": {
+    "title": "Périmètre Local de Laroche-Migennes",
+    "kind": "coding",
+    "entity": "PLLRM"
+  },
+  "00982-52600": {
+    "title": "Secteur Coordinateur des Terres du Limousin et du Périgord",
+    "kind": "coding",
+    "entity": "SCTLP"
+  },
+  "00982-52600-52600-PCLMG": {
+    "title": "Périmètre Coordinateur de Limoges",
+    "kind": "coding",
+    "entity": "PCLMG"
+  },
+  "00982-52600-52620-PLBLG": {
+    "title": "Périmètre Local de Brive-la-Gaillarde",
+    "kind": "coding",
+    "entity": "PLBLG"
+  },
+  "00982-52600-52635-PLPGX": {
+    "title": "Périmètre Local de Périgueux",
+    "kind": "coding",
+    "entity": "PLPGX"
+  },
+  "00982-52700": {
+    "title": "Secteur Coordinateur de la Vallée de la Loire et de la Beauce",
+    "kind": "coding",
+    "entity": "SCVLB"
+  },
+  "00982-52700-52700-PCTRS": {
+    "title": "Périmètre Coordinateur de Tours",
+    "kind": "coding",
+    "entity": "PCTRS"
+  },
+  "00982-52700-52720-PLOLS": {
+    "title": "Périmètre Local d’Orléans",
+    "kind": "coding",
+    "entity": "PLOLS"
+  },
+  "00982-52700-52735-PLCHS": {
+    "title": "Périmètre Local de Chartres",
+    "kind": "coding",
+    "entity": "PLCHS"
+  },
+  "00982-52800": {
+    "title": "Secteur Coordinateur de la Loire Océane et du Maine",
+    "kind": "coding",
+    "entity": "SCLOM"
+  },
+  "00982-52800-52800-PCNTS": {
+    "title": "Périmètre Coordinateur de Nantes",
+    "kind": "coding",
+    "entity": "PCNTS"
+  },
+  "00982-52800-52820-PLLMS": {
+    "title": "Périmètre Local du Mans",
+    "kind": "coding",
+    "entity": "PLLMS"
+  },
+  "00982-52800-52835-PLAGS": {
+    "title": "Périmètre Local d’Angers",
+    "kind": "coding",
+    "entity": "PLAGS"
+  },
+  "00982-53000": {
+    "title": "Regroupement des Mobilités du Grand-Nord",
+    "kind": "coding",
+    "entity": "RMGRN"
+  },
+  "00982-53100": {
+    "title": "Secteur Gestionnaire des Flandres et du Hainaut",
+    "kind": "coding",
+    "entity": "SGFLH"
+  },
+  "00982-53100-53100-PGLLE": {
+    "title": "Périmètre Gestionnaire de Lille",
+    "kind": "coding",
+    "entity": "PGLLE"
+  },
+  "00982-53100-53120-PLAYA": {
+    "title": "Périmètre Local d’Aulnoye-Aymeries",
+    "kind": "coding",
+    "entity": "PLAYA"
+  },
+  "00982-53100-53135-PLDKQ": {
+    "title": "Périmètre Local de Dunkerque",
+    "kind": "coding",
+    "entity": "PLDKQ"
+  },
+  "00982-53200": {
+    "title": "Secteur Gestionnaire des Pays Champenois et Ardennais",
+    "kind": "coding",
+    "entity": "SGPCA"
+  },
+  "00982-53200-53200-PGRMS": {
+    "title": "Périmètre Gestionnaire de Reims",
+    "kind": "coding",
+    "entity": "PGRMS"
+  },
+  "00982-53200-53220-PLCMZ": {
+    "title": "Périmètre Local de Charleville-Mézières",
+    "kind": "coding",
+    "entity": "PLCMZ"
+  },
+  "00982-53200-53235-PLCCG": {
+    "title": "Périmètre Local de Châlons-en-Champagne",
+    "kind": "coding",
+    "entity": "PLCCG"
+  },
+  "00982-53300": {
+    "title": "Secteur Gestionnaire des Pays Alsaciens et Rhénans",
+    "kind": "coding",
+    "entity": "SGPAR"
+  },
+  "00982-53300-53300-PGSBG": {
+    "title": "Périmètre Gestionnaire de Strasbourg",
+    "kind": "coding",
+    "entity": "PGSBG"
+  },
+  "00982-53300-53320-PLMHS": {
+    "title": "Périmètre Local de Mulhouse",
+    "kind": "coding",
+    "entity": "PLMHS"
+  },
+  "00982-53300-53335-PLCLM": {
+    "title": "Périmètre Local de Colmar",
+    "kind": "coding",
+    "entity": "PLCLM"
+  },
+  "00982-54100": {
+    "title": "Secteur Coordinateur de la Picardie et de la Côte d’Opale",
+    "kind": "coding",
+    "entity": "SCPCO"
+  },
+  "00982-54100-54100-PCAMN": {
+    "title": "Périmètre Coordinateur d’Amiens",
+    "kind": "coding",
+    "entity": "PCAMN"
+  },
+  "00982-54100-54120-PLTGN": {
+    "title": "Périmètre Local de Tergnier",
+    "kind": "coding",
+    "entity": "PLTGN"
+  },
+  "00982-54100-54135-PLBVS": {
+    "title": "Périmètre Local de Beauvais",
+    "kind": "coding",
+    "entity": "PLBVS"
+  },
+  "00982-54200": {
+    "title": "Secteur Coordinateur des Parcs Vosgiens et de la Moselle",
+    "kind": "coding",
+    "entity": "SCPVM"
+  },
+  "00982-54200-54200-PCMTZ": {
+    "title": "Périmètre Coordinateur de Metz",
+    "kind": "coding",
+    "entity": "PCMTZ"
+  },
+  "00982-54200-54220-PLNCY": {
+    "title": "Périmètre Local de Nancy",
+    "kind": "coding",
+    "entity": "PLNCY"
+  },
+  "00982-54200-54235-PLEPL": {
+    "title": "Périmètre Local d’Épinal",
+    "kind": "coding",
+    "entity": "PLEPL"
+  },
+  "00983": {
+    "title": "Classement des services ferroviaires",
+    "kind": "classify",
+    "entity": ""
+  },
+  "00983-51000": {
+    "title": "Regroupement des Mobilités du Sud-Est",
+    "kind": "classify",
+    "entity": "RMSUE"
+  },
+  "00983-51100": {
+    "title": "Secteur Gestionnaire de la Vallée du Rhône et des Préalpes",
+    "kind": "classify",
+    "entity": "SGVRP"
+  },
+  "00983-51100-51100-PGLYN": {
+    "title": "Périmètre Gestionnaire de Lyon",
+    "kind": "classify",
+    "entity": "PGLYN"
+  },
+  "00983-51100-51120-PLGBL": {
+    "title": "Périmètre Local de Grenoble",
+    "kind": "classify",
+    "entity": "PLGBL"
+  },
+  "00983-51100-51135-PLSET": {
+    "title": "Périmètre Local de Saint-Étienne",
+    "kind": "classify",
+    "entity": "PLSET"
+  },
+  "00983-51200": {
+    "title": "Secteur Gestionnaire du Rhône Méditerranéen et du Languedoc",
+    "kind": "classify",
+    "entity": "SGRML"
+  },
+  "00983-51200-51200-PGAVG": {
+    "title": "Périmètre Gestionnaire d’Avignon",
+    "kind": "classify",
+    "entity": "PGAVG"
+  },
+  "00983-51200-51220-PLNMS": {
+    "title": "Périmètre Local de Nîmes",
+    "kind": "classify",
+    "entity": "PLNMS"
+  },
+  "00983-51200-51235-PLNBN": {
+    "title": "Périmètre Local de Narbonne",
+    "kind": "classify",
+    "entity": "PLNBN"
+  },
+  "00983-51300": {
+    "title": "Secteur Gestionnaire des Massifs Auvergnats et Lozériens",
+    "kind": "classify",
+    "entity": "SGMAL"
+  },
+  "00983-51300-51300-PGCLF": {
+    "title": "Périmètre Gestionnaire de Clermont-Ferrand",
+    "kind": "classify",
+    "entity": "PGCLF"
+  },
+  "00983-51300-51320-PLMLC": {
+    "title": "Périmètre Local de Montluçon",
+    "kind": "classify",
+    "entity": "PLMLC"
+  },
+  "00983-51300-51335-PLMDE": {
+    "title": "Périmètre Local de Mende",
+    "kind": "classify",
+    "entity": "PLMDE"
+  },
+  "00983-51400": {
+    "title": "Secteur Gestionnaire du Jura et de la Trouée de Belfort",
+    "kind": "classify",
+    "entity": "SGJTB"
+  },
+  "00983-51400-51400-PGBSN": {
+    "title": "Périmètre Gestionnaire de Besançon",
+    "kind": "classify",
+    "entity": "PGBSN"
+  },
+  "00983-51400-51420-PLBFT": {
+    "title": "Périmètre Local de Belfort",
+    "kind": "classify",
+    "entity": "PLBFT"
+  },
+  "00983-51400-51435-PLFSN": {
+    "title": "Périmètre Local de Frasne",
+    "kind": "classify",
+    "entity": "PLFSN"
+  },
+  "00983-51500": {
+    "title": "Regroupement des Mobilités du Grand-Ouest",
+    "kind": "classify",
+    "entity": "RMGRO"
+  },
+  "00983-51600": {
+    "title": "Secteur Gestionnaire du Bassin Garonnais et des Pyrénées",
+    "kind": "classify",
+    "entity": "SGBGP"
+  },
+  "00983-51600-51600-PGTLS": {
+    "title": "Périmètre Gestionnaire de Toulouse",
+    "kind": "classify",
+    "entity": "PGTLS"
+  },
+  "00983-51600-51620-PLDAX": {
+    "title": "Périmètre Local de Dax",
+    "kind": "classify",
+    "entity": "PLDAX"
+  },
+  "00983-51600-51635-PLFOX": {
+    "title": "Périmètre Local de Foix",
+    "kind": "classify",
+    "entity": "PLFOX"
+  },
+  "00983-51700": {
+    "title": "Secteur Gestionnaire du Littoral Atlantique et du Poitou",
+    "kind": "classify",
+    "entity": "SGLAP"
+  },
+  "00983-51700-51700-PGBDX": {
+    "title": "Périmètre Gestionnaire de Bordeaux",
+    "kind": "classify",
+    "entity": "PGBDX"
+  },
+  "00983-51700-51720-PLPTS": {
+    "title": "Périmètre Local de Poitiers",
+    "kind": "classify",
+    "entity": "PLPTS"
+  },
+  "00983-51700-51735-PLSTS": {
+    "title": "Périmètre Local de Saintes",
+    "kind": "classify",
+    "entity": "PLSTS"
+  },
+  "00983-51800": {
+    "title": "Secteur Gestionnaire des Littoraux Bretons et d’Armorique",
+    "kind": "classify",
+    "entity": "SGLBA"
+  },
+  "00983-51800-51800-PGRNS": {
+    "title": "Périmètre Gestionnaire de Rennes",
+    "kind": "classify",
+    "entity": "PGRNS"
+  },
+  "00983-51800-51820-PLBST": {
+    "title": "Périmètre Local de Brest",
+    "kind": "classify",
+    "entity": "PLBST"
+  },
+  "00983-51800-51835-PLSBC": {
+    "title": "Périmètre Local de Saint-Brieuc",
+    "kind": "classify",
+    "entity": "PLSBC"
+  },
+  "00983-51900": {
+    "title": "Secteur Gestionnaire des Côtes Normandes et de la Seine",
+    "kind": "classify",
+    "entity": "SGCNS"
+  },
+  "00983-51900-51900-PGCEN": {
+    "title": "Périmètre Gestionnaire de Caen",
+    "kind": "classify",
+    "entity": "PGCEN"
+  },
+  "00983-51900-51920-PLREN": {
+    "title": "Périmètre Local de Rouen",
+    "kind": "classify",
+    "entity": "PLREN"
+  },
+  "00983-51900-51935-PLLHV": {
+    "title": "Périmètre Local du Havre",
+    "kind": "classify",
+    "entity": "PLLHV"
+  },
+  "00983-52100": {
+    "title": "Secteur Coordinateur des Terres Savoyardes et Lémaniques",
+    "kind": "classify",
+    "entity": "SCTSL"
+  },
+  "00983-52100-52100-PCACY": {
+    "title": "Périmètre Coordinateur d’Annecy",
+    "kind": "classify",
+    "entity": "PCACY"
+  },
+  "00983-52100-52120-PLCHY": {
+    "title": "Périmètre Local de Chambéry",
+    "kind": "classify",
+    "entity": "PLCHY"
+  },
+  "00983-52100-52135-PLASS": {
+    "title": "Périmètre Local d’Annemasse",
+    "kind": "classify",
+    "entity": "PLASS"
+  },
+  "00983-52200": {
+    "title": "Secteur Coordinateur des Alpes et du Littoral Azuréen",
+    "kind": "classify",
+    "entity": "SCALA"
+  },
+  "00983-52200-52200-PCTLN": {
+    "title": "Périmètre Coordinateur de Toulon",
+    "kind": "classify",
+    "entity": "PCTLN"
+  },
+  "00983-52200-52220-PLNCE": {
+    "title": "Périmètre Local de Nice",
+    "kind": "classify",
+    "entity": "PLNCE"
+  },
+  "00983-52200-52235-PLGAP": {
+    "title": "Périmètre Local de Gap",
+    "kind": "classify",
+    "entity": "PLGAP"
+  },
+  "00983-52300": {
+    "title": "Secteur Coordinateur des Plateaux Bourguignons et du Morvan",
+    "kind": "classify",
+    "entity": "SCPBM"
+  },
+  "00983-52300-52300-PCDJN": {
+    "title": "Périmètre Coordinateur de Dijon",
+    "kind": "classify",
+    "entity": "PCDJN"
+  },
+  "00983-52300-52320-PLNVS": {
+    "title": "Périmètre Local de Nevers",
+    "kind": "classify",
+    "entity": "PLNVS"
+  },
+  "00983-52300-52335-PLLRM": {
+    "title": "Périmètre Local de Laroche-Migennes",
+    "kind": "classify",
+    "entity": "PLLRM"
+  },
+  "00983-52600": {
+    "title": "Secteur Coordinateur des Terres du Limousin et du Périgord",
+    "kind": "classify",
+    "entity": "SCTLP"
+  },
+  "00983-52600-52600-PCLMG": {
+    "title": "Périmètre Coordinateur de Limoges",
+    "kind": "classify",
+    "entity": "PCLMG"
+  },
+  "00983-52600-52620-PLBLG": {
+    "title": "Périmètre Local de Brive-la-Gaillarde",
+    "kind": "classify",
+    "entity": "PLBLG"
+  },
+  "00983-52600-52635-PLPGX": {
+    "title": "Périmètre Local de Périgueux",
+    "kind": "classify",
+    "entity": "PLPGX"
+  },
+  "00983-52700": {
+    "title": "Secteur Coordinateur de la Vallée de la Loire et de la Beauce",
+    "kind": "classify",
+    "entity": "SCVLB"
+  },
+  "00983-52700-52700-PCTRS": {
+    "title": "Périmètre Coordinateur de Tours",
+    "kind": "classify",
+    "entity": "PCTRS"
+  },
+  "00983-52700-52720-PLOLS": {
+    "title": "Périmètre Local d’Orléans",
+    "kind": "classify",
+    "entity": "PLOLS"
+  },
+  "00983-52700-52735-PLCHS": {
+    "title": "Périmètre Local de Chartres",
+    "kind": "classify",
+    "entity": "PLCHS"
+  },
+  "00983-52800": {
+    "title": "Secteur Coordinateur de la Loire Océane et du Maine",
+    "kind": "classify",
+    "entity": "SCLOM"
+  },
+  "00983-52800-52800-PCNTS": {
+    "title": "Périmètre Coordinateur de Nantes",
+    "kind": "classify",
+    "entity": "PCNTS"
+  },
+  "00983-52800-52820-PLLMS": {
+    "title": "Périmètre Local du Mans",
+    "kind": "classify",
+    "entity": "PLLMS"
+  },
+  "00983-52800-52835-PLAGS": {
+    "title": "Périmètre Local d’Angers",
+    "kind": "classify",
+    "entity": "PLAGS"
+  },
+  "00983-53000": {
+    "title": "Regroupement des Mobilités du Grand-Nord",
+    "kind": "classify",
+    "entity": "RMGRN"
+  },
+  "00983-53100": {
+    "title": "Secteur Gestionnaire des Flandres et du Hainaut",
+    "kind": "classify",
+    "entity": "SGFLH"
+  },
+  "00983-53100-53100-PGLLE": {
+    "title": "Périmètre Gestionnaire de Lille",
+    "kind": "classify",
+    "entity": "PGLLE"
+  },
+  "00983-53100-53120-PLAYA": {
+    "title": "Périmètre Local d’Aulnoye-Aymeries",
+    "kind": "classify",
+    "entity": "PLAYA"
+  },
+  "00983-53100-53135-PLDKQ": {
+    "title": "Périmètre Local de Dunkerque",
+    "kind": "classify",
+    "entity": "PLDKQ"
+  },
+  "00983-53200": {
+    "title": "Secteur Gestionnaire des Pays Champenois et Ardennais",
+    "kind": "classify",
+    "entity": "SGPCA"
+  },
+  "00983-53200-53200-PGRMS": {
+    "title": "Périmètre Gestionnaire de Reims",
+    "kind": "classify",
+    "entity": "PGRMS"
+  },
+  "00983-53200-53220-PLCMZ": {
+    "title": "Périmètre Local de Charleville-Mézières",
+    "kind": "classify",
+    "entity": "PLCMZ"
+  },
+  "00983-53200-53235-PLCCG": {
+    "title": "Périmètre Local de Châlons-en-Champagne",
+    "kind": "classify",
+    "entity": "PLCCG"
+  },
+  "00983-53300": {
+    "title": "Secteur Gestionnaire des Pays Alsaciens et Rhénans",
+    "kind": "classify",
+    "entity": "SGPAR"
+  },
+  "00983-53300-53300-PGSBG": {
+    "title": "Périmètre Gestionnaire de Strasbourg",
+    "kind": "classify",
+    "entity": "PGSBG"
+  },
+  "00983-53300-53320-PLMHS": {
+    "title": "Périmètre Local de Mulhouse",
+    "kind": "classify",
+    "entity": "PLMHS"
+  },
+  "00983-53300-53335-PLCLM": {
+    "title": "Périmètre Local de Colmar",
+    "kind": "classify",
+    "entity": "PLCLM"
+  },
+  "00983-54100": {
+    "title": "Secteur Coordinateur de la Picardie et de la Côte d’Opale",
+    "kind": "classify",
+    "entity": "SCPCO"
+  },
+  "00983-54100-54100-PCAMN": {
+    "title": "Périmètre Coordinateur d’Amiens",
+    "kind": "classify",
+    "entity": "PCAMN"
+  },
+  "00983-54100-54120-PLTGN": {
+    "title": "Périmètre Local de Tergnier",
+    "kind": "classify",
+    "entity": "PLTGN"
+  },
+  "00983-54100-54135-PLBVS": {
+    "title": "Périmètre Local de Beauvais",
+    "kind": "classify",
+    "entity": "PLBVS"
+  },
+  "00983-54200": {
+    "title": "Secteur Coordinateur des Parcs Vosgiens et de la Moselle",
+    "kind": "classify",
+    "entity": "SCPVM"
+  },
+  "00983-54200-54200-PCMTZ": {
+    "title": "Périmètre Coordinateur de Metz",
+    "kind": "classify",
+    "entity": "PCMTZ"
+  },
+  "00983-54200-54220-PLNCY": {
+    "title": "Périmètre Local de Nancy",
+    "kind": "classify",
+    "entity": "PLNCY"
+  },
+  "00983-54200-54235-PLEPL": {
+    "title": "Périmètre Local d’Épinal",
+    "kind": "classify",
+    "entity": "PLEPL"
+  },
+  "00984": {
+    "title": "Publication des services ferroviaires",
+    "kind": "publication",
+    "entity": ""
+  },
+  "00984-51000": {
+    "title": "Regroupement des Mobilités du Sud-Est",
+    "kind": "publication",
+    "entity": "RMSUE"
+  },
+  "00984-51100": {
+    "title": "Secteur Gestionnaire de la Vallée du Rhône et des Préalpes",
+    "kind": "publication",
+    "entity": "SGVRP"
+  },
+  "00984-51100-51100-PGLYN": {
+    "title": "Périmètre Gestionnaire de Lyon",
+    "kind": "publication",
+    "entity": "PGLYN"
+  },
+  "00984-51100-51120-PLGBL": {
+    "title": "Périmètre Local de Grenoble",
+    "kind": "publication",
+    "entity": "PLGBL"
+  },
+  "00984-51100-51135-PLSET": {
+    "title": "Périmètre Local de Saint-Étienne",
+    "kind": "publication",
+    "entity": "PLSET"
+  },
+  "00984-51200": {
+    "title": "Secteur Gestionnaire du Rhône Méditerranéen et du Languedoc",
+    "kind": "publication",
+    "entity": "SGRML"
+  },
+  "00984-51200-51200-PGAVG": {
+    "title": "Périmètre Gestionnaire d’Avignon",
+    "kind": "publication",
+    "entity": "PGAVG"
+  },
+  "00984-51200-51220-PLNMS": {
+    "title": "Périmètre Local de Nîmes",
+    "kind": "publication",
+    "entity": "PLNMS"
+  },
+  "00984-51200-51235-PLNBN": {
+    "title": "Périmètre Local de Narbonne",
+    "kind": "publication",
+    "entity": "PLNBN"
+  },
+  "00984-51300": {
+    "title": "Secteur Gestionnaire des Massifs Auvergnats et Lozériens",
+    "kind": "publication",
+    "entity": "SGMAL"
+  },
+  "00984-51300-51300-PGCLF": {
+    "title": "Périmètre Gestionnaire de Clermont-Ferrand",
+    "kind": "publication",
+    "entity": "PGCLF"
+  },
+  "00984-51300-51320-PLMLC": {
+    "title": "Périmètre Local de Montluçon",
+    "kind": "publication",
+    "entity": "PLMLC"
+  },
+  "00984-51300-51335-PLMDE": {
+    "title": "Périmètre Local de Mende",
+    "kind": "publication",
+    "entity": "PLMDE"
+  },
+  "00984-51400": {
+    "title": "Secteur Gestionnaire du Jura et de la Trouée de Belfort",
+    "kind": "publication",
+    "entity": "SGJTB"
+  },
+  "00984-51400-51400-PGBSN": {
+    "title": "Périmètre Gestionnaire de Besançon",
+    "kind": "publication",
+    "entity": "PGBSN"
+  },
+  "00984-51400-51420-PLBFT": {
+    "title": "Périmètre Local de Belfort",
+    "kind": "publication",
+    "entity": "PLBFT"
+  },
+  "00984-51400-51435-PLFSN": {
+    "title": "Périmètre Local de Frasne",
+    "kind": "publication",
+    "entity": "PLFSN"
+  },
+  "00984-51500": {
+    "title": "Regroupement des Mobilités du Grand-Ouest",
+    "kind": "publication",
+    "entity": "RMGRO"
+  },
+  "00984-51600": {
+    "title": "Secteur Gestionnaire du Bassin Garonnais et des Pyrénées",
+    "kind": "publication",
+    "entity": "SGBGP"
+  },
+  "00984-51600-51600-PGTLS": {
+    "title": "Périmètre Gestionnaire de Toulouse",
+    "kind": "publication",
+    "entity": "PGTLS"
+  },
+  "00984-51600-51620-PLDAX": {
+    "title": "Périmètre Local de Dax",
+    "kind": "publication",
+    "entity": "PLDAX"
+  },
+  "00984-51600-51635-PLFOX": {
+    "title": "Périmètre Local de Foix",
+    "kind": "publication",
+    "entity": "PLFOX"
+  },
+  "00984-51700": {
+    "title": "Secteur Gestionnaire du Littoral Atlantique et du Poitou",
+    "kind": "publication",
+    "entity": "SGLAP"
+  },
+  "00984-51700-51700-PGBDX": {
+    "title": "Périmètre Gestionnaire de Bordeaux",
+    "kind": "publication",
+    "entity": "PGBDX"
+  },
+  "00984-51700-51720-PLPTS": {
+    "title": "Périmètre Local de Poitiers",
+    "kind": "publication",
+    "entity": "PLPTS"
+  },
+  "00984-51700-51735-PLSTS": {
+    "title": "Périmètre Local de Saintes",
+    "kind": "publication",
+    "entity": "PLSTS"
+  },
+  "00984-51800": {
+    "title": "Secteur Gestionnaire des Littoraux Bretons et d’Armorique",
+    "kind": "publication",
+    "entity": "SGLBA"
+  },
+  "00984-51800-51800-PGRNS": {
+    "title": "Périmètre Gestionnaire de Rennes",
+    "kind": "publication",
+    "entity": "PGRNS"
+  },
+  "00984-51800-51820-PLBST": {
+    "title": "Périmètre Local de Brest",
+    "kind": "publication",
+    "entity": "PLBST"
+  },
+  "00984-51800-51835-PLSBC": {
+    "title": "Périmètre Local de Saint-Brieuc",
+    "kind": "publication",
+    "entity": "PLSBC"
+  },
+  "00984-51900": {
+    "title": "Secteur Gestionnaire des Côtes Normandes et de la Seine",
+    "kind": "publication",
+    "entity": "SGCNS"
+  },
+  "00984-51900-51900-PGCEN": {
+    "title": "Périmètre Gestionnaire de Caen",
+    "kind": "publication",
+    "entity": "PGCEN"
+  },
+  "00984-51900-51920-PLREN": {
+    "title": "Périmètre Local de Rouen",
+    "kind": "publication",
+    "entity": "PLREN"
+  },
+  "00984-51900-51935-PLLHV": {
+    "title": "Périmètre Local du Havre",
+    "kind": "publication",
+    "entity": "PLLHV"
+  },
+  "00984-52100": {
+    "title": "Secteur Coordinateur des Terres Savoyardes et Lémaniques",
+    "kind": "publication",
+    "entity": "SCTSL"
+  },
+  "00984-52100-52100-PCACY": {
+    "title": "Périmètre Coordinateur d’Annecy",
+    "kind": "publication",
+    "entity": "PCACY"
+  },
+  "00984-52100-52120-PLCHY": {
+    "title": "Périmètre Local de Chambéry",
+    "kind": "publication",
+    "entity": "PLCHY"
+  },
+  "00984-52100-52135-PLASS": {
+    "title": "Périmètre Local d’Annemasse",
+    "kind": "publication",
+    "entity": "PLASS"
+  },
+  "00984-52200": {
+    "title": "Secteur Coordinateur des Alpes et du Littoral Azuréen",
+    "kind": "publication",
+    "entity": "SCALA"
+  },
+  "00984-52200-52200-PCTLN": {
+    "title": "Périmètre Coordinateur de Toulon",
+    "kind": "publication",
+    "entity": "PCTLN"
+  },
+  "00984-52200-52220-PLNCE": {
+    "title": "Périmètre Local de Nice",
+    "kind": "publication",
+    "entity": "PLNCE"
+  },
+  "00984-52200-52235-PLGAP": {
+    "title": "Périmètre Local de Gap",
+    "kind": "publication",
+    "entity": "PLGAP"
+  },
+  "00984-52300": {
+    "title": "Secteur Coordinateur des Plateaux Bourguignons et du Morvan",
+    "kind": "publication",
+    "entity": "SCPBM"
+  },
+  "00984-52300-52300-PCDJN": {
+    "title": "Périmètre Coordinateur de Dijon",
+    "kind": "publication",
+    "entity": "PCDJN"
+  },
+  "00984-52300-52320-PLNVS": {
+    "title": "Périmètre Local de Nevers",
+    "kind": "publication",
+    "entity": "PLNVS"
+  },
+  "00984-52300-52335-PLLRM": {
+    "title": "Périmètre Local de Laroche-Migennes",
+    "kind": "publication",
+    "entity": "PLLRM"
+  },
+  "00984-52600": {
+    "title": "Secteur Coordinateur des Terres du Limousin et du Périgord",
+    "kind": "publication",
+    "entity": "SCTLP"
+  },
+  "00984-52600-52600-PCLMG": {
+    "title": "Périmètre Coordinateur de Limoges",
+    "kind": "publication",
+    "entity": "PCLMG"
+  },
+  "00984-52600-52620-PLBLG": {
+    "title": "Périmètre Local de Brive-la-Gaillarde",
+    "kind": "publication",
+    "entity": "PLBLG"
+  },
+  "00984-52600-52635-PLPGX": {
+    "title": "Périmètre Local de Périgueux",
+    "kind": "publication",
+    "entity": "PLPGX"
+  },
+  "00984-52700": {
+    "title": "Secteur Coordinateur de la Vallée de la Loire et de la Beauce",
+    "kind": "publication",
+    "entity": "SCVLB"
+  },
+  "00984-52700-52700-PCTRS": {
+    "title": "Périmètre Coordinateur de Tours",
+    "kind": "publication",
+    "entity": "PCTRS"
+  },
+  "00984-52700-52720-PLOLS": {
+    "title": "Périmètre Local d’Orléans",
+    "kind": "publication",
+    "entity": "PLOLS"
+  },
+  "00984-52700-52735-PLCHS": {
+    "title": "Périmètre Local de Chartres",
+    "kind": "publication",
+    "entity": "PLCHS"
+  },
+  "00984-52800": {
+    "title": "Secteur Coordinateur de la Loire Océane et du Maine",
+    "kind": "publication",
+    "entity": "SCLOM"
+  },
+  "00984-52800-52800-PCNTS": {
+    "title": "Périmètre Coordinateur de Nantes",
+    "kind": "publication",
+    "entity": "PCNTS"
+  },
+  "00984-52800-52820-PLLMS": {
+    "title": "Périmètre Local du Mans",
+    "kind": "publication",
+    "entity": "PLLMS"
+  },
+  "00984-52800-52835-PLAGS": {
+    "title": "Périmètre Local d’Angers",
+    "kind": "publication",
+    "entity": "PLAGS"
+  },
+  "00984-53000": {
+    "title": "Regroupement des Mobilités du Grand-Nord",
+    "kind": "publication",
+    "entity": "RMGRN"
+  },
+  "00984-53100": {
+    "title": "Secteur Gestionnaire des Flandres et du Hainaut",
+    "kind": "publication",
+    "entity": "SGFLH"
+  },
+  "00984-53100-53100-PGLLE": {
+    "title": "Périmètre Gestionnaire de Lille",
+    "kind": "publication",
+    "entity": "PGLLE"
+  },
+  "00984-53100-53120-PLAYA": {
+    "title": "Périmètre Local d’Aulnoye-Aymeries",
+    "kind": "publication",
+    "entity": "PLAYA"
+  },
+  "00984-53100-53135-PLDKQ": {
+    "title": "Périmètre Local de Dunkerque",
+    "kind": "publication",
+    "entity": "PLDKQ"
+  },
+  "00984-53200": {
+    "title": "Secteur Gestionnaire des Pays Champenois et Ardennais",
+    "kind": "publication",
+    "entity": "SGPCA"
+  },
+  "00984-53200-53200-PGRMS": {
+    "title": "Périmètre Gestionnaire de Reims",
+    "kind": "publication",
+    "entity": "PGRMS"
+  },
+  "00984-53200-53220-PLCMZ": {
+    "title": "Périmètre Local de Charleville-Mézières",
+    "kind": "publication",
+    "entity": "PLCMZ"
+  },
+  "00984-53200-53235-PLCCG": {
+    "title": "Périmètre Local de Châlons-en-Champagne",
+    "kind": "publication",
+    "entity": "PLCCG"
+  },
+  "00984-53300": {
+    "title": "Secteur Gestionnaire des Pays Alsaciens et Rhénans",
+    "kind": "publication",
+    "entity": "SGPAR"
+  },
+  "00984-53300-53300-PGSBG": {
+    "title": "Périmètre Gestionnaire de Strasbourg",
+    "kind": "publication",
+    "entity": "PGSBG"
+  },
+  "00984-53300-53320-PLMHS": {
+    "title": "Périmètre Local de Mulhouse",
+    "kind": "publication",
+    "entity": "PLMHS"
+  },
+  "00984-53300-53335-PLCLM": {
+    "title": "Périmètre Local de Colmar",
+    "kind": "publication",
+    "entity": "PLCLM"
+  },
+  "00984-54100": {
+    "title": "Secteur Coordinateur de la Picardie et de la Côte d’Opale",
+    "kind": "publication",
+    "entity": "SCPCO"
+  },
+  "00984-54100-54100-PCAMN": {
+    "title": "Périmètre Coordinateur d’Amiens",
+    "kind": "publication",
+    "entity": "PCAMN"
+  },
+  "00984-54100-54120-PLTGN": {
+    "title": "Périmètre Local de Tergnier",
+    "kind": "publication",
+    "entity": "PLTGN"
+  },
+  "00984-54100-54135-PLBVS": {
+    "title": "Périmètre Local de Beauvais",
+    "kind": "publication",
+    "entity": "PLBVS"
+  },
+  "00984-54200": {
+    "title": "Secteur Coordinateur des Parcs Vosgiens et de la Moselle",
+    "kind": "publication",
+    "entity": "SCPVM"
+  },
+  "00984-54200-54200-PCMTZ": {
+    "title": "Périmètre Coordinateur de Metz",
+    "kind": "publication",
+    "entity": "PCMTZ"
+  },
+  "00984-54200-54220-PLNCY": {
+    "title": "Périmètre Local de Nancy",
+    "kind": "publication",
+    "entity": "PLNCY"
+  },
+  "00984-54200-54235-PLEPL": {
+    "title": "Périmètre Local d’Épinal",
+    "kind": "publication",
+    "entity": "PLEPL"
+  }
+}
