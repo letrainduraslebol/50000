@@ -1,0 +1,18 @@
+name: Contrôles de la refonte 50000
+on:
+  push:
+    branches: [refonte-50000]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check 50000-refonte.mjs && node --check 50000-00002.js && node --check 50000-codification-v2.mjs
+      - run: node scripts/test-refonte.mjs
