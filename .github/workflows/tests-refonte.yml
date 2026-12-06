@@ -16,3 +16,7 @@ jobs:
           node-version: '22'
       - run: node --check 50000-refonte.mjs && node --check 50000-00002.js && node --check 50000-codification-v2.mjs
       - run: node scripts/test-refonte.mjs
+      - run: node --check 50000-mode-operatoire.mjs
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-refonte-interface.mjs
