@@ -1,7 +1,7 @@
 name: Contrôles de la refonte 50000
 on:
   push:
-    branches: [refonte-50000]
+    branches: [refonte-50000, main]
   pull_request:
     branches: [main]
 permissions:
