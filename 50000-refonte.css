@@ -2,3 +2,5 @@
 .guide-intro{border-top:5px solid #ffce3e}.guide-kicker{font-size:.77rem;letter-spacing:.1em;color:#526780;font-weight:700}.guide-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.guide-steps section{margin:0;border-left:4px solid #ffce3e}.guide-steps p{line-height:1.75}.guide-steps h3{margin:.4em 0}@media(max-width:720px){.guide-steps{grid-template-columns:1fr}}
 
 .station-row{display:flex;gap:20px;padding:8px 12px;border-bottom:1px solid #dfe5ec}.station-row strong{min-width:6em}
+
+.territory-map{height:clamp(320px,57vh,620px);border:1px solid #c8d6e5;border-radius:6px;isolation:isolate}.map-source{font-size:.84rem;color:#526780}.map-accessible{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding:12px 0}.map-accessible a{padding:9px;border:1px solid #dfe5ec;color:#002b59}.territory-map .leaflet-popup-content p{margin:6px 0}
