@@ -1,0 +1,59 @@
+name: Uniformisation des anciens pieds de page
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/uniformiser-pieds-de-page.yml'
+permissions:
+  contents: write
+  pages: write
+jobs:
+  modifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Appliquer le pied de page déjà approuvé aux anciennes pages
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs/promises';
+          const sample=await fs.readFile('00980.html','utf8');
+          const footer=sample.match(/<footer class="ref-footer">[\s\S]*?<\/footer>/)?.[0];
+          if(!footer)throw Error('Pied de page absent');
+          const link='<link rel="stylesheet" href="/50000-pied-de-page.css">';
+          const files=(await fs.readdir('.')).filter(x=>/^50000-.*\.html$/.test(x));
+          let changed=0;
+          for(const file of files){
+            const original=await fs.readFile(file,'utf8');
+            let content=original;
+            const old=content.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi)||[];
+            if(old.length===1)content=content.replace(old[0],footer);
+            else if(old.length===0&&content.includes('</main>'))content=content.replace('</main>',footer+'</main>');
+            else throw Error('Pied inattendu : '+file);
+            if(!content.includes(link)){
+              if(!content.includes('</head>'))throw Error('En-tête absent : '+file);
+              content=content.replace('</head>',link+'</head>');
+            }
+            if(content!==original){await fs.writeFile(file,content);changed++;}
+          }
+          for(const file of (await fs.readdir('.')).filter(x=>x.endsWith('.html'))){
+            const html=await fs.readFile(file,'utf8');
+            if(!html.includes(footer)||!html.includes(link))throw Error('Pied non conforme : '+file);
+          }
+          console.log(files.length+' anciennes pages contrôlées ; '+changed+' modifiées. Toutes les pages HTML du dépôt portent le même pied de page.');
+          JS
+      - name: Enregistrer les changements
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- '50000-*.html'
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Uniformiser les pieds de page des anciennes adresses"
+          git push origin main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
