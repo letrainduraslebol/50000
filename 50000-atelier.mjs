@@ -31,3 +31,20 @@ export function mergePair(a,b){
  if(!candidates.length)throw Error("Fusion impossible sans correction : aucun ordre cohérent dans les deux sens.");
  const best=candidates[0];return {...best,ambiguous:best.ambiguous||candidates.length>1};
 }
+
+function subsequence(a,b){let i=0;for(const n of b)if(i<a.length&&normal(a[i])===normal(n))i++;return i===a.length;}
+export function coversTrip(t,s){if(!t.first?.length||!t.second?.length||!s.first?.length||!s.second?.length)return false;return (subsequence(s.first,t.first)&&subsequence(s.second,t.second))||(subsequence(s.second,t.first)&&subsequence(s.first,t.second));}
+export function replacedTrips(trips,p){
+ const byId=new Map(trips.map(t=>[t.id,t])),edges=new Map();
+ for(const t of trips){
+  if(!t.atelier||t.perimeterCode!==p)continue;
+  const ids=[...new Set((Array.isArray(t.replaces)?t.replaces:t.sources||[]).filter(id=>typeof id==="string"&&id!==t.id&&byId.has(id)))];
+  const explicit=Array.isArray(t.replaces);
+  if(!explicit&&ids.length<2)continue;
+  const eligible=ids.filter(id=>{const s=byId.get(id);return s.perimeterCode===p&&(explicit||coversTrip(t,s));});
+  if(eligible.length)edges.set(t.id,eligible);
+ }
+ function reaches(from,target,seen=new Set()){if(from===target)return true;if(seen.has(from))return false;seen.add(from);return (edges.get(from)||[]).some(id=>reaches(id,target,seen));}
+ const hidden=new Map();for(const [id,ids] of edges)for(const source of ids)if(!reaches(source,id)){if(!hidden.has(source))hidden.set(source,[]);hidden.get(source).push(id);}
+ return hidden;
+}

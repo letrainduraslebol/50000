@@ -28,3 +28,15 @@ assert.equal(rows.find(r=>r[1]==="51101"&&r[2]==="D5600")[4],"LYON → VALENCE �
 console.log("Plusieurs trajets fondateurs d’un SF et ordres hérités : OK.");
 
 assert.equal(Object.keys(plan).filter(k=>/^00981-0009[1-4]-/.test(k)).length,228);for(const [k,v] of Object.entries(plan).filter(([k])=>/^00981-0009[1-4]-/.test(k))){assert.equal(plan[k.replace(/^00981-0009[1-4]-/,"00981-")].entity,v.entity);assert.equal(v.stage,k.split("-")[1]);}console.log("228 pages de construction et rattachements : OK.");
+
+const oldTrip=(id,first,props={})=>({id,perimeterCode:"51100",first,second:[...first].reverse(),...props});
+const src1=oldTrip("s1",["A","B"]),src2=oldTrip("s2",["B","C"]),unrelated=oldTrip("s3",["A","D"]);
+const combined=oldTrip("m1",["A","B","C"],{atelier:true,sources:["s1","s2"]});
+assert.deepEqual([...A.replacedTrips([src1,src2,unrelated,combined],"51100").keys()],["s1","s2"]);
+const nextTrip=oldTrip("m2",["A","B","C"],{atelier:true,replaces:["m1"],sources:["m1"]});
+assert.deepEqual([...A.replacedTrips([src1,src2,unrelated,combined,nextTrip],"51100").keys()],["s1","s2","m1"]);
+const copy=oldTrip("copy",["A","B"],{atelier:true,replaces:[],sources:["s1"]});
+assert.equal(A.replacedTrips([src1,copy],"51100").size,0);
+assert.equal(A.replacedTrips([src1,src2,{...combined,first:["A","C"],second:["C","A"]}],"51100").size,0);
+assert.equal(A.replacedTrips([src1,src2,combined],"51200").size,0);
+console.log("Fusion enregistrée : sources conservées et liste active actualisée.");

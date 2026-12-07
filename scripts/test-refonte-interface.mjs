@@ -65,6 +65,17 @@ try{
  await page.goto(origin+"/00554"+perim+"?service="+encodeURIComponent(sn));await page.getByText("AAAAA",{exact:true}).first().waitFor();assert.match(await page.locator("#app").innerText(),/D5901/);
  await page.goto(origin+"/00982"+perim+"?service="+encodeURIComponent(sn));await page.locator("#v2-name").fill("SN BROUILLON MODIFIÉ");await page.locator('#v2-form button[type="submit"]').click();await page.waitForFunction(()=>document.querySelector("#v2-status")?.textContent.includes("Enregistré"));const edited=await page.evaluate(()=>JSON.parse(localStorage.getItem("mock-firestore")));assert.deepEqual(edited.publication50000,published);assert.deepEqual(edited.affectations,fixture.affectations);
  await page.goto(origin+"/00984"+perim);item=page.locator("#v2-classify-list article").filter({hasText:"SN BROUILLON MODIFIÉ"});await item.waitFor();assert.equal(await item.locator("[data-publish-service]").isVisible(),false);console.log("SN et accès public OK ; modification de brouillon sans écrasement de la publication.");
- await context.close();assert.deepEqual(errors,[]);console.log("Parcours testé sans écriture sur Firebase réel.");
+ await context.close();
+ const replay=await setup(true),rp=replay.page;
+ await rp.goto(origin+"/00981-00091"+perim);await rp.locator("#atelier-search").waitFor();
+ await rp.evaluate(()=>{const data=structuredClone(window.__fixture);data.settings50000.arrets.entries.push({name:"C",call:"CCCCC"});const make=(title,first)=>({type:"desserte",atelier:true,perimeterCode:"54135",title,origin:first[0],stage:"",terminus:first.at(-1),first,second:[...first].reverse(),sources:[],replaces:[],revision:1});data.travail50000["desserte-src1"]=make("A ↔ B",["A","B"]);data.travail50000["desserte-src2"]=make("B ↔ C",["B","C"]);localStorage.setItem("mock-firestore",JSON.stringify(data));});
+ await rp.reload();await rp.locator('[data-atelier-pick="desserte-src1"]').check();await rp.locator('[data-atelier-pick="desserte-src2"]').check();
+ await rp.locator('nav [data-atelier-nav="00092"]').click();await rp.locator("#merge-trip").click();await rp.locator("#model-terminus").fill("C");await rp.locator("#model-save").click();await rp.waitForFunction(()=>document.querySelector("#model-status")?.textContent.includes("Enregistré"));
+ await rp.locator('nav [data-atelier-nav="00091"]').click();
+ assert.equal(await rp.locator('[data-atelier-pick="desserte-src1"]').count(),0);assert.equal(await rp.locator('[data-atelier-pick="desserte-src2"]').count(),0);assert.equal(await rp.locator("#atelier-results input:checked").count(),0);
+ await rp.reload();await rp.locator("#atelier-count").waitFor();assert.equal(await rp.locator('[data-atelier-pick="desserte-src1"]').count(),0);
+ await rp.locator("#atelier-show-treated").check();await rp.locator('[data-atelier-pick="desserte-src1"]').waitFor();assert.equal(await rp.locator('[data-atelier-pick="desserte-src2"]').count(),1);
+ const preserved=await rp.evaluate(()=>JSON.parse(localStorage.getItem("mock-firestore")).travail50000);assert.equal(preserved["desserte-src1"].revision,1);assert.equal(preserved["desserte-src2"].revision,1);assert.equal(Object.values(preserved).filter(x=>x.type==="desserte").length,3);
+ await replay.context.close();assert.deepEqual(errors,[]);console.log("Parcours testé sans écriture sur Firebase réel.");
 
 }finally{await browser.close();await new Promise(r=>server.close(r));}
