@@ -1,5 +1,5 @@
 // Règles des grilles corrigées approuvées. Le stockage historique reste indépendant.
-import {designations} from "./50000-atelier.mjs?v=20261207-03";
+import {designations} from "./50000-atelier.mjs?v=20261207-04";
 export const levels={"SR":"DEFGH","SD":"DEFGH","SN":"DEFGH","ST":"LMNOP","SS":"QRSTU"};
 export const categories=["normal","SE","SX","SY","SZ"];
 export const labels={"SF":"Services ferroviaires","SR":"Service régional","SD":"Service diamétral","SN":"Service national","ST":"Service transfrontalier","SS":"Service saisonnier"};
@@ -90,7 +90,7 @@ export function snapshotRows(s){
  const out=[],p=s.perimeterCode;
  for(const x of [s,...(s.children||[])]){
  const l=levels[x.family]?.[0]||"D";
- out.push([p,x.code,x.order||l+p.slice(0,2)+"00",x.call,x.name]);
+ if(!(s.family==="SF"&&x.family==="SR"))out.push([p,x.code,x.order||l+p.slice(0,2)+"00",x.call,x.name]);
  if(x.family!=="SF"){
  const f=(x.dessertes||[]).find(t=>t.letter===l&&t.category==="normal"&&t.title1)||{title:"ORIGINE ↔ ÉTAPE ↔ TERMINUS",title1:"ORIGINE → ÉTAPE → TERMINUS",title2:"TERMINUS → ÉTAPE → ORIGINE"};
  for(const [i,k] of ["5550","5560","5565"].entries())out.push([p,x.code,l+k,s.call,[f.title,f.title1,f.title2][i]]);

@@ -2,8 +2,8 @@ import {E} from "/50000-00003.js";
 import {displayed,validateStops,orderBlocks,move} from "/50000-travail.mjs";
 import {serviceRefs,validateRegistry,publicationSnapshot,stopOrder} from "/50000-codification.mjs";
 import {excelToCsv} from "/50000-excel.mjs";
-import * as V2 from "/50000-codification-v2.mjs?v=20261207-03";
-import * as Atelier from "/50000-atelier.mjs?v=20261207-03";
+import * as V2 from "/50000-codification-v2.mjs?v=20261207-04";
+import * as Atelier from "/50000-atelier.mjs?v=20261207-04";
 import {renderV2Guide} from "/50000-mode-operatoire.mjs";
 const ADMIN_UID="jRBgNwyjApYB6MW6SO0bjMdtXAI3",CONFIG={
     apiKey:"AIzaSyBXoJSPawIYHqt4jPRHe1PbLRJ3-LOrlj8",

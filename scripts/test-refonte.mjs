@@ -14,3 +14,15 @@ assert.deepEqual(A.mergePair({first:["A","B"],second:["B","A"]},{first:["B","C"]
 assert.deepEqual(A.mergePair({first:["A","C"],second:["C","A"]},{first:["C","B","A"],second:["A","B","C"]}).first,["A","B","C"]);
 assert.deepEqual(A.designations({origin:"LYON",stage:"SAINT-ÉTIENNE",terminus:"ROANNE"}),{title:"LYON ↔ SAINT-ÉTIENNE ↔ ROANNE",title1:"LYON → SAINT-ÉTIENNE → ROANNE",title2:"ROANNE → SAINT-ÉTIENNE → LYON"});
 const rr=V.snapshotRows(snap);assert.ok(rr.some(r=>r[2]==="L5601"&&r[3]==="AAAAA"));console.log("Fusion par superposition, raccordement, inversion, conflit et numérotation : OK.");
+
+const root={id:"sf",family:"SF",perimeterCode:"51100",code:"51101",call:"SFVRH",name:"SERVICES FERROVIAIRES DE LA VALLÉE DU RHÔNE",parentId:"",variants:["51101","51102"],state:"brouillon"};
+const sr=(code,tripId)=>({id:"sr"+code,family:"SR",perimeterCode:"51100",code,call:"SRVRH",name:"PARCOURS",parentId:"sf",slots:[{letter:"D",category:"normal",tripId}],state:"brouillon"});
+const trips={t1:{id:"t1",perimeterCode:"51100",validated:true,origin:"LYON",stage:"VALENCE",terminus:"AVIGNON",first:["LYON","VALENCE","AVIGNON"],second:["AVIGNON","VALENCE","LYON"]},t2:{id:"t2",perimeterCode:"51100",validated:true,origin:"LYON",stage:"LOZANNE",terminus:"ROANNE",first:["LYON","LOZANNE","ROANNE"],second:["ROANNE","LOZANNE","LYON"]}};
+const stops={LYON:"LYNPE",VALENCE:"VLCEX",AVIGNON:"AVGEX",LOZANNE:"LOZEX",ROANNE:"RONNE"};
+const group=V.buildSnapshot("51100",[root,sr("51101","t1"),sr("51102","t2")],root,id=>trips[id],n=>({name:n,call:stops[n]}),{perimeter:"PGLYN",publicRef:"x",adminRef:"y"});
+const rows=V.snapshotRows(group);
+assert.equal(rows.filter(r=>r[2]==="D5100").length,1);
+assert.deepEqual(rows.find(r=>r[1]==="51102"&&r[2]==="D5550"),["51100","51102","D5550","SFVRH","LYON ↔ LOZANNE ↔ ROANNE"]);
+assert.deepEqual(rows.find(r=>r[1]==="51102"&&r[2]==="D5651"),["51100","51102","D5651","RONNE","ROANNE"]);
+assert.equal(rows.find(r=>r[1]==="51101"&&r[2]==="D5600")[4],"LYON → VALENCE → AVIGNON");
+console.log("Plusieurs trajets fondateurs d’un SF et ordres hérités : OK.");
