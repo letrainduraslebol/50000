@@ -104,3 +104,15 @@ body.admin-50000{--bleu:#002b59;--jaune:#ffce3e;--rouge:#b4232b;--surface:#fff;-
 .admin-50000 .coding-selection p{margin:4px 0}
 .admin-50000 .coding-variant{margin:6px 0}
 @media(max-width:720px){.admin-50000 .coding-trip{align-items:flex-start;flex-direction:column}}
+
+.admin-50000 .coding-matrix{overflow-x:auto;max-width:100%;margin:12px 0}
+.admin-50000 .coding-matrix table{border-collapse:separate;border-spacing:4px;width:100%;min-width:520px;table-layout:fixed}
+.admin-50000 .coding-matrix th{background:var(--bleu);color:var(--jaune);border-radius:4px;padding:8px;font-size:12px;text-align:center}
+.admin-50000 .coding-matrix th small{display:block;color:white;font-size:10px;font-weight:400}
+.admin-50000 .coding-matrix td{padding:0;text-align:center;background:transparent}
+.admin-50000 .coding-matrix button.code-cell{width:100%;min-height:37px;padding:6px 3px;border:1px solid var(--bleu);border-radius:4px;font-size:10px;background:white;color:var(--bleu);font-weight:700}
+.admin-50000 .coding-matrix button.code-reserved{background:#fff3c9}
+.admin-50000 .coding-matrix button.code-used{background:var(--bleu);color:white}
+.admin-50000 .coding-matrix button[aria-pressed=true],.admin-50000 .coding-matrix button:not(:disabled):hover,.admin-50000 .coding-trip button[aria-pressed=true]{background:var(--jaune);color:var(--bleu);outline:2px solid var(--bleu);outline-offset:-2px}
+.admin-50000 .coding-matrix button:disabled{opacity:.65;cursor:not-allowed}
+.admin-50000 .coding-matrix .code-na{color:#8da3b8;background:#edf2f7;border-radius:4px}
