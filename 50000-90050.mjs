@@ -18,7 +18,7 @@ export async function githubWrite(token,version,changes,request=fetch){
 export function checkSnapshot(data,blocks,codes,validRows){
  const a=data?.full?.affectations,stops=data?.arrets?.entries,ids=new Set(blocks.map(b=>b.id));
  if(data?.format!=="50000-atelier-local-v2"||!validRows(data.records)||!Array.isArray(a)||a.length!==ids.size||new Set(a.map(x=>x.id)).size!==ids.size||a.some(x=>!ids.has(x.id)||!codes.has(x.data?.perimeterCode))||!Array.isArray(stops)||!stops.length||stops.some(x=>typeof x.name!=="string"||!x.name.trim()||!/^[A-Z]{5}$/.test(x.call))||new Set(stops.map(x=>x.call)).size!==stops.length||!Array.isArray(data.full.tri)||data.full.tri.some(x=>!Array.isArray(x.variants)||!x.pair))throw Error("Copie GitHub incomplète ou non conforme. Aucune modification autorisée.");
- return data;
+ effectiveReferences(data,blocks,codes);return data;
 }
 
 export const mirrorId="registre-90050-synchronisation";
@@ -46,4 +46,40 @@ export function mirrorPlan(wanted,confirmed){
  if(!confirmed||typeof confirmed!=="object"||Array.isArray(confirmed))throw Error("Point de synchronisation invalide.");
  for(const [id,v] of Object.entries(confirmed)){const next=wanted[id];if(!Array.isArray(v)||v.length!==2||!next||next[0]<v[0]||(next[0]===v[0]&&!sameVersion(next,v)))throw Error("Version Firebase plus récente ou divergente : "+id);}
  return Object.keys(wanted).filter(id=>!sameVersion(wanted[id],confirmed[id]));
+}
+
+export const referenceKinds=Object.freeze({affectations:"affectation-90050",tri50000:"tri-90050",imports50000:"import-90050"});
+export function referenceKey(collection,id){return "registre-"+referenceKinds[collection]+"-"+id;}
+export function referenceCollection(r){return r?.type==="registre"?Object.keys(referenceKinds).find(k=>referenceKinds[k]===r.recordKind):undefined;}
+export function referenceValue(collection,r){
+ if(!r)return null;
+ if(collection==="affectations")return {perimeterCode:r.perimeterCode};
+ const {id,updatedAt,assignedAt,reviewedAt,recordedAt,...value}=r;
+ return value;
+}
+export function baseReference(data,collection,id){
+ if(collection==="affectations")return referenceValue(collection,data.full.affectations.find(r=>r.id===id)?.data);
+ if(collection==="tri50000")return referenceValue(collection,data.full.tri.find(r=>r.id===id));
+ return null;
+}
+export function effectiveReferences(data,blocks,codes){
+ const ids=new Set(blocks.map(b=>b.id));
+ const assignments=new Map(data.full.affectations.map(r=>[r.id,r.data.perimeterCode]));
+ const queue=new Map(data.full.tri.map(r=>[r.id,r]));
+ const imports=new Map();
+ for(const r of data.records){const collection=referenceCollection(r);if(!collection)continue;
+  const id=r.targetId,v=r.value;
+  if(typeof id!=="string"||! /^[A-Za-z0-9_-]{1,100}$/.test(id)||r.id!==referenceKey(collection,id))throw Error("Référence GitHub non conforme.");
+  if(collection==="affectations"){
+   if(!ids.has(id)||v!==null&&(!v||!codes.has(v.perimeterCode)||Object.keys(v).length!==1))throw Error("Affectation GitHub non conforme.");
+   if(v)assignments.set(id,v.perimeterCode);else assignments.delete(id);
+  }else if(collection==="tri50000"){
+   if(!v||typeof v.pair!=="string"||!["new","update","reference"].includes(v.kind)||v.perimeterCode!==""&&!codes.has(v.perimeterCode)||!Array.isArray(v.candidateIds)||v.candidateIds.some(id=>!ids.has(id))||!Array.isArray(v.variants)||!v.variants.length||v.variants.some(x=>typeof x.signature!=="string"||!Array.isArray(x.stops)||!["pending","retained","ignored"].includes(x.review))||new Set(v.variants.map(x=>x.signature)).size!==v.variants.length)throw Error("Liste de tri GitHub non conforme.");
+   queue.set(id,{...v,id});
+  }else{
+   if(!v||typeof v.file!=="string"||!Number.isSafeInteger(v.sourceRows)||!Number.isSafeInteger(v.groups))throw Error("Historique d’import GitHub non conforme.");
+   imports.set(id,{...v,id});
+  }
+ }
+ return {assignments,queue:[...queue.values()],imports:[...imports.values()]};
 }
