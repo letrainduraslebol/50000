@@ -102,6 +102,15 @@ try{
  const reset=await lp.evaluate(()=>JSON.parse(localStorage.getItem("mock-firestore")));assert.equal(reset.travail50000["desserte-lyon1"].fusionCancelled,true);assert.equal(reset.travail50000["desserte-lyon2"].fusionCancelled,true);assert.equal(reset.travail50000["desserte-other"].revision,1);assert.equal(reset.affectations[blocks[0].id].perimeterCode,"51100");
  assert.equal(await lp.locator('[data-atelier-pick="desserte-lyon1"]').count(),0);assert.equal(await lp.locator('[data-atelier-pick="desserte-lyon2"]').count(),0);assert.equal(await lp.locator('[data-atelier-pick="'+blocks[0].id+'"]').count(),1);
  await lp.locator('nav [data-atelier-nav="00094"]').click();assert.equal(await lp.locator("#validation-cancelled-list > details").count(),2);await lyon.context.close();
+ const local=await setup(false),op=local.page;
+ await op.goto(lyonUrl+"?atelier-local=1");await op.locator("#local-start-file").waitFor();
+ const localSource={format:"50000-travail-v2",records:[{id:"ordre-51100",type:"ordre",perimeterCode:"51100",ids:[blocks[0].id],revision:1},{id:"desserte-old",type:"desserte",atelier:true,perimeterCode:"51100",title:"A ↔ B",first:["A","B"],second:["B","A"],sources:[blocks[0].id],replaces:[blocks[0].id],revision:1}],localRecords:[]};
+ await op.locator("#local-start-file").setInputFiles({name:"travail.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(localSource))});await op.locator("#local-start").click();await op.locator("#atelier-search").waitFor();
+ assert.equal(await op.locator('[data-atelier-pick="'+blocks[0].id+'"]').count(),1);assert.equal(await op.locator('[data-atelier-pick="desserte-old"]').count(),0);
+ await op.locator('nav [data-atelier-nav="00093"]').click();await op.locator("#new-trip").click();await op.locator("#model-origin").fill("A");await op.locator("#model-terminus").fill("B");
+ const lf=op.locator('#work-model-editor [data-side="first"] input'),ls=op.locator('#work-model-editor [data-side="second"] input');await lf.nth(0).fill("A");await lf.nth(1).fill("B");await ls.nth(0).fill("B");await ls.nth(1).fill("A");await op.locator("#model-save").click();await op.waitForFunction(()=>document.querySelector("#model-status")?.textContent.includes("Enregistré sur cet appareil"));
+ await op.locator('nav [data-atelier-nav="00094"]').click();await op.reload();await op.locator("#validation-list > details").first().waitFor();assert.match(op.url(),/atelier-local=1/);assert.equal(await op.locator("#validation-cancelled-list > details").count(),1);assert.equal(await op.locator("#validation-list > details").count(),1);assert.equal(await op.locator("[data-construction-validation]").isDisabled(),true);
+ assert.equal(await op.evaluate(()=>localStorage.getItem("mock-firestore")),null);await local.context.close();
  assert.deepEqual(errors,[]);console.log("Parcours testé sans écriture sur Firebase réel.");
 
 }finally{await browser.close();await new Promise(r=>server.close(r));}
