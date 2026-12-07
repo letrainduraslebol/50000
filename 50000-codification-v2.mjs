@@ -1,5 +1,5 @@
 // Règles des grilles corrigées approuvées. Le stockage historique reste indépendant.
-import {designations} from "./50000-atelier.mjs?v=20261207-02";
+import {designations} from "./50000-atelier.mjs?v=20261207-03";
 export const levels={"SR":"DEFGH","SD":"DEFGH","SN":"DEFGH","ST":"LMNOP","SS":"QRSTU"};
 export const categories=["normal","SE","SX","SY","SZ"];
 export const labels={"SF":"Services ferroviaires","SR":"Service régional","SD":"Service diamétral","SN":"Service national","ST":"Service transfrontalier","SS":"Service saisonnier"};
@@ -81,8 +81,7 @@ export function buildSnapshot(p,rows,root,resolve,stopLookup,refs){
    return {id:t.id,...designations(t),letter:s.letter,category:s.category,call:s.category==="normal"?r.call:s.call,order1:detailedOrder(r.code,s.letter,1),order2:detailedOrder(r.code,s.letter,2),first:make(t.first,1),second:make(t.second,2)};
   });
   const first=levels[r.family]?.[0]||"D";
-  const founder=ts.find(t=>t.letter===first&&t.category==="normal");
-  return {id:r.id,family:r.family,code:r.code,call:r.call,name:r.name,parentId:r.parentId||"",order:first+p.slice(0,2)+"00",headerOrders:[first+"5550",first+"5560",first+"5565"],...(founder?{founder:{title:founder.title,title1:founder.title1,title2:founder.title2}}:{}),dessertes:ts};
+  return {id:r.id,family:r.family,code:r.code,call:r.call,name:r.name,parentId:r.parentId||"",order:first+p.slice(0,2)+"00",headerOrders:[first+"5550",first+"5560",first+"5565"],dessertes:ts};
  };
  return {...toPublic(root),id:root.id,family:root.family,perimeterCode:p,perimeter:refs.perimeter,publicRef:refs.publicRef,adminRef:refs.adminRef,variants:root.variants||[root.code],children:members.filter(r=>r.id!==root.id).map(toPublic),published:true};
 }
@@ -93,7 +92,7 @@ export function snapshotRows(s){
  const l=levels[x.family]?.[0]||"D";
  out.push([p,x.code,x.order||l+p.slice(0,2)+"00",x.call,x.name]);
  if(x.family!=="SF"){
- const f=x.founder||{title:"ORIGINE ↔ ÉTAPE ↔ TERMINUS",title1:"ORIGINE → ÉTAPE → TERMINUS",title2:"TERMINUS → ÉTAPE → ORIGINE"};
+ const f=(x.dessertes||[]).find(t=>t.letter===l&&t.category==="normal"&&t.title1)||{title:"ORIGINE ↔ ÉTAPE ↔ TERMINUS",title1:"ORIGINE → ÉTAPE → TERMINUS",title2:"TERMINUS → ÉTAPE → ORIGINE"};
  for(const [i,k] of ["5550","5560","5565"].entries())out.push([p,x.code,l+k,s.call,[f.title,f.title1,f.title2][i]]);
  }
  const trips=x.dessertes||[];
