@@ -125,3 +125,5 @@ body.admin-50000{--bleu:#002b59;--jaune:#ffce3e;--rouge:#b4232b;--surface:#fff;-
 .admin-50000 .coding-level-row select{width:100%;margin:0}
 .admin-50000 .coding-orders{font-size:11px;font-weight:600;margin:4px 0 0;color:var(--bleu)}
 @media(max-width:720px){.admin-50000 .coding-level-row{grid-template-columns:1fr}}
+
+.direct-perimeters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:7px}.direct-perimeter{display:flex;align-items:center;gap:10px;padding:12px 10px;background:#ffce3e;color:#002b59;border:1px solid #002b59;border-radius:5px;text-decoration:none}.direct-perimeter small{font-weight:800;flex-shrink:0}.direct-perimeter strong{font-size:12px;flex:1}.direct-perimeter:hover,.direct-perimeter:focus-visible{background:#002b59;color:#ffce3e}.direct-perimeter span{font-weight:800}
