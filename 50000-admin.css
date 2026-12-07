@@ -94,3 +94,13 @@ body.admin-50000{--bleu:#002b59;--jaune:#ffce3e;--rouge:#b4232b;--surface:#fff;-
 .admin-50000 .territory-picker select{width:min(100%,680px)}
 @media(max-width:720px){.admin-50000 .context-neighbors{align-items:stretch}.admin-50000 .context-neighbors .context-link{flex:1 1 100%}.admin-50000 main>header .context-link{font-size:11px}.admin-50000 .admin-menu-group>.ref-grid{padding:10px}}
 @media(prefers-reduced-motion:reduce){.admin-50000 .admin-menu-group .ref-card,.admin-50000 .territory-picker .ref-card,.admin-50000 .context-link{transition:none}}
+
+/* Codification : partir des constructions validées, sans afficher la grille entière d’emblée. */
+.admin-50000 .coding-trip{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px;margin:9px 0;border:1px solid #d6e0ea;border-left:5px solid var(--bleu);border-radius:8px;background:#fff}
+.admin-50000 .coding-trip p{margin:4px 0;font-size:12px}
+.admin-50000 .coding-trip strong{font-size:15px}
+.admin-50000 .coding-trip button{background:var(--jaune);color:var(--bleu);border:1px solid var(--bleu);flex-shrink:0}
+.admin-50000 .coding-selection{padding:14px;background:var(--jaune);color:var(--bleu);border-radius:8px;margin:12px 0}
+.admin-50000 .coding-selection p{margin:4px 0}
+.admin-50000 .coding-variant{margin:6px 0}
+@media(max-width:720px){.admin-50000 .coding-trip{align-items:flex-start;flex-direction:column}}
