@@ -114,6 +114,18 @@ try{
  await op.locator('nav [data-atelier-nav="00094"]').click();assert.equal(await op.locator("#validation-list > details").count(),1);assert.equal(await op.locator("#validation-cancelled-list > details").count(),0);
  await op.locator("#local-perimeter").selectOption({value:"/00981-00091-51100-51100-PGLYN?atelier-local=1"});await op.locator("#atelier-search").waitFor();await op.locator('nav [data-atelier-nav="00094"]').click();assert.equal(await op.locator("#validation-list > details").count(),1);assert.equal(await op.locator("#validation-cancelled-list > details").count(),1);
  assert.equal(await op.evaluate(()=>localStorage.getItem("mock-firestore")),null);await local.context.close();
+ const independent=await browser.newContext(),ip=await independent.newPage(),outbound=[];ip.on("pageerror",e=>errors.push(String(e)));ip.on("dialog",d=>d.accept());await independent.route("**/*",route=>{const u=route.request().url();if(u.startsWith(origin+"/50000-atelier-autonome.html"))return route.continue();outbound.push(u);return route.abort();});
+ await ip.goto(origin+"/50000-atelier-autonome.html");await ip.locator("#local-start-file").waitFor();
+ await ip.locator("#local-start-file").setInputFiles({name:"travail.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(localSource))});await ip.locator("#local-start").click();await ip.locator("#atelier-search").waitFor();assert.equal(await ip.locator("#local-perimeter option").count(),57);
+ assert.equal(await ip.locator('[data-atelier-pick="desserte-old"]').count(),0);
+ await ip.locator('nav [data-atelier-nav="00094"]').click();assert.equal(await ip.locator("#validation-cancelled-list > details").count(),1);
+ await ip.locator('nav [data-atelier-nav="00091"]').click();
+ await ip.locator("#stop-file").setInputFiles({name:"arrets.csv",mimeType:"text/csv",buffer:Buffer.from("Arrêt;Code\nA;AAAAA\nB;BBBBB\n")});await ip.locator("#local-stops-load").click();await ip.waitForFunction(()=>document.querySelector("#app")?.textContent.includes("2 arrêts"));
+ await ip.locator('nav [data-atelier-nav="00093"]').click();await ip.locator("#new-trip").click();await ip.locator("#model-origin").fill("A");await ip.locator("#model-terminus").fill("B");
+ const af=ip.locator('#work-model-editor [data-side="first"] input'),as=ip.locator('#work-model-editor [data-side="second"] input');await af.nth(0).fill("A");await af.nth(1).fill("B");await as.nth(0).fill("B");await as.nth(1).fill("A");await ip.locator("#model-save").click();await ip.waitForFunction(()=>document.querySelector("#model-status")?.textContent.includes("Enregistré sur cet appareil"));
+ await ip.locator('nav [data-atelier-nav="00094"]').click();await ip.locator("#validation-list > details > summary").click();await ip.locator("[data-construction-validation]").click();await ip.waitForFunction(()=>document.querySelector("#validation-status")?.textContent.includes("Enregistré"));
+ await ip.getByRole("link",{name:"CODIFICATION",exact:true}).click();await ip.locator("#v2-code").waitFor();await ip.locator("#v2-family").selectOption("SN");assert.equal(await ip.locator('[data-slot="D:normal"] select option').filter({hasText:"A ↔ B"}).count(),1);
+ assert.deepEqual(outbound,[]);await independent.close();
  assert.deepEqual(errors,[]);console.log("Parcours testé sans écriture sur Firebase réel.");
 
 }finally{await browser.close();await new Promise(r=>server.close(r));}
