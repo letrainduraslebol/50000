@@ -20,3 +20,30 @@ export function checkSnapshot(data,blocks,codes,validRows){
  if(data?.format!=="50000-atelier-local-v2"||!validRows(data.records)||!Array.isArray(a)||a.length!==ids.size||new Set(a.map(x=>x.id)).size!==ids.size||a.some(x=>!ids.has(x.id)||!codes.has(x.data?.perimeterCode))||!Array.isArray(stops)||!stops.length||stops.some(x=>typeof x.name!=="string"||!x.name.trim()||!/^[A-Z]{5}$/.test(x.call))||new Set(stops.map(x=>x.call)).size!==stops.length||!Array.isArray(data.full.tri)||data.full.tri.some(x=>!Array.isArray(x.variants)||!x.pair))throw Error("Copie GitHub incomplète ou non conforme. Aucune modification autorisée.");
  return data;
 }
+
+export const mirrorId="registre-90050-synchronisation";
+const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>[k,canonical(v[k])])):v;
+export function stable(v){return JSON.stringify(canonical(v));}
+export function recordData(r){const {id,updatedAt,...data}=r;return data;}
+async function digest(v){const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(stable(v)));return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");}
+export async function recordVersion(r){return [r.revision,await digest(recordData(r))];}
+export async function versionsOf(rows){return Object.fromEntries(await Promise.all(rows.map(async r=>[r.id,await recordVersion(r)])));}
+export const sameVersion=(a,b)=>a===undefined&&b===undefined||Array.isArray(a)&&Array.isArray(b)&&a.length===2&&b.length===2&&a[0]===b[0]&&a[1]===b[1];
+export const assignmentPairs=rows=>rows.map(r=>[r.id,r.data?.perimeterCode??r.perimeterCode]).sort((a,b)=>a[0].localeCompare(b[0]));
+export const stopPairs=entries=>(entries||[]).map(r=>[r.name,r.call]).sort((a,b)=>a[1].localeCompare(b[1])||a[0].localeCompare(b[0]));
+export const refsVersion=data=>digest({assignments:assignmentPairs(data.full.affectations),stops:stopPairs(data.arrets.entries),tri:data.full.tri});
+export async function initialPlan(snapshot,cloudRows){
+ const desired=snapshot.records,base=snapshot.source?.records;if(!Array.isArray(base))throw Error("Export source absent.");
+ const current=cloudRows.filter(r=>r.id!==mirrorId),[wanted,source,actual]=await Promise.all([versionsOf(desired),versionsOf(base),versionsOf(current)]);
+ const pending=[],conflicts=[];for(const id of new Set([...Object.keys(wanted),...Object.keys(source),...Object.keys(actual)])){
+  const w=wanted[id],s=source[id],f=actual[id];if(sameVersion(w,f))continue;
+  if(w&&((!f&&!s)||(f&&s&&sameVersion(f,s)&&w[0]>f[0])))pending.push(id);
+  else conflicts.push(id);
+ }
+ return {wanted,actual,pending,conflicts};
+}
+export function mirrorPlan(wanted,confirmed){
+ if(!confirmed||typeof confirmed!=="object"||Array.isArray(confirmed))throw Error("Point de synchronisation invalide.");
+ for(const [id,v] of Object.entries(confirmed)){const next=wanted[id];if(!Array.isArray(v)||v.length!==2||!next||next[0]<v[0]||(next[0]===v[0]&&!sameVersion(next,v)))throw Error("Version Firebase plus récente ou divergente : "+id);}
+ return Object.keys(wanted).filter(id=>!sameVersion(wanted[id],confirmed[id]));
+}
