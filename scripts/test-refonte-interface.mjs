@@ -166,7 +166,7 @@ try{
  await pc1.page.locator("#historical-search").fill(first);const panel=pc1.page.locator('[data-historical-id="'+first+'"]');await panel.locator("select").selectOption(target);await panel.locator('[data-historical-action="set"]').click();
  await pc1.page.waitForFunction(({id,target})=>document.querySelector('[data-historical-id="'+id+'"]')?.dataset.expected===target,{id:first,target});
  const changed=githubData.records.find(r=>r.recordKind==="affectation-90050"&&r.targetId===first);assert.equal(changed.value.perimeterCode,target);assert.equal(githubData.full.affectations.find(x=>x.id===first).data.perimeterCode,previous);
- const f=await pc1.page.evaluate(()=>JSON.parse(localStorage.getItem("mock-firestore")));assert.equal(f.affectations[first].perimeterCode,target);assert.equal(f.tri50000[triRecord.targetId].perimeterCode,"54135");assert.equal(Object.keys(f.imports50000).length,1);
+ const referenceMirror=await pc1.page.evaluate(()=>JSON.parse(localStorage.getItem("mock-firestore")));assert.equal(referenceMirror.affectations[first].perimeterCode,target);assert.equal(referenceMirror.tri50000[triRecord.targetId].perimeterCode,"54135");assert.equal(Object.keys(referenceMirror.imports50000).length,1);
  await pc2.page.goto(origin+"/00974");await pc2.page.locator("#historical-search").fill(first);await pc2.page.locator('[data-historical-id="'+first+'"][data-expected="'+target+'"]').waitFor();await pc1.context.close();await pc2.context.close();
  console.log("Import CSV, tri partagé, réaffectation historique, relecture sur second PC et réplication Firebase OK");
  console.log("Rapprochement initial et réplication simulée des constructions, de la codification et du classement OK");
