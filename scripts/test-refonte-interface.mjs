@@ -83,11 +83,25 @@ try{
  assert.equal(await rp.locator("#validation-treated-list > details").count(),2);assert.equal(await rp.locator("#validation-list [data-construction-validation]").count(),1);
  await rp.reload();await rp.locator("#validation-list > details").first().waitFor();assert.equal(await rp.locator("#validation-list > details").count(),1);
  await rp.locator("#validation-list > details > summary").click();await rp.locator("[data-inventory-edit]").click();assert.match(rp.url(),/00981-00093-/);assert.equal(await rp.locator("#model-terminus").inputValue(),"C");
- await rp.locator('nav [data-atelier-nav="00094"]').click();await rp.locator("#validation-list > details > summary").click();await rp.locator("[data-cancel-fusion]").click();await rp.waitForFunction(()=>document.querySelector("#validation-status")?.textContent.includes("Fusion annulée"));
+ await rp.locator('nav [data-atelier-nav="00094"]').click();if(!await rp.locator("#validation-list > details").evaluate(e=>e.open))await rp.locator("#validation-list > details > summary").click();await rp.locator("[data-cancel-fusion]").waitFor({state:"visible"});await rp.locator("[data-cancel-fusion]").click();await rp.waitForFunction(()=>document.querySelector("#validation-status")?.textContent.includes("Fusion annulée"));
  assert.equal(await rp.locator("#validation-list > details").count(),2);assert.equal(await rp.locator("#validation-cancelled-list > details").count(),1);
  await rp.reload();await rp.locator("#validation-list > details").first().waitFor();assert.equal(await rp.locator("#validation-list > details").count(),2);
  const afterCancel=await rp.evaluate(()=>JSON.parse(localStorage.getItem("mock-firestore")).travail50000);assert.equal(Object.values(afterCancel).filter(x=>x.type==="desserte"&&x.fusionCancelled).length,1);assert.equal(afterCancel["desserte-src1"].revision,1);
  assert.equal(await rp.locator("body").evaluate(e=>e.classList.contains("admin-50000")),true);
- await replay.context.close();assert.deepEqual(errors,[]);console.log("Parcours testé sans écriture sur Firebase réel.");
+ await replay.context.close();
+ const lyon=await setup(true),lp=lyon.page,lyonUrl=origin+"/00981-00091-51100-51100-PGLYN";
+ await lp.goto(lyonUrl);await lp.locator("#atelier-reset-lyon").waitFor();
+ await lp.evaluate(({source})=>{const d=structuredClone(window.__fixture);d.affectations[source]={perimeterCode:"51100"};
+ const make=(title,sources,p="51100")=>({type:"desserte",atelier:true,perimeterCode:p,title,origin:"A",stage:"",terminus:"B",first:["A","B"],second:["B","A"],sources,replaces:sources,revision:1});
+ d.travail50000["desserte-lyon1"]=make("A ↔ B",[source]);d.travail50000["desserte-lyon2"]=make("A ↔ B",["desserte-lyon1",source]);d.travail50000["desserte-other"]=make("AUTRE",["desserte-lyon1"],"54135");
+ localStorage.setItem("mock-firestore",JSON.stringify(d));}, {source:blocks[0].id});
+ await lp.reload();await lp.locator("#atelier-reset-lyon").click();await lp.waitForFunction(()=>document.querySelector("#atelier-reset-status")?.textContent.includes("suspendue"));
+ assert.equal(await lp.evaluate(()=>JSON.parse(localStorage.getItem("mock-firestore")).travail50000["desserte-lyon1"].revision),1);
+ await lp.evaluate(()=>{const d=JSON.parse(localStorage.getItem("mock-firestore"));d.travail50000["desserte-other"].sources=[];d.travail50000["desserte-other"].replaces=[];localStorage.setItem("mock-firestore",JSON.stringify(d));});
+ await lp.reload();await lp.locator("#atelier-reset-lyon").click();await lp.waitForFunction(()=>document.querySelector("#atelier-reset-status")?.textContent.includes("2 blocs construits archivés"));
+ const reset=await lp.evaluate(()=>JSON.parse(localStorage.getItem("mock-firestore")));assert.equal(reset.travail50000["desserte-lyon1"].fusionCancelled,true);assert.equal(reset.travail50000["desserte-lyon2"].fusionCancelled,true);assert.equal(reset.travail50000["desserte-other"].revision,1);assert.equal(reset.affectations[blocks[0].id].perimeterCode,"51100");
+ assert.equal(await lp.locator('[data-atelier-pick="desserte-lyon1"]').count(),0);assert.equal(await lp.locator('[data-atelier-pick="desserte-lyon2"]').count(),0);assert.equal(await lp.locator('[data-atelier-pick="'+blocks[0].id+'"]').count(),1);
+ await lp.locator('nav [data-atelier-nav="00094"]').click();assert.equal(await lp.locator("#validation-cancelled-list > details").count(),2);await lyon.context.close();
+ assert.deepEqual(errors,[]);console.log("Parcours testé sans écriture sur Firebase réel.");
 
 }finally{await browser.close();await new Promise(r=>server.close(r));}

@@ -365,12 +365,47 @@ const atelierSteps=[["00091","RECHERCHE ET SÉLECTION"],["00092","FUSION ET SCIS
 function atelierHref(p,step=""){const base=v2Path(getCode(p),"00981");return step?base.replace("/00981-","/00981-"+step+"-"):base;}
 function atelierStage(p){const path=location.pathname.replace(/\.html$/,"").replace(/\/$/,"");return atelierSteps.find(([step])=>atelierHref(p,step)===path)?.[0]||"";}
 function atelierMenu(p){return '<nav class="ref-modes" aria-label="Étapes de construction"><a data-atelier-nav="" href="'+esc(atelierHref(p))+'">SOMMAIRE</a>'+atelierSteps.map(([step,name])=>'<a data-atelier-nav="'+step+'" href="'+esc(atelierHref(p,step))+'">'+name+'</a>').join("")+'</nav>';}
+
+async function resetLyonConstruction(p){
+ guard();if(p!=="51100"||workMode!=="cloud")throw Error("La remise à zéro nécessite la connexion Firebase du périmètre de Lyon.");
+ const g=generation,rows=await docs("travail50000"),pubs=await docs("publication50000");assertSession(g);
+ const targets=rows.filter(r=>r.type==="desserte"&&r.atelier&&r.perimeterCode===p&&!r.fusionCancelled);
+ if(!targets.length)return 0;
+ const ids=new Set(targets.map(r=>r.id));
+ const refers=v=>typeof v==="string"?ids.has(v):Array.isArray(v)?v.some(refers):!!v&&typeof v==="object"&&Object.values(v).some(refers);
+ const blockers=rows.filter(r=>!ids.has(r.id)&&((r.type==="desserte"&&!r.fusionCancelled&&refers(r))||(r.type==="registre"&&r.recordKind!=="validation-trajet"&&refers(r))));
+ if(blockers.length||pubs.some(r=>r.perimeterCode===p||refers(r)))throw Error("Une autre construction, codification ou publication dépend de ces blocs. Remise à zéro suspendue : "+blockers.map(r=>r.title||r.id).join(" ; "));
+ if([...localWork().values()].some(r=>r.type==="desserte"&&!r.fusionCancelled&&(r.perimeterCode===p||refers(r))||r.type==="registre"&&refers(r)))throw Error("Des constructions locales ou codifications locales sont concernées. Remise à zéro suspendue ; aucune donnée locale modifiée.");
+ if(targets.length>200)throw Error("Trop de blocs pour une remise à zéro en une transaction.");
+ if(!confirm("Remettre à zéro la construction de Lyon ? "+targets.length+" blocs construits seront archivés ensemble, y compris les blocs remplacés. Les blocs sources, affectations, modifications de blocs sources, ordre, référentiel et données locales restent inchangés. Le brouillon et la sélection de cet onglet seront réinitialisés. Ne travaillez pas simultanément dans un autre onglet ou appareil."))return null;
+ const checks=rows.filter(r=>r.type!=="historique"),events=targets.map(()=> "historique-"+crypto.randomUUID());
+ await F.runTransaction(db,async tx=>{
+  assertSession(g);const currentRows=new Map();
+  for(const r of checks){const snap=await tx.get(F.doc(db,"travail50000",r.id));if(!snap.exists()||snap.data().revision!==r.revision)throw Error("Données modifiées depuis le contrôle : rechargez la page.");currentRows.set(r.id,snap.data());}
+  for(let i=0;i<targets.length;i++){const t=targets[i],data=currentRows.get(t.id);tx.set(F.doc(db,"travail50000",t.id),{...data,fusionCancelled:true,revision:t.revision+1,updatedAt:F.serverTimestamp()});tx.set(F.doc(db,"travail50000",events[i]),{...historyEvent("annulation de construction",t.id,t.title),updatedAt:F.serverTimestamp()});}
+ });assertSession(g);return targets.length;
+}
+
 function atelierPanel(p){
  const area=document.createElement("section");area.id="work-remodel";
  area.innerHTML='<div data-atelier-screen="00091"><h2>RECHERCHE ET SÉLECTION</h2><p>Sélectionnez les blocs utiles à votre construction. Les blocs traités apparaissent en jaune. Décochez l’option ci-dessous pour les masquer.</p><label class="trip-choice"><input type="checkbox" id="atelier-show-treated" checked> AFFICHER AUSSI LES BLOCS TRAITÉS</label><label for="atelier-scope">Rechercher dans</label><select id="atelier-scope"><option value="'+esc(p)+'">Périmètre actuel</option><option value="">Tous les périmètres et blocs non affectés</option></select><label for="atelier-search">Rechercher par désignation, arrêt, APPEL ou périmètre (tous les mots)</label><input id="atelier-search" type="search"><p id="atelier-count"></p><div id="atelier-results"></div><div class="toolbar"><button id="atelier-prev" type="button" class="secondary">PRÉCÉDENT</button><button id="atelier-next" type="button" class="secondary">SUIVANT</button></div><div class="toolbar"><a data-atelier-nav="00092" href="'+esc(atelierHref(p,"00092"))+'">VOIR LA SÉLECTION ET FUSIONNER</a></div></div><div data-atelier-screen="00092"><h2>FUSION ET SCISSION</h2><h3>BLOCS SÉLECTIONNÉS</h3><div id="atelier-picked"></div><div class="toolbar"><button type="button" id="copy-trip">COPIER LE BLOC</button><button type="button" id="merge-trip">FUSIONNER LA SÉLECTION</button><button type="button" id="atelier-add">FUSIONNER AVEC LE BLOC EN COURS</button><button type="button" id="split-trip">SCINDER LE BLOC SÉLECTIONNÉ</button></div><div id="atelier-split-editor"></div></div><div data-atelier-screen="00093"><h2>RÉAMÉNAGEMENT</h2><div class="toolbar"><button type="button" id="new-trip">NOUVEAU BLOC</button></div><label for="work-model">Reprendre un bloc construit</label><select id="work-model"></select><div id="work-model-editor"></div></div>';
  root.insertBefore(area,root.querySelector('[data-atelier-screen="00094"]')||null);
  let active=null,selected=new Map(),page=0,entries=[],stops=new Map(),splitPieces=[],splitSource="";
  const sessionKey="50000-atelier-session-"+ADMIN_UID+"-"+p;
+ if(p==="51100"){
+  const screen=area.querySelector('[data-atelier-screen="00091"]');
+  screen.querySelector("h2").insertAdjacentHTML("afterend",'<div class="toolbar"><button type="button" class="danger" id="atelier-reset-lyon">ANNULER TOUTES LES CONSTRUCTIONS DE LYON</button></div><p id="atelier-reset-status" role="status"></p>');
+  const btn=$("atelier-reset-lyon"),resultKey=sessionKey+"-reset-result";
+  try{const result=sessionStorage.getItem(resultKey);if(result){status("atelier-reset-status",result,true);sessionStorage.removeItem(resultKey);}}catch{}
+  btn.onclick=async()=>{if(workBusy)return;workBusy=true;btn.disabled=true;try{
+   const n=await resetLyonConstruction(p);
+   if(n===null)return;
+   if(!n){status("atelier-reset-status","Aucun bloc construit à annuler.",true);return;}
+   const msg=n+" blocs construits archivés. Reprenez la recherche et sélection des blocs sources.";
+   area.remove();try{sessionStorage.removeItem(sessionKey);sessionStorage.setItem(resultKey,msg);}catch{}
+   location.href=atelierHref(p,"00091");
+  }catch(e){status("atelier-reset-status",message(e));}finally{workBusy=false;btn.disabled=false;}};
+ }
  let saved={};try{saved=JSON.parse(sessionStorage.getItem(sessionKey)||"{}");}catch{}
  const persist=()=>{try{const draft=active&&$("model-origin")?currentModel():active;sessionStorage.setItem(sessionKey,JSON.stringify({selected:[...selected.keys()],draft,note:$("model-status")?.textContent||"",query:$("atelier-search").value,scope:$("atelier-scope").value,showTreatedV2:$("atelier-show-treated").checked,splitPieces,splitSource}));}catch{}};
  const showStage=(step,push=false)=>{persist();if(push&&location.pathname!==atelierHref(p,step))history.pushState(null,"",atelierHref(p,step));for(const el of root.querySelectorAll("[data-atelier-screen]"))el.hidden=el.dataset.atelierScreen!==step;area.hidden=!["00091","00092","00093"].includes(step);for(const a of root.querySelectorAll("[data-atelier-nav]")){if(a.dataset.atelierNav===step)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");}const title=step?atelierSteps.find(x=>x[0]===step)?.[1]+" — "+getCode(p).v[4]:getCode(p).v[4];const h=document.querySelector("main header h1"),ref=document.querySelector("main header .reference");if(h)h.textContent=title;if(ref)ref.textContent=atelierHref(p,step).slice(1);document.title=title+" — 50000";if(push)window.scrollTo(0,0);};
