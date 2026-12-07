@@ -5,3 +5,12 @@ const plan=JSON.parse(await fs.readFile(new URL("../50000-plan-refonte.json",imp
 const {mapAnchors,selectCommune}=await import("../50000-carte-territoriale.mjs");
 const mapGeo=JSON.parse((await fs.readFile(new URL("../50000-00001.js",import.meta.url),"utf8")).match(/window\.GEO50000\s*=\s*(\[[\s\S]*?\]);/)[1]);
 const isPerim=e=>["perimetre","local"].includes(e.cls);assert.deepEqual(mapAnchors(mapGeo,null,isPerim).map(x=>x.city),["LYON","TOULOUSE","LILLE"]);assert.equal(mapAnchors(mapGeo,mapGeo.find(x=>x.id==="RMSUE"),isPerim).length,21);assert.equal(selectCommune("Lyon",[{nom:"Lyon",code:"69123",centre:{type:"Point",coordinates:[4.8,45.7]}}]).code,"69123");assert.equal(selectCommune("Lyon",[]),null);console.log("Ancrages et ambiguïtés géographiques contrôlés.");
+
+const A=await import("../50000-atelier.mjs");
+assert.deepEqual(A.mergeStops(["LYON","VALENCE","AVIGNON"],["LYON","VIENNE","VALENCE","MONTÉLIMAR","AVIGNON"]).stops,["LYON","VIENNE","VALENCE","MONTÉLIMAR","AVIGNON"]);
+assert.throws(()=>A.mergeStops(["A","B","C"],["A","C","B"]));
+assert.equal(A.mergeStops(["A","B","D"],["A","C","D"]).ambiguous,true);
+assert.deepEqual(A.mergePair({first:["A","B"],second:["B","A"]},{first:["B","C"],second:["C","B"]}).first,["A","B","C"]);
+assert.deepEqual(A.mergePair({first:["A","C"],second:["C","A"]},{first:["C","B","A"],second:["A","B","C"]}).first,["A","B","C"]);
+assert.deepEqual(A.designations({origin:"LYON",stage:"SAINT-ÉTIENNE",terminus:"ROANNE"}),{title:"LYON ↔ SAINT-ÉTIENNE ↔ ROANNE",title1:"LYON → SAINT-ÉTIENNE → ROANNE",title2:"ROANNE → SAINT-ÉTIENNE → LYON"});
+const rr=V.snapshotRows(snap);assert.ok(rr.some(r=>r[2]==="L5601"&&r[3]==="AAAAA"));console.log("Fusion par superposition, raccordement, inversion, conflit et numérotation : OK.");
