@@ -3713,5 +3713,1373 @@
     "title": "Périmètre Local d’Épinal",
     "kind": "publication",
     "entity": "PLEPL"
+  },
+  "00981-00091-51100-51100-PGLYN": {
+    "title": "Recherche et sélection — Périmètre Gestionnaire de Lyon",
+    "kind": "construction",
+    "entity": "PGLYN",
+    "stage": "00091"
+  },
+  "00981-00092-51100-51100-PGLYN": {
+    "title": "Fusion et scission — Périmètre Gestionnaire de Lyon",
+    "kind": "construction",
+    "entity": "PGLYN",
+    "stage": "00092"
+  },
+  "00981-00093-51100-51100-PGLYN": {
+    "title": "Réaménagement — Périmètre Gestionnaire de Lyon",
+    "kind": "construction",
+    "entity": "PGLYN",
+    "stage": "00093"
+  },
+  "00981-00094-51100-51100-PGLYN": {
+    "title": "Inventaire et validation — Périmètre Gestionnaire de Lyon",
+    "kind": "construction",
+    "entity": "PGLYN",
+    "stage": "00094"
+  },
+  "00981-00091-51100-51120-PLGBL": {
+    "title": "Recherche et sélection — Périmètre Local de Grenoble",
+    "kind": "construction",
+    "entity": "PLGBL",
+    "stage": "00091"
+  },
+  "00981-00092-51100-51120-PLGBL": {
+    "title": "Fusion et scission — Périmètre Local de Grenoble",
+    "kind": "construction",
+    "entity": "PLGBL",
+    "stage": "00092"
+  },
+  "00981-00093-51100-51120-PLGBL": {
+    "title": "Réaménagement — Périmètre Local de Grenoble",
+    "kind": "construction",
+    "entity": "PLGBL",
+    "stage": "00093"
+  },
+  "00981-00094-51100-51120-PLGBL": {
+    "title": "Inventaire et validation — Périmètre Local de Grenoble",
+    "kind": "construction",
+    "entity": "PLGBL",
+    "stage": "00094"
+  },
+  "00981-00091-51100-51135-PLSET": {
+    "title": "Recherche et sélection — Périmètre Local de Saint-Étienne",
+    "kind": "construction",
+    "entity": "PLSET",
+    "stage": "00091"
+  },
+  "00981-00092-51100-51135-PLSET": {
+    "title": "Fusion et scission — Périmètre Local de Saint-Étienne",
+    "kind": "construction",
+    "entity": "PLSET",
+    "stage": "00092"
+  },
+  "00981-00093-51100-51135-PLSET": {
+    "title": "Réaménagement — Périmètre Local de Saint-Étienne",
+    "kind": "construction",
+    "entity": "PLSET",
+    "stage": "00093"
+  },
+  "00981-00094-51100-51135-PLSET": {
+    "title": "Inventaire et validation — Périmètre Local de Saint-Étienne",
+    "kind": "construction",
+    "entity": "PLSET",
+    "stage": "00094"
+  },
+  "00981-00091-51200-51200-PGAVG": {
+    "title": "Recherche et sélection — Périmètre Gestionnaire d’Avignon",
+    "kind": "construction",
+    "entity": "PGAVG",
+    "stage": "00091"
+  },
+  "00981-00092-51200-51200-PGAVG": {
+    "title": "Fusion et scission — Périmètre Gestionnaire d’Avignon",
+    "kind": "construction",
+    "entity": "PGAVG",
+    "stage": "00092"
+  },
+  "00981-00093-51200-51200-PGAVG": {
+    "title": "Réaménagement — Périmètre Gestionnaire d’Avignon",
+    "kind": "construction",
+    "entity": "PGAVG",
+    "stage": "00093"
+  },
+  "00981-00094-51200-51200-PGAVG": {
+    "title": "Inventaire et validation — Périmètre Gestionnaire d’Avignon",
+    "kind": "construction",
+    "entity": "PGAVG",
+    "stage": "00094"
+  },
+  "00981-00091-51200-51220-PLNMS": {
+    "title": "Recherche et sélection — Périmètre Local de Nîmes",
+    "kind": "construction",
+    "entity": "PLNMS",
+    "stage": "00091"
+  },
+  "00981-00092-51200-51220-PLNMS": {
+    "title": "Fusion et scission — Périmètre Local de Nîmes",
+    "kind": "construction",
+    "entity": "PLNMS",
+    "stage": "00092"
+  },
+  "00981-00093-51200-51220-PLNMS": {
+    "title": "Réaménagement — Périmètre Local de Nîmes",
+    "kind": "construction",
+    "entity": "PLNMS",
+    "stage": "00093"
+  },
+  "00981-00094-51200-51220-PLNMS": {
+    "title": "Inventaire et validation — Périmètre Local de Nîmes",
+    "kind": "construction",
+    "entity": "PLNMS",
+    "stage": "00094"
+  },
+  "00981-00091-51200-51235-PLNBN": {
+    "title": "Recherche et sélection — Périmètre Local de Narbonne",
+    "kind": "construction",
+    "entity": "PLNBN",
+    "stage": "00091"
+  },
+  "00981-00092-51200-51235-PLNBN": {
+    "title": "Fusion et scission — Périmètre Local de Narbonne",
+    "kind": "construction",
+    "entity": "PLNBN",
+    "stage": "00092"
+  },
+  "00981-00093-51200-51235-PLNBN": {
+    "title": "Réaménagement — Périmètre Local de Narbonne",
+    "kind": "construction",
+    "entity": "PLNBN",
+    "stage": "00093"
+  },
+  "00981-00094-51200-51235-PLNBN": {
+    "title": "Inventaire et validation — Périmètre Local de Narbonne",
+    "kind": "construction",
+    "entity": "PLNBN",
+    "stage": "00094"
+  },
+  "00981-00091-51300-51300-PGCLF": {
+    "title": "Recherche et sélection — Périmètre Gestionnaire de Clermont-Ferrand",
+    "kind": "construction",
+    "entity": "PGCLF",
+    "stage": "00091"
+  },
+  "00981-00092-51300-51300-PGCLF": {
+    "title": "Fusion et scission — Périmètre Gestionnaire de Clermont-Ferrand",
+    "kind": "construction",
+    "entity": "PGCLF",
+    "stage": "00092"
+  },
+  "00981-00093-51300-51300-PGCLF": {
+    "title": "Réaménagement — Périmètre Gestionnaire de Clermont-Ferrand",
+    "kind": "construction",
+    "entity": "PGCLF",
+    "stage": "00093"
+  },
+  "00981-00094-51300-51300-PGCLF": {
+    "title": "Inventaire et validation — Périmètre Gestionnaire de Clermont-Ferrand",
+    "kind": "construction",
+    "entity": "PGCLF",
+    "stage": "00094"
+  },
+  "00981-00091-51300-51320-PLMLC": {
+    "title": "Recherche et sélection — Périmètre Local de Montluçon",
+    "kind": "construction",
+    "entity": "PLMLC",
+    "stage": "00091"
+  },
+  "00981-00092-51300-51320-PLMLC": {
+    "title": "Fusion et scission — Périmètre Local de Montluçon",
+    "kind": "construction",
+    "entity": "PLMLC",
+    "stage": "00092"
+  },
+  "00981-00093-51300-51320-PLMLC": {
+    "title": "Réaménagement — Périmètre Local de Montluçon",
+    "kind": "construction",
+    "entity": "PLMLC",
+    "stage": "00093"
+  },
+  "00981-00094-51300-51320-PLMLC": {
+    "title": "Inventaire et validation — Périmètre Local de Montluçon",
+    "kind": "construction",
+    "entity": "PLMLC",
+    "stage": "00094"
+  },
+  "00981-00091-51300-51335-PLMDE": {
+    "title": "Recherche et sélection — Périmètre Local de Mende",
+    "kind": "construction",
+    "entity": "PLMDE",
+    "stage": "00091"
+  },
+  "00981-00092-51300-51335-PLMDE": {
+    "title": "Fusion et scission — Périmètre Local de Mende",
+    "kind": "construction",
+    "entity": "PLMDE",
+    "stage": "00092"
+  },
+  "00981-00093-51300-51335-PLMDE": {
+    "title": "Réaménagement — Périmètre Local de Mende",
+    "kind": "construction",
+    "entity": "PLMDE",
+    "stage": "00093"
+  },
+  "00981-00094-51300-51335-PLMDE": {
+    "title": "Inventaire et validation — Périmètre Local de Mende",
+    "kind": "construction",
+    "entity": "PLMDE",
+    "stage": "00094"
+  },
+  "00981-00091-51400-51400-PGBSN": {
+    "title": "Recherche et sélection — Périmètre Gestionnaire de Besançon",
+    "kind": "construction",
+    "entity": "PGBSN",
+    "stage": "00091"
+  },
+  "00981-00092-51400-51400-PGBSN": {
+    "title": "Fusion et scission — Périmètre Gestionnaire de Besançon",
+    "kind": "construction",
+    "entity": "PGBSN",
+    "stage": "00092"
+  },
+  "00981-00093-51400-51400-PGBSN": {
+    "title": "Réaménagement — Périmètre Gestionnaire de Besançon",
+    "kind": "construction",
+    "entity": "PGBSN",
+    "stage": "00093"
+  },
+  "00981-00094-51400-51400-PGBSN": {
+    "title": "Inventaire et validation — Périmètre Gestionnaire de Besançon",
+    "kind": "construction",
+    "entity": "PGBSN",
+    "stage": "00094"
+  },
+  "00981-00091-51400-51420-PLBFT": {
+    "title": "Recherche et sélection — Périmètre Local de Belfort",
+    "kind": "construction",
+    "entity": "PLBFT",
+    "stage": "00091"
+  },
+  "00981-00092-51400-51420-PLBFT": {
+    "title": "Fusion et scission — Périmètre Local de Belfort",
+    "kind": "construction",
+    "entity": "PLBFT",
+    "stage": "00092"
+  },
+  "00981-00093-51400-51420-PLBFT": {
+    "title": "Réaménagement — Périmètre Local de Belfort",
+    "kind": "construction",
+    "entity": "PLBFT",
+    "stage": "00093"
+  },
+  "00981-00094-51400-51420-PLBFT": {
+    "title": "Inventaire et validation — Périmètre Local de Belfort",
+    "kind": "construction",
+    "entity": "PLBFT",
+    "stage": "00094"
+  },
+  "00981-00091-51400-51435-PLFSN": {
+    "title": "Recherche et sélection — Périmètre Local de Frasne",
+    "kind": "construction",
+    "entity": "PLFSN",
+    "stage": "00091"
+  },
+  "00981-00092-51400-51435-PLFSN": {
+    "title": "Fusion et scission — Périmètre Local de Frasne",
+    "kind": "construction",
+    "entity": "PLFSN",
+    "stage": "00092"
+  },
+  "00981-00093-51400-51435-PLFSN": {
+    "title": "Réaménagement — Périmètre Local de Frasne",
+    "kind": "construction",
+    "entity": "PLFSN",
+    "stage": "00093"
+  },
+  "00981-00094-51400-51435-PLFSN": {
+    "title": "Inventaire et validation — Périmètre Local de Frasne",
+    "kind": "construction",
+    "entity": "PLFSN",
+    "stage": "00094"
+  },
+  "00981-00091-51600-51600-PGTLS": {
+    "title": "Recherche et sélection — Périmètre Gestionnaire de Toulouse",
+    "kind": "construction",
+    "entity": "PGTLS",
+    "stage": "00091"
+  },
+  "00981-00092-51600-51600-PGTLS": {
+    "title": "Fusion et scission — Périmètre Gestionnaire de Toulouse",
+    "kind": "construction",
+    "entity": "PGTLS",
+    "stage": "00092"
+  },
+  "00981-00093-51600-51600-PGTLS": {
+    "title": "Réaménagement — Périmètre Gestionnaire de Toulouse",
+    "kind": "construction",
+    "entity": "PGTLS",
+    "stage": "00093"
+  },
+  "00981-00094-51600-51600-PGTLS": {
+    "title": "Inventaire et validation — Périmètre Gestionnaire de Toulouse",
+    "kind": "construction",
+    "entity": "PGTLS",
+    "stage": "00094"
+  },
+  "00981-00091-51600-51620-PLDAX": {
+    "title": "Recherche et sélection — Périmètre Local de Dax",
+    "kind": "construction",
+    "entity": "PLDAX",
+    "stage": "00091"
+  },
+  "00981-00092-51600-51620-PLDAX": {
+    "title": "Fusion et scission — Périmètre Local de Dax",
+    "kind": "construction",
+    "entity": "PLDAX",
+    "stage": "00092"
+  },
+  "00981-00093-51600-51620-PLDAX": {
+    "title": "Réaménagement — Périmètre Local de Dax",
+    "kind": "construction",
+    "entity": "PLDAX",
+    "stage": "00093"
+  },
+  "00981-00094-51600-51620-PLDAX": {
+    "title": "Inventaire et validation — Périmètre Local de Dax",
+    "kind": "construction",
+    "entity": "PLDAX",
+    "stage": "00094"
+  },
+  "00981-00091-51600-51635-PLFOX": {
+    "title": "Recherche et sélection — Périmètre Local de Foix",
+    "kind": "construction",
+    "entity": "PLFOX",
+    "stage": "00091"
+  },
+  "00981-00092-51600-51635-PLFOX": {
+    "title": "Fusion et scission — Périmètre Local de Foix",
+    "kind": "construction",
+    "entity": "PLFOX",
+    "stage": "00092"
+  },
+  "00981-00093-51600-51635-PLFOX": {
+    "title": "Réaménagement — Périmètre Local de Foix",
+    "kind": "construction",
+    "entity": "PLFOX",
+    "stage": "00093"
+  },
+  "00981-00094-51600-51635-PLFOX": {
+    "title": "Inventaire et validation — Périmètre Local de Foix",
+    "kind": "construction",
+    "entity": "PLFOX",
+    "stage": "00094"
+  },
+  "00981-00091-51700-51700-PGBDX": {
+    "title": "Recherche et sélection — Périmètre Gestionnaire de Bordeaux",
+    "kind": "construction",
+    "entity": "PGBDX",
+    "stage": "00091"
+  },
+  "00981-00092-51700-51700-PGBDX": {
+    "title": "Fusion et scission — Périmètre Gestionnaire de Bordeaux",
+    "kind": "construction",
+    "entity": "PGBDX",
+    "stage": "00092"
+  },
+  "00981-00093-51700-51700-PGBDX": {
+    "title": "Réaménagement — Périmètre Gestionnaire de Bordeaux",
+    "kind": "construction",
+    "entity": "PGBDX",
+    "stage": "00093"
+  },
+  "00981-00094-51700-51700-PGBDX": {
+    "title": "Inventaire et validation — Périmètre Gestionnaire de Bordeaux",
+    "kind": "construction",
+    "entity": "PGBDX",
+    "stage": "00094"
+  },
+  "00981-00091-51700-51720-PLPTS": {
+    "title": "Recherche et sélection — Périmètre Local de Poitiers",
+    "kind": "construction",
+    "entity": "PLPTS",
+    "stage": "00091"
+  },
+  "00981-00092-51700-51720-PLPTS": {
+    "title": "Fusion et scission — Périmètre Local de Poitiers",
+    "kind": "construction",
+    "entity": "PLPTS",
+    "stage": "00092"
+  },
+  "00981-00093-51700-51720-PLPTS": {
+    "title": "Réaménagement — Périmètre Local de Poitiers",
+    "kind": "construction",
+    "entity": "PLPTS",
+    "stage": "00093"
+  },
+  "00981-00094-51700-51720-PLPTS": {
+    "title": "Inventaire et validation — Périmètre Local de Poitiers",
+    "kind": "construction",
+    "entity": "PLPTS",
+    "stage": "00094"
+  },
+  "00981-00091-51700-51735-PLSTS": {
+    "title": "Recherche et sélection — Périmètre Local de Saintes",
+    "kind": "construction",
+    "entity": "PLSTS",
+    "stage": "00091"
+  },
+  "00981-00092-51700-51735-PLSTS": {
+    "title": "Fusion et scission — Périmètre Local de Saintes",
+    "kind": "construction",
+    "entity": "PLSTS",
+    "stage": "00092"
+  },
+  "00981-00093-51700-51735-PLSTS": {
+    "title": "Réaménagement — Périmètre Local de Saintes",
+    "kind": "construction",
+    "entity": "PLSTS",
+    "stage": "00093"
+  },
+  "00981-00094-51700-51735-PLSTS": {
+    "title": "Inventaire et validation — Périmètre Local de Saintes",
+    "kind": "construction",
+    "entity": "PLSTS",
+    "stage": "00094"
+  },
+  "00981-00091-51800-51800-PGRNS": {
+    "title": "Recherche et sélection — Périmètre Gestionnaire de Rennes",
+    "kind": "construction",
+    "entity": "PGRNS",
+    "stage": "00091"
+  },
+  "00981-00092-51800-51800-PGRNS": {
+    "title": "Fusion et scission — Périmètre Gestionnaire de Rennes",
+    "kind": "construction",
+    "entity": "PGRNS",
+    "stage": "00092"
+  },
+  "00981-00093-51800-51800-PGRNS": {
+    "title": "Réaménagement — Périmètre Gestionnaire de Rennes",
+    "kind": "construction",
+    "entity": "PGRNS",
+    "stage": "00093"
+  },
+  "00981-00094-51800-51800-PGRNS": {
+    "title": "Inventaire et validation — Périmètre Gestionnaire de Rennes",
+    "kind": "construction",
+    "entity": "PGRNS",
+    "stage": "00094"
+  },
+  "00981-00091-51800-51820-PLBST": {
+    "title": "Recherche et sélection — Périmètre Local de Brest",
+    "kind": "construction",
+    "entity": "PLBST",
+    "stage": "00091"
+  },
+  "00981-00092-51800-51820-PLBST": {
+    "title": "Fusion et scission — Périmètre Local de Brest",
+    "kind": "construction",
+    "entity": "PLBST",
+    "stage": "00092"
+  },
+  "00981-00093-51800-51820-PLBST": {
+    "title": "Réaménagement — Périmètre Local de Brest",
+    "kind": "construction",
+    "entity": "PLBST",
+    "stage": "00093"
+  },
+  "00981-00094-51800-51820-PLBST": {
+    "title": "Inventaire et validation — Périmètre Local de Brest",
+    "kind": "construction",
+    "entity": "PLBST",
+    "stage": "00094"
+  },
+  "00981-00091-51800-51835-PLSBC": {
+    "title": "Recherche et sélection — Périmètre Local de Saint-Brieuc",
+    "kind": "construction",
+    "entity": "PLSBC",
+    "stage": "00091"
+  },
+  "00981-00092-51800-51835-PLSBC": {
+    "title": "Fusion et scission — Périmètre Local de Saint-Brieuc",
+    "kind": "construction",
+    "entity": "PLSBC",
+    "stage": "00092"
+  },
+  "00981-00093-51800-51835-PLSBC": {
+    "title": "Réaménagement — Périmètre Local de Saint-Brieuc",
+    "kind": "construction",
+    "entity": "PLSBC",
+    "stage": "00093"
+  },
+  "00981-00094-51800-51835-PLSBC": {
+    "title": "Inventaire et validation — Périmètre Local de Saint-Brieuc",
+    "kind": "construction",
+    "entity": "PLSBC",
+    "stage": "00094"
+  },
+  "00981-00091-51900-51900-PGCEN": {
+    "title": "Recherche et sélection — Périmètre Gestionnaire de Caen",
+    "kind": "construction",
+    "entity": "PGCEN",
+    "stage": "00091"
+  },
+  "00981-00092-51900-51900-PGCEN": {
+    "title": "Fusion et scission — Périmètre Gestionnaire de Caen",
+    "kind": "construction",
+    "entity": "PGCEN",
+    "stage": "00092"
+  },
+  "00981-00093-51900-51900-PGCEN": {
+    "title": "Réaménagement — Périmètre Gestionnaire de Caen",
+    "kind": "construction",
+    "entity": "PGCEN",
+    "stage": "00093"
+  },
+  "00981-00094-51900-51900-PGCEN": {
+    "title": "Inventaire et validation — Périmètre Gestionnaire de Caen",
+    "kind": "construction",
+    "entity": "PGCEN",
+    "stage": "00094"
+  },
+  "00981-00091-51900-51920-PLREN": {
+    "title": "Recherche et sélection — Périmètre Local de Rouen",
+    "kind": "construction",
+    "entity": "PLREN",
+    "stage": "00091"
+  },
+  "00981-00092-51900-51920-PLREN": {
+    "title": "Fusion et scission — Périmètre Local de Rouen",
+    "kind": "construction",
+    "entity": "PLREN",
+    "stage": "00092"
+  },
+  "00981-00093-51900-51920-PLREN": {
+    "title": "Réaménagement — Périmètre Local de Rouen",
+    "kind": "construction",
+    "entity": "PLREN",
+    "stage": "00093"
+  },
+  "00981-00094-51900-51920-PLREN": {
+    "title": "Inventaire et validation — Périmètre Local de Rouen",
+    "kind": "construction",
+    "entity": "PLREN",
+    "stage": "00094"
+  },
+  "00981-00091-51900-51935-PLLHV": {
+    "title": "Recherche et sélection — Périmètre Local du Havre",
+    "kind": "construction",
+    "entity": "PLLHV",
+    "stage": "00091"
+  },
+  "00981-00092-51900-51935-PLLHV": {
+    "title": "Fusion et scission — Périmètre Local du Havre",
+    "kind": "construction",
+    "entity": "PLLHV",
+    "stage": "00092"
+  },
+  "00981-00093-51900-51935-PLLHV": {
+    "title": "Réaménagement — Périmètre Local du Havre",
+    "kind": "construction",
+    "entity": "PLLHV",
+    "stage": "00093"
+  },
+  "00981-00094-51900-51935-PLLHV": {
+    "title": "Inventaire et validation — Périmètre Local du Havre",
+    "kind": "construction",
+    "entity": "PLLHV",
+    "stage": "00094"
+  },
+  "00981-00091-52100-52100-PCACY": {
+    "title": "Recherche et sélection — Périmètre Coordinateur d’Annecy",
+    "kind": "construction",
+    "entity": "PCACY",
+    "stage": "00091"
+  },
+  "00981-00092-52100-52100-PCACY": {
+    "title": "Fusion et scission — Périmètre Coordinateur d’Annecy",
+    "kind": "construction",
+    "entity": "PCACY",
+    "stage": "00092"
+  },
+  "00981-00093-52100-52100-PCACY": {
+    "title": "Réaménagement — Périmètre Coordinateur d’Annecy",
+    "kind": "construction",
+    "entity": "PCACY",
+    "stage": "00093"
+  },
+  "00981-00094-52100-52100-PCACY": {
+    "title": "Inventaire et validation — Périmètre Coordinateur d’Annecy",
+    "kind": "construction",
+    "entity": "PCACY",
+    "stage": "00094"
+  },
+  "00981-00091-52100-52120-PLCHY": {
+    "title": "Recherche et sélection — Périmètre Local de Chambéry",
+    "kind": "construction",
+    "entity": "PLCHY",
+    "stage": "00091"
+  },
+  "00981-00092-52100-52120-PLCHY": {
+    "title": "Fusion et scission — Périmètre Local de Chambéry",
+    "kind": "construction",
+    "entity": "PLCHY",
+    "stage": "00092"
+  },
+  "00981-00093-52100-52120-PLCHY": {
+    "title": "Réaménagement — Périmètre Local de Chambéry",
+    "kind": "construction",
+    "entity": "PLCHY",
+    "stage": "00093"
+  },
+  "00981-00094-52100-52120-PLCHY": {
+    "title": "Inventaire et validation — Périmètre Local de Chambéry",
+    "kind": "construction",
+    "entity": "PLCHY",
+    "stage": "00094"
+  },
+  "00981-00091-52100-52135-PLASS": {
+    "title": "Recherche et sélection — Périmètre Local d’Annemasse",
+    "kind": "construction",
+    "entity": "PLASS",
+    "stage": "00091"
+  },
+  "00981-00092-52100-52135-PLASS": {
+    "title": "Fusion et scission — Périmètre Local d’Annemasse",
+    "kind": "construction",
+    "entity": "PLASS",
+    "stage": "00092"
+  },
+  "00981-00093-52100-52135-PLASS": {
+    "title": "Réaménagement — Périmètre Local d’Annemasse",
+    "kind": "construction",
+    "entity": "PLASS",
+    "stage": "00093"
+  },
+  "00981-00094-52100-52135-PLASS": {
+    "title": "Inventaire et validation — Périmètre Local d’Annemasse",
+    "kind": "construction",
+    "entity": "PLASS",
+    "stage": "00094"
+  },
+  "00981-00091-52200-52200-PCTLN": {
+    "title": "Recherche et sélection — Périmètre Coordinateur de Toulon",
+    "kind": "construction",
+    "entity": "PCTLN",
+    "stage": "00091"
+  },
+  "00981-00092-52200-52200-PCTLN": {
+    "title": "Fusion et scission — Périmètre Coordinateur de Toulon",
+    "kind": "construction",
+    "entity": "PCTLN",
+    "stage": "00092"
+  },
+  "00981-00093-52200-52200-PCTLN": {
+    "title": "Réaménagement — Périmètre Coordinateur de Toulon",
+    "kind": "construction",
+    "entity": "PCTLN",
+    "stage": "00093"
+  },
+  "00981-00094-52200-52200-PCTLN": {
+    "title": "Inventaire et validation — Périmètre Coordinateur de Toulon",
+    "kind": "construction",
+    "entity": "PCTLN",
+    "stage": "00094"
+  },
+  "00981-00091-52200-52220-PLNCE": {
+    "title": "Recherche et sélection — Périmètre Local de Nice",
+    "kind": "construction",
+    "entity": "PLNCE",
+    "stage": "00091"
+  },
+  "00981-00092-52200-52220-PLNCE": {
+    "title": "Fusion et scission — Périmètre Local de Nice",
+    "kind": "construction",
+    "entity": "PLNCE",
+    "stage": "00092"
+  },
+  "00981-00093-52200-52220-PLNCE": {
+    "title": "Réaménagement — Périmètre Local de Nice",
+    "kind": "construction",
+    "entity": "PLNCE",
+    "stage": "00093"
+  },
+  "00981-00094-52200-52220-PLNCE": {
+    "title": "Inventaire et validation — Périmètre Local de Nice",
+    "kind": "construction",
+    "entity": "PLNCE",
+    "stage": "00094"
+  },
+  "00981-00091-52200-52235-PLGAP": {
+    "title": "Recherche et sélection — Périmètre Local de Gap",
+    "kind": "construction",
+    "entity": "PLGAP",
+    "stage": "00091"
+  },
+  "00981-00092-52200-52235-PLGAP": {
+    "title": "Fusion et scission — Périmètre Local de Gap",
+    "kind": "construction",
+    "entity": "PLGAP",
+    "stage": "00092"
+  },
+  "00981-00093-52200-52235-PLGAP": {
+    "title": "Réaménagement — Périmètre Local de Gap",
+    "kind": "construction",
+    "entity": "PLGAP",
+    "stage": "00093"
+  },
+  "00981-00094-52200-52235-PLGAP": {
+    "title": "Inventaire et validation — Périmètre Local de Gap",
+    "kind": "construction",
+    "entity": "PLGAP",
+    "stage": "00094"
+  },
+  "00981-00091-52300-52300-PCDJN": {
+    "title": "Recherche et sélection — Périmètre Coordinateur de Dijon",
+    "kind": "construction",
+    "entity": "PCDJN",
+    "stage": "00091"
+  },
+  "00981-00092-52300-52300-PCDJN": {
+    "title": "Fusion et scission — Périmètre Coordinateur de Dijon",
+    "kind": "construction",
+    "entity": "PCDJN",
+    "stage": "00092"
+  },
+  "00981-00093-52300-52300-PCDJN": {
+    "title": "Réaménagement — Périmètre Coordinateur de Dijon",
+    "kind": "construction",
+    "entity": "PCDJN",
+    "stage": "00093"
+  },
+  "00981-00094-52300-52300-PCDJN": {
+    "title": "Inventaire et validation — Périmètre Coordinateur de Dijon",
+    "kind": "construction",
+    "entity": "PCDJN",
+    "stage": "00094"
+  },
+  "00981-00091-52300-52320-PLNVS": {
+    "title": "Recherche et sélection — Périmètre Local de Nevers",
+    "kind": "construction",
+    "entity": "PLNVS",
+    "stage": "00091"
+  },
+  "00981-00092-52300-52320-PLNVS": {
+    "title": "Fusion et scission — Périmètre Local de Nevers",
+    "kind": "construction",
+    "entity": "PLNVS",
+    "stage": "00092"
+  },
+  "00981-00093-52300-52320-PLNVS": {
+    "title": "Réaménagement — Périmètre Local de Nevers",
+    "kind": "construction",
+    "entity": "PLNVS",
+    "stage": "00093"
+  },
+  "00981-00094-52300-52320-PLNVS": {
+    "title": "Inventaire et validation — Périmètre Local de Nevers",
+    "kind": "construction",
+    "entity": "PLNVS",
+    "stage": "00094"
+  },
+  "00981-00091-52300-52335-PLLRM": {
+    "title": "Recherche et sélection — Périmètre Local de Laroche-Migennes",
+    "kind": "construction",
+    "entity": "PLLRM",
+    "stage": "00091"
+  },
+  "00981-00092-52300-52335-PLLRM": {
+    "title": "Fusion et scission — Périmètre Local de Laroche-Migennes",
+    "kind": "construction",
+    "entity": "PLLRM",
+    "stage": "00092"
+  },
+  "00981-00093-52300-52335-PLLRM": {
+    "title": "Réaménagement — Périmètre Local de Laroche-Migennes",
+    "kind": "construction",
+    "entity": "PLLRM",
+    "stage": "00093"
+  },
+  "00981-00094-52300-52335-PLLRM": {
+    "title": "Inventaire et validation — Périmètre Local de Laroche-Migennes",
+    "kind": "construction",
+    "entity": "PLLRM",
+    "stage": "00094"
+  },
+  "00981-00091-52600-52600-PCLMG": {
+    "title": "Recherche et sélection — Périmètre Coordinateur de Limoges",
+    "kind": "construction",
+    "entity": "PCLMG",
+    "stage": "00091"
+  },
+  "00981-00092-52600-52600-PCLMG": {
+    "title": "Fusion et scission — Périmètre Coordinateur de Limoges",
+    "kind": "construction",
+    "entity": "PCLMG",
+    "stage": "00092"
+  },
+  "00981-00093-52600-52600-PCLMG": {
+    "title": "Réaménagement — Périmètre Coordinateur de Limoges",
+    "kind": "construction",
+    "entity": "PCLMG",
+    "stage": "00093"
+  },
+  "00981-00094-52600-52600-PCLMG": {
+    "title": "Inventaire et validation — Périmètre Coordinateur de Limoges",
+    "kind": "construction",
+    "entity": "PCLMG",
+    "stage": "00094"
+  },
+  "00981-00091-52600-52620-PLBLG": {
+    "title": "Recherche et sélection — Périmètre Local de Brive-la-Gaillarde",
+    "kind": "construction",
+    "entity": "PLBLG",
+    "stage": "00091"
+  },
+  "00981-00092-52600-52620-PLBLG": {
+    "title": "Fusion et scission — Périmètre Local de Brive-la-Gaillarde",
+    "kind": "construction",
+    "entity": "PLBLG",
+    "stage": "00092"
+  },
+  "00981-00093-52600-52620-PLBLG": {
+    "title": "Réaménagement — Périmètre Local de Brive-la-Gaillarde",
+    "kind": "construction",
+    "entity": "PLBLG",
+    "stage": "00093"
+  },
+  "00981-00094-52600-52620-PLBLG": {
+    "title": "Inventaire et validation — Périmètre Local de Brive-la-Gaillarde",
+    "kind": "construction",
+    "entity": "PLBLG",
+    "stage": "00094"
+  },
+  "00981-00091-52600-52635-PLPGX": {
+    "title": "Recherche et sélection — Périmètre Local de Périgueux",
+    "kind": "construction",
+    "entity": "PLPGX",
+    "stage": "00091"
+  },
+  "00981-00092-52600-52635-PLPGX": {
+    "title": "Fusion et scission — Périmètre Local de Périgueux",
+    "kind": "construction",
+    "entity": "PLPGX",
+    "stage": "00092"
+  },
+  "00981-00093-52600-52635-PLPGX": {
+    "title": "Réaménagement — Périmètre Local de Périgueux",
+    "kind": "construction",
+    "entity": "PLPGX",
+    "stage": "00093"
+  },
+  "00981-00094-52600-52635-PLPGX": {
+    "title": "Inventaire et validation — Périmètre Local de Périgueux",
+    "kind": "construction",
+    "entity": "PLPGX",
+    "stage": "00094"
+  },
+  "00981-00091-52700-52700-PCTRS": {
+    "title": "Recherche et sélection — Périmètre Coordinateur de Tours",
+    "kind": "construction",
+    "entity": "PCTRS",
+    "stage": "00091"
+  },
+  "00981-00092-52700-52700-PCTRS": {
+    "title": "Fusion et scission — Périmètre Coordinateur de Tours",
+    "kind": "construction",
+    "entity": "PCTRS",
+    "stage": "00092"
+  },
+  "00981-00093-52700-52700-PCTRS": {
+    "title": "Réaménagement — Périmètre Coordinateur de Tours",
+    "kind": "construction",
+    "entity": "PCTRS",
+    "stage": "00093"
+  },
+  "00981-00094-52700-52700-PCTRS": {
+    "title": "Inventaire et validation — Périmètre Coordinateur de Tours",
+    "kind": "construction",
+    "entity": "PCTRS",
+    "stage": "00094"
+  },
+  "00981-00091-52700-52720-PLOLS": {
+    "title": "Recherche et sélection — Périmètre Local d’Orléans",
+    "kind": "construction",
+    "entity": "PLOLS",
+    "stage": "00091"
+  },
+  "00981-00092-52700-52720-PLOLS": {
+    "title": "Fusion et scission — Périmètre Local d’Orléans",
+    "kind": "construction",
+    "entity": "PLOLS",
+    "stage": "00092"
+  },
+  "00981-00093-52700-52720-PLOLS": {
+    "title": "Réaménagement — Périmètre Local d’Orléans",
+    "kind": "construction",
+    "entity": "PLOLS",
+    "stage": "00093"
+  },
+  "00981-00094-52700-52720-PLOLS": {
+    "title": "Inventaire et validation — Périmètre Local d’Orléans",
+    "kind": "construction",
+    "entity": "PLOLS",
+    "stage": "00094"
+  },
+  "00981-00091-52700-52735-PLCHS": {
+    "title": "Recherche et sélection — Périmètre Local de Chartres",
+    "kind": "construction",
+    "entity": "PLCHS",
+    "stage": "00091"
+  },
+  "00981-00092-52700-52735-PLCHS": {
+    "title": "Fusion et scission — Périmètre Local de Chartres",
+    "kind": "construction",
+    "entity": "PLCHS",
+    "stage": "00092"
+  },
+  "00981-00093-52700-52735-PLCHS": {
+    "title": "Réaménagement — Périmètre Local de Chartres",
+    "kind": "construction",
+    "entity": "PLCHS",
+    "stage": "00093"
+  },
+  "00981-00094-52700-52735-PLCHS": {
+    "title": "Inventaire et validation — Périmètre Local de Chartres",
+    "kind": "construction",
+    "entity": "PLCHS",
+    "stage": "00094"
+  },
+  "00981-00091-52800-52800-PCNTS": {
+    "title": "Recherche et sélection — Périmètre Coordinateur de Nantes",
+    "kind": "construction",
+    "entity": "PCNTS",
+    "stage": "00091"
+  },
+  "00981-00092-52800-52800-PCNTS": {
+    "title": "Fusion et scission — Périmètre Coordinateur de Nantes",
+    "kind": "construction",
+    "entity": "PCNTS",
+    "stage": "00092"
+  },
+  "00981-00093-52800-52800-PCNTS": {
+    "title": "Réaménagement — Périmètre Coordinateur de Nantes",
+    "kind": "construction",
+    "entity": "PCNTS",
+    "stage": "00093"
+  },
+  "00981-00094-52800-52800-PCNTS": {
+    "title": "Inventaire et validation — Périmètre Coordinateur de Nantes",
+    "kind": "construction",
+    "entity": "PCNTS",
+    "stage": "00094"
+  },
+  "00981-00091-52800-52820-PLLMS": {
+    "title": "Recherche et sélection — Périmètre Local du Mans",
+    "kind": "construction",
+    "entity": "PLLMS",
+    "stage": "00091"
+  },
+  "00981-00092-52800-52820-PLLMS": {
+    "title": "Fusion et scission — Périmètre Local du Mans",
+    "kind": "construction",
+    "entity": "PLLMS",
+    "stage": "00092"
+  },
+  "00981-00093-52800-52820-PLLMS": {
+    "title": "Réaménagement — Périmètre Local du Mans",
+    "kind": "construction",
+    "entity": "PLLMS",
+    "stage": "00093"
+  },
+  "00981-00094-52800-52820-PLLMS": {
+    "title": "Inventaire et validation — Périmètre Local du Mans",
+    "kind": "construction",
+    "entity": "PLLMS",
+    "stage": "00094"
+  },
+  "00981-00091-52800-52835-PLAGS": {
+    "title": "Recherche et sélection — Périmètre Local d’Angers",
+    "kind": "construction",
+    "entity": "PLAGS",
+    "stage": "00091"
+  },
+  "00981-00092-52800-52835-PLAGS": {
+    "title": "Fusion et scission — Périmètre Local d’Angers",
+    "kind": "construction",
+    "entity": "PLAGS",
+    "stage": "00092"
+  },
+  "00981-00093-52800-52835-PLAGS": {
+    "title": "Réaménagement — Périmètre Local d’Angers",
+    "kind": "construction",
+    "entity": "PLAGS",
+    "stage": "00093"
+  },
+  "00981-00094-52800-52835-PLAGS": {
+    "title": "Inventaire et validation — Périmètre Local d’Angers",
+    "kind": "construction",
+    "entity": "PLAGS",
+    "stage": "00094"
+  },
+  "00981-00091-53100-53100-PGLLE": {
+    "title": "Recherche et sélection — Périmètre Gestionnaire de Lille",
+    "kind": "construction",
+    "entity": "PGLLE",
+    "stage": "00091"
+  },
+  "00981-00092-53100-53100-PGLLE": {
+    "title": "Fusion et scission — Périmètre Gestionnaire de Lille",
+    "kind": "construction",
+    "entity": "PGLLE",
+    "stage": "00092"
+  },
+  "00981-00093-53100-53100-PGLLE": {
+    "title": "Réaménagement — Périmètre Gestionnaire de Lille",
+    "kind": "construction",
+    "entity": "PGLLE",
+    "stage": "00093"
+  },
+  "00981-00094-53100-53100-PGLLE": {
+    "title": "Inventaire et validation — Périmètre Gestionnaire de Lille",
+    "kind": "construction",
+    "entity": "PGLLE",
+    "stage": "00094"
+  },
+  "00981-00091-53100-53120-PLAYA": {
+    "title": "Recherche et sélection — Périmètre Local d’Aulnoye-Aymeries",
+    "kind": "construction",
+    "entity": "PLAYA",
+    "stage": "00091"
+  },
+  "00981-00092-53100-53120-PLAYA": {
+    "title": "Fusion et scission — Périmètre Local d’Aulnoye-Aymeries",
+    "kind": "construction",
+    "entity": "PLAYA",
+    "stage": "00092"
+  },
+  "00981-00093-53100-53120-PLAYA": {
+    "title": "Réaménagement — Périmètre Local d’Aulnoye-Aymeries",
+    "kind": "construction",
+    "entity": "PLAYA",
+    "stage": "00093"
+  },
+  "00981-00094-53100-53120-PLAYA": {
+    "title": "Inventaire et validation — Périmètre Local d’Aulnoye-Aymeries",
+    "kind": "construction",
+    "entity": "PLAYA",
+    "stage": "00094"
+  },
+  "00981-00091-53100-53135-PLDKQ": {
+    "title": "Recherche et sélection — Périmètre Local de Dunkerque",
+    "kind": "construction",
+    "entity": "PLDKQ",
+    "stage": "00091"
+  },
+  "00981-00092-53100-53135-PLDKQ": {
+    "title": "Fusion et scission — Périmètre Local de Dunkerque",
+    "kind": "construction",
+    "entity": "PLDKQ",
+    "stage": "00092"
+  },
+  "00981-00093-53100-53135-PLDKQ": {
+    "title": "Réaménagement — Périmètre Local de Dunkerque",
+    "kind": "construction",
+    "entity": "PLDKQ",
+    "stage": "00093"
+  },
+  "00981-00094-53100-53135-PLDKQ": {
+    "title": "Inventaire et validation — Périmètre Local de Dunkerque",
+    "kind": "construction",
+    "entity": "PLDKQ",
+    "stage": "00094"
+  },
+  "00981-00091-53200-53200-PGRMS": {
+    "title": "Recherche et sélection — Périmètre Gestionnaire de Reims",
+    "kind": "construction",
+    "entity": "PGRMS",
+    "stage": "00091"
+  },
+  "00981-00092-53200-53200-PGRMS": {
+    "title": "Fusion et scission — Périmètre Gestionnaire de Reims",
+    "kind": "construction",
+    "entity": "PGRMS",
+    "stage": "00092"
+  },
+  "00981-00093-53200-53200-PGRMS": {
+    "title": "Réaménagement — Périmètre Gestionnaire de Reims",
+    "kind": "construction",
+    "entity": "PGRMS",
+    "stage": "00093"
+  },
+  "00981-00094-53200-53200-PGRMS": {
+    "title": "Inventaire et validation — Périmètre Gestionnaire de Reims",
+    "kind": "construction",
+    "entity": "PGRMS",
+    "stage": "00094"
+  },
+  "00981-00091-53200-53220-PLCMZ": {
+    "title": "Recherche et sélection — Périmètre Local de Charleville-Mézières",
+    "kind": "construction",
+    "entity": "PLCMZ",
+    "stage": "00091"
+  },
+  "00981-00092-53200-53220-PLCMZ": {
+    "title": "Fusion et scission — Périmètre Local de Charleville-Mézières",
+    "kind": "construction",
+    "entity": "PLCMZ",
+    "stage": "00092"
+  },
+  "00981-00093-53200-53220-PLCMZ": {
+    "title": "Réaménagement — Périmètre Local de Charleville-Mézières",
+    "kind": "construction",
+    "entity": "PLCMZ",
+    "stage": "00093"
+  },
+  "00981-00094-53200-53220-PLCMZ": {
+    "title": "Inventaire et validation — Périmètre Local de Charleville-Mézières",
+    "kind": "construction",
+    "entity": "PLCMZ",
+    "stage": "00094"
+  },
+  "00981-00091-53200-53235-PLCCG": {
+    "title": "Recherche et sélection — Périmètre Local de Châlons-en-Champagne",
+    "kind": "construction",
+    "entity": "PLCCG",
+    "stage": "00091"
+  },
+  "00981-00092-53200-53235-PLCCG": {
+    "title": "Fusion et scission — Périmètre Local de Châlons-en-Champagne",
+    "kind": "construction",
+    "entity": "PLCCG",
+    "stage": "00092"
+  },
+  "00981-00093-53200-53235-PLCCG": {
+    "title": "Réaménagement — Périmètre Local de Châlons-en-Champagne",
+    "kind": "construction",
+    "entity": "PLCCG",
+    "stage": "00093"
+  },
+  "00981-00094-53200-53235-PLCCG": {
+    "title": "Inventaire et validation — Périmètre Local de Châlons-en-Champagne",
+    "kind": "construction",
+    "entity": "PLCCG",
+    "stage": "00094"
+  },
+  "00981-00091-53300-53300-PGSBG": {
+    "title": "Recherche et sélection — Périmètre Gestionnaire de Strasbourg",
+    "kind": "construction",
+    "entity": "PGSBG",
+    "stage": "00091"
+  },
+  "00981-00092-53300-53300-PGSBG": {
+    "title": "Fusion et scission — Périmètre Gestionnaire de Strasbourg",
+    "kind": "construction",
+    "entity": "PGSBG",
+    "stage": "00092"
+  },
+  "00981-00093-53300-53300-PGSBG": {
+    "title": "Réaménagement — Périmètre Gestionnaire de Strasbourg",
+    "kind": "construction",
+    "entity": "PGSBG",
+    "stage": "00093"
+  },
+  "00981-00094-53300-53300-PGSBG": {
+    "title": "Inventaire et validation — Périmètre Gestionnaire de Strasbourg",
+    "kind": "construction",
+    "entity": "PGSBG",
+    "stage": "00094"
+  },
+  "00981-00091-53300-53320-PLMHS": {
+    "title": "Recherche et sélection — Périmètre Local de Mulhouse",
+    "kind": "construction",
+    "entity": "PLMHS",
+    "stage": "00091"
+  },
+  "00981-00092-53300-53320-PLMHS": {
+    "title": "Fusion et scission — Périmètre Local de Mulhouse",
+    "kind": "construction",
+    "entity": "PLMHS",
+    "stage": "00092"
+  },
+  "00981-00093-53300-53320-PLMHS": {
+    "title": "Réaménagement — Périmètre Local de Mulhouse",
+    "kind": "construction",
+    "entity": "PLMHS",
+    "stage": "00093"
+  },
+  "00981-00094-53300-53320-PLMHS": {
+    "title": "Inventaire et validation — Périmètre Local de Mulhouse",
+    "kind": "construction",
+    "entity": "PLMHS",
+    "stage": "00094"
+  },
+  "00981-00091-53300-53335-PLCLM": {
+    "title": "Recherche et sélection — Périmètre Local de Colmar",
+    "kind": "construction",
+    "entity": "PLCLM",
+    "stage": "00091"
+  },
+  "00981-00092-53300-53335-PLCLM": {
+    "title": "Fusion et scission — Périmètre Local de Colmar",
+    "kind": "construction",
+    "entity": "PLCLM",
+    "stage": "00092"
+  },
+  "00981-00093-53300-53335-PLCLM": {
+    "title": "Réaménagement — Périmètre Local de Colmar",
+    "kind": "construction",
+    "entity": "PLCLM",
+    "stage": "00093"
+  },
+  "00981-00094-53300-53335-PLCLM": {
+    "title": "Inventaire et validation — Périmètre Local de Colmar",
+    "kind": "construction",
+    "entity": "PLCLM",
+    "stage": "00094"
+  },
+  "00981-00091-54100-54100-PCAMN": {
+    "title": "Recherche et sélection — Périmètre Coordinateur d’Amiens",
+    "kind": "construction",
+    "entity": "PCAMN",
+    "stage": "00091"
+  },
+  "00981-00092-54100-54100-PCAMN": {
+    "title": "Fusion et scission — Périmètre Coordinateur d’Amiens",
+    "kind": "construction",
+    "entity": "PCAMN",
+    "stage": "00092"
+  },
+  "00981-00093-54100-54100-PCAMN": {
+    "title": "Réaménagement — Périmètre Coordinateur d’Amiens",
+    "kind": "construction",
+    "entity": "PCAMN",
+    "stage": "00093"
+  },
+  "00981-00094-54100-54100-PCAMN": {
+    "title": "Inventaire et validation — Périmètre Coordinateur d’Amiens",
+    "kind": "construction",
+    "entity": "PCAMN",
+    "stage": "00094"
+  },
+  "00981-00091-54100-54120-PLTGN": {
+    "title": "Recherche et sélection — Périmètre Local de Tergnier",
+    "kind": "construction",
+    "entity": "PLTGN",
+    "stage": "00091"
+  },
+  "00981-00092-54100-54120-PLTGN": {
+    "title": "Fusion et scission — Périmètre Local de Tergnier",
+    "kind": "construction",
+    "entity": "PLTGN",
+    "stage": "00092"
+  },
+  "00981-00093-54100-54120-PLTGN": {
+    "title": "Réaménagement — Périmètre Local de Tergnier",
+    "kind": "construction",
+    "entity": "PLTGN",
+    "stage": "00093"
+  },
+  "00981-00094-54100-54120-PLTGN": {
+    "title": "Inventaire et validation — Périmètre Local de Tergnier",
+    "kind": "construction",
+    "entity": "PLTGN",
+    "stage": "00094"
+  },
+  "00981-00091-54100-54135-PLBVS": {
+    "title": "Recherche et sélection — Périmètre Local de Beauvais",
+    "kind": "construction",
+    "entity": "PLBVS",
+    "stage": "00091"
+  },
+  "00981-00092-54100-54135-PLBVS": {
+    "title": "Fusion et scission — Périmètre Local de Beauvais",
+    "kind": "construction",
+    "entity": "PLBVS",
+    "stage": "00092"
+  },
+  "00981-00093-54100-54135-PLBVS": {
+    "title": "Réaménagement — Périmètre Local de Beauvais",
+    "kind": "construction",
+    "entity": "PLBVS",
+    "stage": "00093"
+  },
+  "00981-00094-54100-54135-PLBVS": {
+    "title": "Inventaire et validation — Périmètre Local de Beauvais",
+    "kind": "construction",
+    "entity": "PLBVS",
+    "stage": "00094"
+  },
+  "00981-00091-54200-54200-PCMTZ": {
+    "title": "Recherche et sélection — Périmètre Coordinateur de Metz",
+    "kind": "construction",
+    "entity": "PCMTZ",
+    "stage": "00091"
+  },
+  "00981-00092-54200-54200-PCMTZ": {
+    "title": "Fusion et scission — Périmètre Coordinateur de Metz",
+    "kind": "construction",
+    "entity": "PCMTZ",
+    "stage": "00092"
+  },
+  "00981-00093-54200-54200-PCMTZ": {
+    "title": "Réaménagement — Périmètre Coordinateur de Metz",
+    "kind": "construction",
+    "entity": "PCMTZ",
+    "stage": "00093"
+  },
+  "00981-00094-54200-54200-PCMTZ": {
+    "title": "Inventaire et validation — Périmètre Coordinateur de Metz",
+    "kind": "construction",
+    "entity": "PCMTZ",
+    "stage": "00094"
+  },
+  "00981-00091-54200-54220-PLNCY": {
+    "title": "Recherche et sélection — Périmètre Local de Nancy",
+    "kind": "construction",
+    "entity": "PLNCY",
+    "stage": "00091"
+  },
+  "00981-00092-54200-54220-PLNCY": {
+    "title": "Fusion et scission — Périmètre Local de Nancy",
+    "kind": "construction",
+    "entity": "PLNCY",
+    "stage": "00092"
+  },
+  "00981-00093-54200-54220-PLNCY": {
+    "title": "Réaménagement — Périmètre Local de Nancy",
+    "kind": "construction",
+    "entity": "PLNCY",
+    "stage": "00093"
+  },
+  "00981-00094-54200-54220-PLNCY": {
+    "title": "Inventaire et validation — Périmètre Local de Nancy",
+    "kind": "construction",
+    "entity": "PLNCY",
+    "stage": "00094"
+  },
+  "00981-00091-54200-54235-PLEPL": {
+    "title": "Recherche et sélection — Périmètre Local d’Épinal",
+    "kind": "construction",
+    "entity": "PLEPL",
+    "stage": "00091"
+  },
+  "00981-00092-54200-54235-PLEPL": {
+    "title": "Fusion et scission — Périmètre Local d’Épinal",
+    "kind": "construction",
+    "entity": "PLEPL",
+    "stage": "00092"
+  },
+  "00981-00093-54200-54235-PLEPL": {
+    "title": "Réaménagement — Périmètre Local d’Épinal",
+    "kind": "construction",
+    "entity": "PLEPL",
+    "stage": "00093"
+  },
+  "00981-00094-54200-54235-PLEPL": {
+    "title": "Inventaire et validation — Périmètre Local d’Épinal",
+    "kind": "construction",
+    "entity": "PLEPL",
+    "stage": "00094"
   }
 }
