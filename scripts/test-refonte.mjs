@@ -40,3 +40,5 @@ assert.equal(A.replacedTrips([src1,copy],"51100").size,0);
 assert.equal(A.replacedTrips([src1,src2,{...combined,first:["A","C"],second:["C","A"]}],"51100").size,0);
 assert.equal(A.replacedTrips([src1,src2,combined],"51200").size,0);
 console.log("Fusion enregistrée : sources conservées et liste active actualisée.");
+
+assert.equal(A.isFusion(combined),true);assert.equal(A.isFusion({...combined,fusionCancelled:true}),false);assert.equal(A.replacedTrips([src1,src2,{...combined,fusionCancelled:true}],"51100").size,0);

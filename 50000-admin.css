@@ -1,0 +1,74 @@
+/* Charte commune 50000 — espace de gestion 009xx. */
+body.admin-50000{--bleu:#002b59;--jaune:#ffce3e;--rouge:#b4232b;--surface:#fff;--line:#d6e0ea;background:#edf2f7;color:var(--bleu);font-family:Poppins,Arial,sans-serif}
+.admin-50000 main{width:min(1360px,calc(100% - 32px));max-width:1360px!important;margin:24px auto!important;background:transparent!important;padding:0!important}
+.admin-50000 main>header{background:#002b59;color:white;padding:22px 26px 26px;border:0;border-bottom:6px solid #ffce3e;border-radius:12px;box-shadow:0 6px 20px #002b5912;margin:0 0 20px}
+.admin-50000 main>header nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:20px!important}
+.admin-50000 main>header nav a{color:white;text-decoration:none;font-weight:600;font-size:12px}
+.admin-50000 main>header .reference{display:inline-flex;background:#ffce3e;color:#002b59;padding:5px 10px;border-radius:4px;font-weight:700;letter-spacing:.06em;margin-bottom:10px}
+.admin-50000 main>header h1{color:white;font-size:clamp(22px,3vw,31px);line-height:1.3;margin:0}
+.admin-50000 #app{min-width:0}
+.admin-50000 section{background:white;border:1px solid #d6e0ea;border-radius:10px;padding:clamp(14px,2.4vw,24px);margin:0 0 18px;box-shadow:0 3px 12px #002b5909;min-width:0}
+.admin-50000 section>h2,.admin-50000 [data-atelier-screen]>h2{font-size:17px;font-weight:700;letter-spacing:.025em;border:0;border-left:5px solid #ffce3e;padding:5px 0 5px 12px;margin:0 0 16px}
+.admin-50000 section section{box-shadow:none}
+.admin-50000 p{font-size:14px;line-height:1.6}
+.admin-50000 .notice,.admin-50000 .warning,.admin-50000 .ref-note{background:#fff8df;border:0;border-left:5px solid #ffce3e;padding:12px 15px;border-radius:5px;margin:10px 0 16px}
+.admin-50000 .warning{background:#fff1f1;border-left-color:#b4232b}
+.admin-50000 .ref-modes{background:white;border:1px solid #d6e0ea;border-radius:9px;padding:8px;gap:6px;margin:0 0 16px}
+.admin-50000 .ref-modes a{display:flex;align-items:center;min-height:40px;padding:8px 12px;border:1px solid transparent;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none}
+.admin-50000 .ref-modes a:hover{background:#fff8df;border-color:#ffce3e}
+.admin-50000 .ref-modes a[aria-current="page"]{background:#ffce3e;color:#002b59;border-color:#ffce3e}
+.admin-50000 .ref-card,.admin-50000 .tile{background:white;border:1px solid #d6e0ea;border-top:4px solid #002b59;border-radius:8px;min-height:88px;padding:16px;box-shadow:0 2px 6px #002b5909;text-decoration:none;transition:background .12s,border-color .12s}
+.admin-50000 .ref-card:hover,.admin-50000 .tile:hover{background:#fff8df;border-color:#d6b13a}
+.admin-50000 .ref-card small{color:#546579}
+.admin-50000 .ref-grid,.admin-50000 .grid{gap:12px}
+.admin-50000 button,.admin-50000 .button{border-radius:6px;min-height:40px;padding:10px 15px;font-weight:700;font-size:12px;line-height:1.4;margin:0;white-space:normal;max-width:100%;text-decoration:none}
+.admin-50000 button:hover:not(:disabled),.admin-50000 .button:hover{filter:brightness(.92)}
+.admin-50000 button.secondary,.admin-50000 .button.secondary{color:#002b59;background:#fff;border:1px solid #8da3b8}
+.admin-50000 button.danger,.admin-50000 button[data-stop="delete"],.admin-50000 button[data-work-cancel],.admin-50000 button[data-unpublish-service]{background:#b4232b;border-color:#b4232b;color:white}
+.admin-50000 button[data-stop="delete"]{background:#fff1f1;color:#b4232b;border-color:#e4b7ba}
+.admin-50000 .toolbar{gap:9px;margin:14px 0}
+.admin-50000 .toolbar>a:not(.button){display:inline-flex;align-items:center;background:#002b59;color:white;border-radius:6px;padding:10px 15px;font-size:12px;font-weight:700;text-decoration:none;min-height:40px}
+.admin-50000 label{font-size:12px;font-weight:700;margin:12px 0 5px}
+.admin-50000 input:not([type="checkbox"]):not([type="radio"]),.admin-50000 select,.admin-50000 textarea{border:1px solid #aebdcb;border-radius:6px;padding:10px 12px;min-height:40px;background:#fff;font-size:13px;color:#002b59}
+.admin-50000 input[type="checkbox"],.admin-50000 input[type="radio"]{accent-color:#002b59;flex:none}
+.admin-50000 input[readonly]{background:#eef3f8;font-weight:700}
+.admin-50000 details{border:1px solid #d6e0ea;background:white;border-radius:7px;padding:0;margin:8px 0;min-width:0}
+.admin-50000 details>summary{cursor:pointer;min-height:44px;padding:12px 14px;font-size:13px;font-weight:700;line-height:1.5;align-content:center}
+.admin-50000 details[open]>summary{border-bottom:1px solid #d6e0ea}
+.admin-50000 details>div,.admin-50000 details>p,.admin-50000 details>ul,.admin-50000 details>ol,.admin-50000 details>details,.admin-50000 details>section,.admin-50000 details>button{margin:12px}
+.admin-50000 details[data-treated="true"]>summary{background:#ffce3e!important;color:#002b59!important;font-weight:700;text-align:left;padding:12px 14px;min-height:48px;border-radius:6px}
+.admin-50000 #atelier-results>details>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:0 14px}
+.admin-50000 #atelier-results>details>summary::-webkit-details-marker{display:none}
+.admin-50000 #atelier-results>details>summary:before{content:"▸";flex:none}
+.admin-50000 #atelier-results>details[open]>summary:before{content:"▾"}
+.admin-50000 #atelier-results .trip-choice{display:flex;align-items:center;justify-content:flex-start!important;gap:10px;margin:0;min-height:46px;padding:8px 0;border:0;flex:1}
+.admin-50000 .panel,.admin-50000 .admin-identity,.admin-50000 .stop-editor{background:#fff;border:1px solid #d6e0ea;border-radius:8px;padding:16px;margin:10px 0;min-width:0}
+.admin-50000 .admin-identity,.admin-50000 .stop-editor{background:#f6f9fc}
+.admin-50000 .admin-identity h4,.admin-50000 .stop-editor h3{margin:0 0 12px;border-left:4px solid #ffce3e;padding-left:9px;font-size:14px}
+.admin-50000 .stop-row{gap:5px}
+.admin-50000 .stop-row input{min-width:0;width:100%;flex:1;padding:8px;min-height:36px}
+.admin-50000 .stop-row button{min-height:36px;padding:6px 8px;flex:none}
+.admin-50000 .admin-metrics,.admin-50000 .perim-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:0 0 18px}
+.admin-50000 .admin-metrics>div,.admin-50000 .perim-stats>div{border:1px solid #d6e0ea;border-top:4px solid #ffce3e;border-radius:7px;background:#f6f9fc;padding:14px}
+.admin-50000 .admin-metrics strong{display:block;font-size:25px;line-height:1.2}
+.admin-50000 .admin-metrics span{display:block;margin-top:5px;font-size:11px;font-weight:700}
+.admin-50000 .admin-trip-card{border:1px solid #b1c2d3;border-left:4px solid #002b59}
+.admin-50000 .admin-trip-card>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;list-style:none;padding:15px}
+.admin-50000 .admin-trip-card>summary::-webkit-details-marker{display:none}
+.admin-50000 .admin-trip-card>summary>span:first-child:before{content:"▸ ";color:#002b59}
+.admin-50000 .admin-trip-card[open]>summary>span:first-child:before{content:"▾ "}
+.admin-50000 .admin-status{font-size:11px;font-weight:700;border-radius:4px;padding:4px 8px}
+.admin-50000 .is-pending{background:#ffce3e;color:#002b59}
+.admin-50000 .is-valid{background:#e2f2e7;color:#17643e}
+.admin-50000 .admin-sources{background:#fff9e6}
+.admin-50000 .admin-sources li{font-size:13px;line-height:1.6}
+.admin-50000 .admin-actions{padding:10px;border:1px solid #d6e0ea;background:#f6f9fc;border-radius:7px}
+.admin-50000 .scroll,.admin-50000 .ref-table{border:1px solid #d6e0ea;border-radius:7px}
+.admin-50000 table{font-size:12px}
+.admin-50000 th{background:#002b59;color:#ffce3e}
+.admin-50000 td{padding:8px;overflow-wrap:anywhere}
+.admin-50000 .ref-footer{background:white;border:1px solid #d6e0ea;border-radius:8px;padding:12px;margin:22px 0}
+.admin-50000 .ref-footer p{font-size:11px}
+.admin-50000 [hidden]{display:none!important}
+@media(max-width:720px){.admin-50000 main{width:calc(100% - 20px);margin:10px auto!important}.admin-50000 main>header{padding:16px}.admin-50000 .stop-columns{grid-template-columns:1fr}.admin-50000 .ref-modes a{flex:1 1 130px}.admin-50000 .admin-actions button{flex:1 1 160px}.admin-50000 details>div{margin:8px}.admin-50000 .admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{body.admin-50000{background:white}.admin-50000 main{width:100%;margin:0!important}.admin-50000 section{box-shadow:none}.admin-50000 .admin-actions{display:none}}

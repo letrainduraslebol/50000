@@ -82,6 +82,12 @@ try{
  const inv=rp.locator("#validation-list > details");assert.equal(await inv.count(),1);assert.match(await inv.first().locator(":scope > summary").innerText(),/A ↔ C/);
  assert.equal(await rp.locator("#validation-treated-list > details").count(),2);assert.equal(await rp.locator("#validation-list [data-construction-validation]").count(),1);
  await rp.reload();await rp.locator("#validation-list > details").first().waitFor();assert.equal(await rp.locator("#validation-list > details").count(),1);
+ await rp.locator("#validation-list > details > summary").click();await rp.locator("[data-inventory-edit]").click();assert.match(rp.url(),/00981-00093-/);assert.equal(await rp.locator("#model-terminus").inputValue(),"C");
+ await rp.locator('nav [data-atelier-nav="00094"]').click();await rp.locator("#validation-list > details > summary").click();await rp.locator("[data-cancel-fusion]").click();await rp.waitForFunction(()=>document.querySelector("#validation-status")?.textContent.includes("Fusion annulée"));
+ assert.equal(await rp.locator("#validation-list > details").count(),2);assert.equal(await rp.locator("#validation-cancelled-list > details").count(),1);
+ await rp.reload();await rp.locator("#validation-list > details").first().waitFor();assert.equal(await rp.locator("#validation-list > details").count(),2);
+ const afterCancel=await rp.evaluate(()=>JSON.parse(localStorage.getItem("mock-firestore")).travail50000);assert.equal(Object.values(afterCancel).filter(x=>x.type==="desserte"&&x.fusionCancelled).length,1);assert.equal(afterCancel["desserte-src1"].revision,1);
+ assert.equal(await rp.locator("body").evaluate(e=>e.classList.contains("admin-50000")),true);
  await replay.context.close();assert.deepEqual(errors,[]);console.log("Parcours testé sans écriture sur Firebase réel.");
 
 }finally{await browser.close();await new Promise(r=>server.close(r));}

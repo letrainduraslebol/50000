@@ -37,7 +37,7 @@ export function coversTrip(t,s){if(!t.first?.length||!t.second?.length||!s.first
 export function replacedTrips(trips,p){
  const byId=new Map(trips.map(t=>[t.id,t])),edges=new Map();
  for(const t of trips){
-  if(!t.atelier||t.perimeterCode!==p)continue;
+  if(!t.atelier||t.fusionCancelled||t.perimeterCode!==p)continue;
   const ids=[...new Set((Array.isArray(t.replaces)?t.replaces:t.sources||[]).filter(id=>typeof id==="string"&&id!==t.id&&byId.has(id)))];
   const explicit=Array.isArray(t.replaces);
   if(!explicit&&ids.length<2)continue;
@@ -48,3 +48,5 @@ export function replacedTrips(trips,p){
  const hidden=new Map();for(const [id,ids] of edges)for(const source of ids)if(!reaches(source,id)){if(!hidden.has(source))hidden.set(source,[]);hidden.get(source).push(id);}
  return hidden;
 }
+
+export function isFusion(t){return !!t&&!t.fusionCancelled&&(Array.isArray(t.replaces)?t.replaces.length>0:new Set(t.sources||[]).size>1);}
