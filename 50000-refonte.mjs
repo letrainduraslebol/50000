@@ -18,7 +18,7 @@ function list(ids){return grid(ids.map(k=>card("/"+k,plan[k].title,k)))}
 
 const workPhases={"00981":"CONSTRUCTION","00982":"CODIFICATION","00983":"CLASSEMENT","00984":"PUBLICATION"};
 const workSteps={"00091":"RECHERCHE ET SÉLECTION","00092":"FUSION ET SCISSION","00093":"RÉAMÉNAGEMENT","00094":"INVENTAIRE ET VALIDATION"};
-const stepChoice=Object.hasOwn(workSteps,location.search.slice(1))&&p==="00981"&&!perim(current)?location.search.slice(1):"";
+const stepChoice=p==="00981"&&!perim(current)?(page.stage||(Object.hasOwn(workSteps,location.search.slice(1))?location.search.slice(1):"")):"";
 const stageUrl=(e,step="")=>step&&perim(e)?url("00981-"+step,e):url(p,e)+(step?"?"+step:"");
 function adminHeader(step=page.stage||stepChoice){
  const header=document.querySelector("main>header"),h=header?.querySelector("h1");if(!h)return;
@@ -29,7 +29,7 @@ function adminHeader(step=page.stage||stepChoice){
  const nav=document.createElement("nav");nav.className="context-navigation";nav.setAttribute("aria-label","Navigation territoriale et étapes");
  const make=(href,label,kind="")=>'<a class="context-link '+kind+'" href="'+esc(href)+'">'+esc(label)+'</a>';
  const home=make("/"+p,"ACCUEIL "+p);
- const stepHome=step?make("/00981?"+step,"ACCUEIL "+step,"context-accent"):"";
+ const stepHome=step?make(step==="00091"?"/00981-00091":"/00981?"+step,"ACCUEIL "+step,"context-accent"):"";
  const ancestors=(current?.parents||[]).map(k=>by.get(k)).filter(Boolean);
  const group=ancestors.find(e=>e.cls==="regroupement");
  const sector=perim(current)?by.get(current.sector):ancestors.findLast(e=>["gestionnaire","coordinateur"].includes(e.cls));
