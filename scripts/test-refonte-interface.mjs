@@ -78,6 +78,10 @@ try{
  await rp.reload();await rp.locator("#atelier-count").waitFor();assert.equal(await rp.locator('[data-atelier-pick="desserte-src1"]').count(),0);
  await rp.locator("#atelier-show-treated").check();await rp.locator('[data-atelier-pick="desserte-src1"]').waitFor();assert.equal(await rp.locator('[data-atelier-pick="desserte-src2"]').count(),1);
  const preserved=await rp.evaluate(()=>JSON.parse(localStorage.getItem("mock-firestore")).travail50000);assert.equal(preserved["desserte-src1"].revision,1);assert.equal(preserved["desserte-src2"].revision,1);assert.equal(Object.values(preserved).filter(x=>x.type==="desserte").length,3);
+ await rp.locator('nav [data-atelier-nav="00094"]').click();
+ const inv=rp.locator("#validation-list > details");assert.equal(await inv.count(),1);assert.match(await inv.first().locator(":scope > summary").innerText(),/A ↔ C/);
+ assert.equal(await rp.locator("#validation-treated-list > details").count(),2);assert.equal(await rp.locator("#validation-list [data-construction-validation]").count(),1);
+ await rp.reload();await rp.locator("#validation-list > details").first().waitFor();assert.equal(await rp.locator("#validation-list > details").count(),1);
  await replay.context.close();assert.deepEqual(errors,[]);console.log("Parcours testé sans écriture sur Firebase réel.");
 
 }finally{await browser.close();await new Promise(r=>server.close(r));}
