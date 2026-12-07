@@ -72,3 +72,25 @@ body.admin-50000{--bleu:#002b59;--jaune:#ffce3e;--rouge:#b4232b;--surface:#fff;-
 .admin-50000 [hidden]{display:none!important}
 @media(max-width:720px){.admin-50000 main{width:calc(100% - 20px);margin:10px auto!important}.admin-50000 main>header{padding:16px}.admin-50000 .stop-columns{grid-template-columns:1fr}.admin-50000 .ref-modes a{flex:1 1 130px}.admin-50000 .admin-actions button{flex:1 1 160px}.admin-50000 details>div{margin:8px}.admin-50000 .admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{body.admin-50000{background:white}.admin-50000 main{width:100%;margin:0!important}.admin-50000 section{box-shadow:none}.admin-50000 .admin-actions{display:none}}
+
+/* Navigation de gestion — bleu #002B59 et jaune #FFCE3E. */
+.admin-50000 main>header .context-perimeter{display:inline-flex;align-items:center;margin:10px 0 0;padding:7px 12px;border-radius:999px;background:var(--jaune);color:var(--bleu);font-size:clamp(11px,1.4vw,14px);line-height:1.45;font-weight:700;max-width:100%;overflow-wrap:anywhere}
+.admin-50000 main>header .context-navigation{display:grid;gap:8px;margin:18px 0 0!important;padding-top:14px;border-top:1px solid #ffffff4d}
+.admin-50000 .context-path,.admin-50000 .context-neighbors,.admin-50000 .context-step-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.admin-50000 main>header .context-link{display:inline-flex;align-items:center;min-height:36px;padding:8px 11px;border:1px solid #ffffff65;border-radius:6px;color:white;font-size:12px;line-height:1.4;font-weight:700;text-decoration:none;transition:background .15s,color .15s,border-color .15s;max-width:100%;overflow-wrap:anywhere}
+.admin-50000 main>header .context-accent,.admin-50000 main>header .context-link:hover,.admin-50000 main>header .context-link:focus-visible{background:var(--jaune);color:var(--bleu);border-color:var(--jaune)}
+.admin-50000 .context-neighbors{justify-content:space-between}
+.admin-50000 .context-disabled{font-size:11px;color:#d6e0ea;padding:8px}
+.admin-50000 .admin-menu-groups{display:grid;gap:16px;margin:18px 0}
+.admin-50000 .admin-menu-group{padding:0;overflow:hidden;margin:0}
+.admin-50000 .admin-menu-group>h2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--bleu);color:white;margin:0;padding:12px 16px;border:0;border-bottom:4px solid var(--jaune);font-size:15px}
+.admin-50000 .admin-menu-group>h2 span{background:var(--jaune);color:var(--bleu);padding:5px 9px;border-radius:4px;font-size:13px;font-weight:800}
+.admin-50000 .admin-menu-group>.ref-grid{padding:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.admin-50000 .admin-menu-group .ref-card,.admin-50000 .territory-picker .ref-card{position:relative;min-height:94px;border:1px solid var(--bleu);border-left:5px solid var(--bleu);padding:14px 36px 14px 14px;gap:9px;justify-content:center;transition:background .15s,box-shadow .15s,transform .15s}
+.admin-50000 .admin-menu-group .ref-card small,.admin-50000 .territory-picker .ref-card small{align-self:flex-start;border-radius:4px;background:var(--jaune);color:var(--bleu);padding:4px 8px;font-size:12px}
+.admin-50000 .admin-menu-group .ref-card strong,.admin-50000 .territory-picker .ref-card strong{font-size:15px;line-height:1.35;color:var(--bleu)}
+.admin-50000 .admin-menu-group .ref-card:after,.admin-50000 .territory-picker .ref-card:after{content:"→";position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--bleu);font-weight:700;font-size:18px}
+.admin-50000 .admin-menu-group .ref-card:hover,.admin-50000 .territory-picker .ref-card:hover,.admin-50000 .admin-menu-group .ref-card:focus-visible,.admin-50000 .territory-picker .ref-card:focus-visible{background:var(--jaune);border-color:var(--bleu);box-shadow:0 4px 12px #002b5920;transform:translateY(-2px)}
+.admin-50000 .territory-picker select{width:min(100%,680px)}
+@media(max-width:720px){.admin-50000 .context-neighbors{align-items:stretch}.admin-50000 .context-neighbors .context-link{flex:1 1 100%}.admin-50000 main>header .context-link{font-size:11px}.admin-50000 .admin-menu-group>.ref-grid{padding:10px}}
+@media(prefers-reduced-motion:reduce){.admin-50000 .admin-menu-group .ref-card,.admin-50000 .territory-picker .ref-card,.admin-50000 .context-link{transition:none}}
