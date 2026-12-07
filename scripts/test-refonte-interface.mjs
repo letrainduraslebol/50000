@@ -72,7 +72,9 @@ try{
  await rp.reload();await rp.locator('[data-atelier-pick="desserte-src1"]').check();await rp.locator('[data-atelier-pick="desserte-src2"]').check();
  await rp.locator('nav [data-atelier-nav="00092"]').click();await rp.locator("#merge-trip").click();await rp.locator("#model-terminus").fill("C");await rp.locator("#model-save").click();await rp.waitForFunction(()=>document.querySelector("#model-status")?.textContent.includes("Enregistré"));
  await rp.locator('nav [data-atelier-nav="00091"]').click();
- assert.equal(await rp.locator('[data-atelier-pick="desserte-src1"]').count(),0);assert.equal(await rp.locator('[data-atelier-pick="desserte-src2"]').count(),0);assert.equal(await rp.locator("#atelier-results input:checked").count(),0);
+ assert.equal(await rp.locator('[data-atelier-pick="desserte-src1"]').count(),1);assert.equal(await rp.locator('[data-atelier-pick="desserte-src2"]').count(),1);assert.equal(await rp.locator("#atelier-results input:checked").count(),0);
+ const colored=rp.locator('#atelier-results details[data-treated="true"] > summary');assert.equal(await colored.count(),2);assert.equal(await colored.first().evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(255, 206, 62)");assert.equal(await colored.first().evaluate(e=>getComputedStyle(e).color),"rgb(0, 43, 89)");
+ await rp.locator("#atelier-show-treated").uncheck();assert.equal(await rp.locator('[data-atelier-pick="desserte-src1"]').count(),0);
  await rp.reload();await rp.locator("#atelier-count").waitFor();assert.equal(await rp.locator('[data-atelier-pick="desserte-src1"]').count(),0);
  await rp.locator("#atelier-show-treated").check();await rp.locator('[data-atelier-pick="desserte-src1"]').waitFor();assert.equal(await rp.locator('[data-atelier-pick="desserte-src2"]').count(),1);
  const preserved=await rp.evaluate(()=>JSON.parse(localStorage.getItem("mock-firestore")).travail50000);assert.equal(preserved["desserte-src1"].revision,1);assert.equal(preserved["desserte-src2"].revision,1);assert.equal(Object.values(preserved).filter(x=>x.type==="desserte").length,3);
