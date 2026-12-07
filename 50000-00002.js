@@ -366,18 +366,21 @@ function atelierHref(p,step=""){const base=v2Path(getCode(p),"00981");return ste
 function atelierStage(p){const path=location.pathname.replace(/\.html$/,"").replace(/\/$/,"");return atelierSteps.find(([step])=>atelierHref(p,step)===path)?.[0]||"";}
 function atelierMenu(p){return '<nav class="ref-modes" aria-label="Étapes de construction"><a data-atelier-nav="" href="'+esc(atelierHref(p))+'">SOMMAIRE</a>'+atelierSteps.map(([step,name])=>'<a data-atelier-nav="'+step+'" href="'+esc(atelierHref(p,step))+'">'+name+'</a>').join("")+'</nav>';}
 
-async function resetLyonConstruction(p){
+async function resetLyonConstruction(p,expectedIds,progress){
  guard();if(p!=="51100"||workMode!=="cloud")throw Error("La remise à zéro nécessite la connexion Firebase du périmètre de Lyon.");
- const g=generation,rows=await docs("travail50000"),pubs=await docs("publication50000");assertSession(g);
+ const g=generation;
+ progress("Lecture des constructions dans Firebase…");const rows=await docs("travail50000");
+ progress("Contrôle des publications dans Firebase…");const pubs=await docs("publication50000");assertSession(g);
  const targets=rows.filter(r=>r.type==="desserte"&&r.atelier&&r.perimeterCode===p&&!r.fusionCancelled);
  if(!targets.length)return 0;
+ if(JSON.stringify(targets.map(r=>r.id+":"+r.revision).sort())!==JSON.stringify(expectedIds))throw Error("La liste des constructions a changé. Actualisez la page avant de confirmer.");
  const ids=new Set(targets.map(r=>r.id));
  const refers=v=>typeof v==="string"?ids.has(v):Array.isArray(v)?v.some(refers):!!v&&typeof v==="object"&&Object.values(v).some(refers);
  const blockers=rows.filter(r=>!ids.has(r.id)&&((r.type==="desserte"&&!r.fusionCancelled&&refers(r))||(r.type==="registre"&&r.recordKind!=="validation-trajet"&&refers(r))));
  if(blockers.length||pubs.some(r=>r.perimeterCode===p||refers(r)))throw Error("Une autre construction, codification ou publication dépend de ces blocs. Remise à zéro suspendue : "+blockers.map(r=>r.title||r.id).join(" ; "));
  if([...localWork().values()].some(r=>r.type==="desserte"&&!r.fusionCancelled&&(r.perimeterCode===p||refers(r))||r.type==="registre"&&refers(r)))throw Error("Des constructions locales ou codifications locales sont concernées. Remise à zéro suspendue ; aucune donnée locale modifiée.");
  if(targets.length>200)throw Error("Trop de blocs pour une remise à zéro en une transaction.");
- if(!confirm("Remettre à zéro la construction de Lyon ? "+targets.length+" blocs construits seront archivés ensemble, y compris les blocs remplacés. Les blocs sources, affectations, modifications de blocs sources, ordre, référentiel et données locales restent inchangés. Le brouillon et la sélection de cet onglet seront réinitialisés. Ne travaillez pas simultanément dans un autre onglet ou appareil."))return null;
+ progress("Vérification des révisions et archivage dans Firebase…");
  const checks=rows.filter(r=>r.type!=="historique"),events=targets.map(()=> "historique-"+crypto.randomUUID());
  await F.runTransaction(db,async tx=>{
   assertSession(g);const currentRows=new Map();
@@ -394,17 +397,25 @@ function atelierPanel(p){
  const sessionKey="50000-atelier-session-"+ADMIN_UID+"-"+p;
  if(p==="51100"){
   const screen=area.querySelector('[data-atelier-screen="00091"]');
-  screen.querySelector("h2").insertAdjacentHTML("afterend",'<div class="toolbar"><button type="button" class="danger" id="atelier-reset-lyon">ANNULER TOUTES LES CONSTRUCTIONS DE LYON</button></div><p id="atelier-reset-status" role="status"></p>');
+  screen.querySelector("h2").insertAdjacentHTML("afterend",'<div class="toolbar"><button type="button" class="danger" id="atelier-reset-lyon">ANNULER TOUTES LES CONSTRUCTIONS DE LYON</button></div><div id="atelier-reset-confirmation" class="panel" hidden><p id="atelier-reset-summary"></p><p>Les blocs sources, leurs modifications, affectations, ordre, référentiel et données locales restent inchangés. La sélection et le brouillon de cet onglet seront réinitialisés. Ne travaillez pas simultanément dans un autre onglet ou appareil.</p><div class="toolbar"><button type="button" class="danger" id="atelier-reset-confirm">CONFIRMER L’ANNULATION DE TOUTES LES CONSTRUCTIONS</button><button type="button" class="secondary" id="atelier-reset-back">RENONCER</button></div></div><p id="atelier-reset-status" role="status" aria-live="polite"></p>');
   const btn=$("atelier-reset-lyon"),resultKey=sessionKey+"-reset-result";
   try{const result=sessionStorage.getItem(resultKey);if(result){status("atelier-reset-status",result,true);sessionStorage.removeItem(resultKey);}}catch{}
-  btn.onclick=async()=>{if(workBusy)return;workBusy=true;btn.disabled=true;try{
-   const n=await resetLyonConstruction(p);
-   if(n===null)return;
-   if(!n){status("atelier-reset-status","Aucun bloc construit à annuler.",true);return;}
+  const panel=$("atelier-reset-confirmation"),yes=$("atelier-reset-confirm"),back=$("atelier-reset-back");let expectedIds=[],phase="";
+  const progress=t=>{phase=t;const out=$("atelier-reset-status");out.className="notice";out.textContent=t;};
+  btn.onclick=()=>{if(workBusy)return;const targets=allModels(p).filter(t=>t.atelier);expectedIds=targets.map(t=>t.id+":"+t.revision).sort();
+   if(!targets.length){status("atelier-reset-status","Aucun bloc construit à annuler.",true);return;}
+   $("atelier-reset-summary").textContent=targets.length+" blocs construits de Lyon seront archivés ensemble, y compris les blocs remplacés. Aucune source ne sera supprimée.";
+   panel.hidden=false;btn.disabled=true;status("atelier-reset-status","Aucune modification effectuée. Confirmez ou renoncez.");
+  };
+  back.onclick=()=>{panel.hidden=true;btn.disabled=false;status("atelier-reset-status","Opération abandonnée. Aucune modification effectuée.",true);};
+  yes.onclick=async()=>{if(workBusy)return;workBusy=true;yes.disabled=true;back.disabled=true;try{
+   const n=await resetLyonConstruction(p,expectedIds,progress);
+   if(!n){panel.hidden=true;btn.disabled=false;status("atelier-reset-status","Aucun bloc construit à annuler. Actualisez la page.",true);return;}
    const msg=n+" blocs construits archivés. Reprenez la recherche et sélection des blocs sources.";
    area.remove();try{sessionStorage.removeItem(sessionKey);sessionStorage.setItem(resultKey,msg);}catch{}
    location.href=atelierHref(p,"00091");
-  }catch(e){status("atelier-reset-status",message(e));}finally{workBusy=false;btn.disabled=false;}};
+  }catch(e){const out=$("atelier-reset-status");out.className="error";out.textContent="Remise à zéro non confirmée — "+phase+" "+String(e?.message||e)+" ("+(e?.code||"contrôle")+")";panel.hidden=true;btn.disabled=false;}finally{workBusy=false;yes.disabled=false;back.disabled=false;}};
+
  }
  let saved={};try{saved=JSON.parse(sessionStorage.getItem(sessionKey)||"{}");}catch{}
  const persist=()=>{try{const draft=active&&$("model-origin")?currentModel():active;sessionStorage.setItem(sessionKey,JSON.stringify({selected:[...selected.keys()],draft,note:$("model-status")?.textContent||"",query:$("atelier-search").value,scope:$("atelier-scope").value,showTreatedV2:$("atelier-show-treated").checked,splitPieces,splitSource}));}catch{}};
