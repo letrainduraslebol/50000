@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check 50000-refonte.mjs && node --check 50000-00002.js && node --check 50000-codification-v2.mjs
+      - run: node --check 50000-refonte.mjs && node --check 50000-00002.js && node --check 50000-codification-v2.mjs && node --check 50000-90050.mjs
       - run: node scripts/test-refonte.mjs
       - run: node --check 50000-mode-operatoire.mjs
       - run: npm install --no-save playwright
