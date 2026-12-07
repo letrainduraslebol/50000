@@ -116,3 +116,12 @@ body.admin-50000{--bleu:#002b59;--jaune:#ffce3e;--rouge:#b4232b;--surface:#fff;-
 .admin-50000 .coding-matrix button[aria-pressed=true],.admin-50000 .coding-matrix button:not(:disabled):hover,.admin-50000 .coding-trip button[aria-pressed=true]{background:var(--jaune);color:var(--bleu);outline:2px solid var(--bleu);outline-offset:-2px}
 .admin-50000 .coding-matrix button:disabled{opacity:.65;cursor:not-allowed}
 .admin-50000 .coding-matrix .code-na{color:#8da3b8;background:#edf2f7;border-radius:4px}
+
+.admin-50000 .coding-sf-group{background:#ffce3e;color:#002b59;border-radius:8px;padding:14px;margin:12px 0}
+.admin-50000 .coding-sf-group .toolbar{margin:8px 0 0}
+.admin-50000 .coding-level-list{display:grid;gap:8px;margin:12px 0}
+.admin-50000 .coding-level-row{display:grid;grid-template-columns:125px minmax(0,1fr);align-items:center;gap:10px;padding:9px;background:#f2f6fa;border:1px solid #d6e0ea;border-radius:6px}
+.admin-50000 .coding-level-row>strong{background:var(--bleu);color:var(--jaune);border-radius:5px;padding:12px 9px;font-size:12px}
+.admin-50000 .coding-level-row select{width:100%;margin:0}
+.admin-50000 .coding-orders{font-size:11px;font-weight:600;margin:4px 0 0;color:var(--bleu)}
+@media(max-width:720px){.admin-50000 .coding-level-row{grid-template-columns:1fr}}
