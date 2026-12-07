@@ -1,0 +1,28 @@
+
+#app.nomenclature-doc{font-family:Poppins,Arial,sans-serif;color:#002B59;background:#fff;padding:0;max-width:none}
+.nomenclature-doc .doc-search{margin:0 0 16px}
+.nomenclature-doc .doc-search label{display:block;font-weight:700;color:#002B59;margin-bottom:5px}
+.nomenclature-doc .doc-search input{box-sizing:border-box;width:100%;max-width:560px;border:1.5px solid #002B59;border-radius:0;background:#fff;color:#002B59;font:inherit;padding:9px}
+.nomenclature-doc #ref-count{font-size:13px;margin:6px 0 0}
+.nomenclature-doc #ref-services{overflow-x:auto}
+.nomenclature-doc .doc-region{margin:0 0 24px;min-width:660px;border:0;background:transparent;padding:0}
+.nomenclature-doc .doc-table{width:100%;table-layout:fixed;border-collapse:collapse;border:2px solid #002B59;margin:0 0 10px;color:#002B59;font-size:13.333px;line-height:1.25;background:#fff}
+.nomenclature-doc .doc-short{width:9.21%}
+.nomenclature-doc .doc-name{width:63.16%}
+.nomenclature-doc .doc-table th,.nomenclature-doc .doc-table td{height:28px;box-sizing:border-box;padding:4px 6px;border:0;vertical-align:middle;text-align:center;white-space:normal;color:inherit;background:transparent}
+.nomenclature-doc .doc-table th:last-child,.nomenclature-doc .doc-table td:last-child{text-align:left}
+.nomenclature-doc .doc-table thead{background:#FFCD3C;color:#002B59;font-weight:700}
+.nomenclature-doc .doc-table tr.row-rm,.nomenclature-doc .doc-table tr.row-sg{background:#002B59;color:#FFCD3C;font-weight:700}
+.nomenclature-doc .doc-table tr.row-sc{background:#002B59;color:#fff;font-weight:700}
+.nomenclature-doc .doc-table tr.row-pg,.nomenclature-doc .doc-table tr.row-pc{background:#fff;color:#002B59;font-weight:700}
+.nomenclature-doc .doc-table tr.row-pl{background:#fff;color:#002B59;font-weight:400}
+.nomenclature-doc .doc-table tr.row-pl td:nth-child(4){font-weight:700}
+.nomenclature-doc .doc-table a{color:inherit;font-weight:inherit;text-decoration:none}
+.nomenclature-doc .doc-table a:hover,.nomenclature-doc .doc-table a:focus-visible{text-decoration:underline}
+.nomenclature-doc [hidden]{display:none!important}
+
+.nomenclature-doc .doc-table tr.row-service-root{background:#002B59;color:#FFCD3C;font-weight:700}
+.nomenclature-doc .doc-table tr.row-service-head{background:#fff;color:#002B59;font-weight:700}
+.nomenclature-doc .doc-table tr.row-service-stop{background:#fff;color:#002B59;font-weight:400}
+.nomenclature-doc .doc-pub-status{margin:0 0 12px;color:#002B59}
+.nomenclature-doc .doc-export{font-family:Poppins,Arial,sans-serif}
