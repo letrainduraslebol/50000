@@ -1,12 +1,17 @@
 export const E=(function engine(){
  const raw=v=>String(v??"").trim().normalize("NFC");
  const norm=v=>raw(v).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[’‘]/g,"'").replace(/[‐‑‒–—−]/g,"-").replace(/\s+/g," ").replace(/^ROMANECHE-THORINS-MAISON-BLANCHE$/,"ROMANECHE-THORINS");
+ const amberieu=v=>/^(?:AMBERIEU|AMBERIEU-EN-BUGEY(?: \(AMBERIEU\))?)$/.test(norm(v));
+ const stopName=v=>amberieu(v)?"AMBÉRIEU-EN-BUGEY":raw(v).toUpperCase();
+ const stopSequence=seq=>seq.reduce((out,v)=>{const s=stopName(v);if(s==="AMBÉRIEU-EN-BUGEY"&&out.at(-1)===s)return out;out.push(s);return out;},[]);
+ const stopTitle=v=>raw(v).toUpperCase().replace(/AMB[ÉE]RIEU(?:-EN-BUGEY(?: \(AMB[ÉE]RIEU\))?)?(?![\p{L}-])/gu,"AMBÉRIEU-EN-BUGEY");
+ function stopReference(entries){const hasAmberieu=entries.some(x=>amberieu(x.name));if(hasAmberieu&&!entries.some(x=>amberieu(x.name)&&x.call==="AMBBU"))throw Error("AMBÉRIEU-EN-BUGEY doit conserver l’APPEL AMBBU.");return entries.filter(x=>!amberieu(x.name)||x.call==="AMBBU").map(x=>({...x,name:stopName(x.name)}));}
  const route=v=>raw(v).toLowerCase();
  const routeBase=v=>route(v).replace(/^snc:(?=fr:line::)/,"");
- const pair=(a,b)=>JSON.stringify([norm(a),norm(b)].sort());
- const seqKey=s=>JSON.stringify(s.map(norm));
+ const pair=(a,b)=>JSON.stringify([norm(stopName(a)),norm(stopName(b))].sort());
+ const seqKey=s=>JSON.stringify(stopSequence(s).map(norm));
  const sig=v=>JSON.stringify([route(v.routeId),norm(v.routeName),v.stops.map(norm)]);
- const displayStop=s=>norm(s)==="ROMANECHE-THORINS"?"ROMANÈCHE-THORINS":raw(s);
+ const displayStop=s=>norm(s)==="ROMANECHE-THORINS"?"ROMANÈCHE-THORINS":stopName(s);
  function csv(text,delim){
   text=text.replace(/^\uFEFF/,"");const rows=[];let row=[],cell="",quoted=false,closed=false;
   for(let i=0;i<text.length;i++){
@@ -25,7 +30,7 @@ export const E=(function engine(){
   for(const delim of [";",",","\t"]){
    let rows;try{rows=csv(text,delim);}catch{continue;}if(!rows.length)continue;
    if(type==="stops"){if(norm(rows[0][0])==="ARRET"&&norm(rows[0][1])==="CODE"){const entries=[],codes=new Set();for(let i=1;i<rows.length;i++){const name=raw(rows[i][0]),call=raw(rows[i][1]).toUpperCase();if(!name||!/^[A-Z]{5}$/.test(call)||codes.has(call)||rows[i].slice(2).some(x=>raw(x)))throw Error("Référentiel : ligne "+(i+1)+" invalide ou appel en double.");codes.add(call);entries.push({name,call});}return entries;}}
-   else for(const offset of [0,12]){if(!headers.every((h,i)=>norm(rows[0][i+offset])===h))continue;const unique=new Map(),errors=[];let blank=0,sourceRows=0;for(let i=1;i<rows.length;i++){const a=rows[i].slice(offset,offset+52).map(raw);if(!a[0]){blank++;continue;}sourceRows++;const [routeId,routeName,origin,destination]=a, cells=a.slice(4),stops=cells.filter(Boolean);const gap=cells.slice(0,cells.findLastIndex(Boolean)+1).some(x=>!x);if(a.length<4||!routeName||!origin||!destination||stops.length<2||gap||norm(stops[0])!==norm(origin)||norm(stops[stops.length-1])!==norm(destination)){errors.push(i+1);continue;}const item={routeId,routeName,origin,destination,stops,signature:""};item.signature=sig(item);if(!unique.has(item.signature))unique.set(item.signature,item);}
+   else for(const offset of [0,12]){if(!headers.every((h,i)=>norm(rows[0][i+offset])===h))continue;const unique=new Map(),errors=[];let blank=0,sourceRows=0;for(let i=1;i<rows.length;i++){const a=rows[i].slice(offset,offset+52).map(raw);if(!a[0]){blank++;continue;}sourceRows++;const [routeId,routeName,origin,destination]=a, cells=a.slice(4),stops=cells.filter(Boolean);const gap=cells.slice(0,cells.findLastIndex(Boolean)+1).some(x=>!x);if(a.length<4||!routeName||!origin||!destination||stops.length<2||gap||norm(stops[0])!==norm(origin)||norm(stops[stops.length-1])!==norm(destination)){errors.push(i+1);continue;}const item={routeId,routeName,origin:stopName(origin),destination:stopName(destination),stops:stopSequence(stops),signature:""};item.signature=sig(item);if(!unique.has(item.signature))unique.set(item.signature,item);}
     return {variants:[...unique.values()],errors,blank,sourceRows,offset};
    }
   }
@@ -52,5 +57,5 @@ export const E=(function engine(){
   }
   return {groups:[...groups.values()],exact,already,routeChanges,newRoutes:[...newRoutes],absent:[...indexed.keys()].filter(k=>!seenPairs.has(k))};
  }
- return {raw,norm,route,routeBase,pair,sig,displayStop,parseFile,compare};
+ return {raw,norm,route,routeBase,pair,sig,displayStop,stopName,stopSequence,stopTitle,stopReference,parseFile,compare};
 })();

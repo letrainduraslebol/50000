@@ -5,10 +5,12 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {chromium} from "playwright";
 import {displayed,validateStops,move,orderBlocks} from "../50000-travail.mjs";
+import {E} from "../50000-00003.js";
 import {validateRegistry,publicationSnapshot,stopOrder} from "../50000-codification.mjs";
 const root=fileURLToPath(new URL("..",import.meta.url));
 const {blocks}=JSON.parse(await fs.readFile(path.join(root,"50000-00002.json"),"utf8"));
 const geo=JSON.parse((await fs.readFile(path.join(root,"50000-00001.js"),"utf8")).match(/window\.GEO50000\s*=\s*(\[[\s\S]*?\]);/)[1]);
+assert.equal(E.stopName("Ambérieu"),"AMBÉRIEU-EN-BUGEY");assert.deepEqual(E.stopSequence(["Ambérieu","AMBÉRIEU-EN-BUGEY (AMBÉRIEU)","Lyon"]),["AMBÉRIEU-EN-BUGEY","LYON"]);assert.deepEqual(E.stopReference([{name:"Ambérieu",call:"AMBRU"},{name:"Ambérieu-en-Bugey",call:"AMBBU"},{name:"Lyon",call:"LYONX"}]),[{name:"AMBÉRIEU-EN-BUGEY",call:"AMBBU"},{name:"LYON",call:"LYONX"}]);
 assert.equal(blocks.length,1099);assert.equal(new Set(blocks.map(b=>b.id)).size,1099);
 for(const b of blocks){const x=displayed(b);validateStops(x.first,x.second);}
 assert.equal(displayed(blocks[0]).title,"BEAUVAIS — GRANDVILLIERS — ABANCOURT");
