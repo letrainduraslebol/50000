@@ -57,20 +57,27 @@ body.admin-50000.atelier-v3 .a3{background:#fff;border:1px solid #d6e0ea;border-
 /* Correction des sens sans ressaisie des arrêts. */
 .a3-direction-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.a3-direction-actions button{flex:1 1 220px;min-height:40px}.a3 .a3-reverse{width:100%;margin:0 0 8px;min-height:38px}.a3 .a3-reverse:hover,.a3-direction-actions button:hover{background:#FFCD3C;color:#002B59}
 
-/* 00983 : un secteur par ligne, trois périmètres de dimensions constantes. */
-.a3 #a3-perim-search{width:min(100%,560px);margin:0 0 22px}
+/* 00983 : répertoire des périmètres, en lignes légères comme le 00554. */
+.a3 #a3-perim-search{width:min(100%,560px);margin:0 0 24px}
 .a3-sector-list{display:grid;gap:22px}
-.a3-sector-heading{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;line-height:1.45;margin:0 0 9px;padding:0 0 8px;border-bottom:1px solid #c9d5e0;color:#002B59}
-.a3-sector-code{font-size:12px;white-space:nowrap;background:#FFCD3C;color:#002B59;padding:5px 8px;border-radius:3px;font-variant-numeric:tabular-nums}
-.a3-sector .a3-perims{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.a3-sector .a3-perims a.a3-perim-card{display:grid;grid-template-rows:30px 60px;justify-content:stretch;min-height:0;height:92px;box-sizing:border-box;padding:0;margin:0;border:1px solid #002B59;border-radius:5px;overflow:hidden;text-align:center;background:#002B59;color:#FFCD3C;text-decoration:none}
-.a3-perim-code{display:flex;align-items:center;justify-content:center;white-space:nowrap;background:#FFCD3C;color:#002B59;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.025em;line-height:1;padding:0 5px}
-.a3-perim-city{display:flex;justify-content:center;align-items:center;min-width:0;color:#FFCD3C;font-size:clamp(12px,1.3vw,16px);font-weight:700;line-height:1.3;padding:6px 10px;overflow-wrap:anywhere}
-.a3-sector .a3-perims a.a3-perim-card:hover,.a3-sector .a3-perims a.a3-perim-card:focus-visible{outline:2px solid #002B59;outline-offset:3px}
-.a3-sector .a3-perims a.a3-perim-card:hover .a3-perim-city{color:white}
-@media(max-width:620px){.a3-sector .a3-perims{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:380px){.a3-sector .a3-perims{grid-template-columns:minmax(0,1fr)}}
-
+.a3-sector[hidden],.a3-sector .a3-perims a[hidden]{display:none!important}
+.a3-sector-heading{display:grid;grid-template-columns:145px minmax(0,1fr);align-items:center;gap:12px;font-size:13px;font-weight:700;line-height:1.45;margin:0;padding:9px 12px;border:0;border-bottom:1px solid #dce4ec;border-left:3px solid #002B59;background:#f3f6f9;color:#002B59}
+.a3-sector-code{font-size:12px;white-space:nowrap;color:#002B59;font-weight:600;font-variant-numeric:tabular-nums}
+.a3-sector .a3-perims{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.a3-sector .a3-perims a.a3-perim-card{display:grid;grid-template-columns:190px minmax(0,1fr) 18px;align-items:center;gap:12px;min-height:42px;height:auto;box-sizing:border-box;padding:8px 12px;margin:0;border:0;border-bottom:1px solid #dce4ec;border-left:3px solid transparent;border-radius:0;text-align:left;background:#fff;color:#002B59;text-decoration:none}
+.a3-perim-code{font-size:12px;font-weight:500;line-height:1.4;color:#52677b;font-variant-numeric:tabular-nums;white-space:nowrap}
+.a3-perim-city{min-width:0;color:#002B59;font-size:14px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.a3-sector .a3-perims a.a3-perim-card::after{content:"";width:7px;height:7px;border-top:1.5px solid #002B59;border-right:1.5px solid #002B59;transform:rotate(45deg);justify-self:center}
+.a3-sector .a3-perims a.a3-perim-card:hover,.a3-sector .a3-perims a.a3-perim-card:focus-visible{background:#fff9e7;border-left-color:#FFCD3C}
+.a3-sector .a3-perims a.a3-perim-card:focus-visible{outline:2px solid #002B59;outline-offset:-2px}
+.a3-sector .a3-perims a.a3-perim-card:hover .a3-perim-city{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){
+ .a3-sector-heading{grid-template-columns:minmax(0,1fr);gap:3px;padding:8px 10px}
+ .a3-sector .a3-perims a.a3-perim-card{grid-template-columns:minmax(0,1fr) 18px;gap:3px 8px;padding:8px 10px}
+ .a3-perim-code,.a3-perim-city{grid-column:1}
+ .a3-perim-card::after{grid-column:2;grid-row:1 / 3}
+}
+ 
 .a3-fusion-return{border:1px solid #c9d5e0;border-radius:5px;padding:12px;margin:12px 0 16px}.a3-fusion-return .a3-actions{margin-bottom:0}.a3-fusion-return p{font-size:12px;margin:8px 0 0}.a3-fusion-return label{flex:1 1 270px;margin:0}.a3-fusion-return button{min-height:40px}
 
 /* Orientation de la désignation et du trajet complet. */
