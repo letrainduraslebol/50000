@@ -64,6 +64,15 @@ try{
  const imported=data.records.find(r=>r.recordKind==="atelier3-bloc");assert.equal(imported.block.stage,3);assert.equal(imported.block.perimeterCode,"54135");assert.deepEqual(imported.block.trip.second,["B","A"]);
  await page.goto(origin+"/00983"+perim);await page.locator("#a3-block-select").selectOption(imported.blockId);
  assert.equal(await page.locator('[data-direction="first"] input').count(),2);assert.equal(await page.locator('[data-direction="second"] input').count(),2);
+ const directionValues=k=>page.locator('[data-direction="'+k+'"] .a3-stop input').evaluateAll(nodes=>nodes.map(n=>n.value));
+ const titlesBefore=await page.locator("#a3-title").innerText(),originBefore=await page.locator("#a3-origin").inputValue(),termBefore=await page.locator("#a3-terminus").inputValue();
+ await page.locator('[data-direction="first"] [data-stop-action="reverse"]').click();assert.deepEqual(await directionValues("first"),["B","A"]);assert.deepEqual(await directionValues("second"),["B","A"]);
+ await page.locator('[data-direction="first"] [data-stop-action="reverse"]').click();
+ await page.locator('[data-stop-action="swap"]').click();assert.deepEqual(await directionValues("first"),["B","A"]);assert.deepEqual(await directionValues("second"),["A","B"]);
+ await page.locator('[data-stop-action="reverse-both"]').click();assert.deepEqual(await directionValues("first"),["A","B"]);assert.deepEqual(await directionValues("second"),["B","A"]);
+ assert.equal(await page.locator("#a3-title").innerText(),titlesBefore);assert.equal(await page.locator("#a3-origin").inputValue(),originBefore);assert.equal(await page.locator("#a3-terminus").inputValue(),termBefore);
+ assert.equal(await page.locator('[data-direction="first"] .a3-stop input').first().getAttribute("aria-label"),"Arrêt 1");
+
  await page.locator("#a3-validate").click();await success();assert.equal(data.records.find(r=>r.id===imported.id).block.stage,4);
  await page.locator('[data-stage="4"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();await page.locator("#a3-keep").click();await success();
  await page.locator('[data-stage="5"]').click();await page.locator("#a3-validate").click();await success();
