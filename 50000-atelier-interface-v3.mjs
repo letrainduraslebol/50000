@@ -1,0 +1,206 @@
+import * as C from "./50000-atelier-v3.mjs";
+import {normal,designations} from "./50000-atelier.mjs";
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const $=id=>document.getElementById(id);
+const btn=(id,label,cls="")=>'<button type="button" id="'+id+'" class="'+cls+'">'+esc(label)+'</button>';
+const opts=(rows,value="")=>rows.map(([v,l])=>'<option value="'+esc(v)+'" '+(v===value?"selected":"")+'>'+esc(l)+'</option>').join("");
+const blockKey=id=>"registre-atelier3-bloc-"+id;
+const groupKey=id=>"registre-atelier3-groupe-"+id;
+const names={2:"À TRIER",3:"À EXAMINER",4:"EXAMINÉ — À FUSIONNER OU CONSERVER",5:"À CONTRÔLER",6:"PRÊT À RASSEMBLER"};
+const stageTitles={3:"EXAMEN DES BLOCS",4:"FUSION DES BLOCS",5:"EXAMEN DES TRAJETS",6:"RASSEMBLEMENT",7:"SERVICES FERROVIAIRES",8:"CLASSEMENT FINAL",9:"VÉRIFICATION ET PUBLICATION"};
+const blockState=b=>b.consumedBy?"FUSIONNÉ":b.groupId?"RASSEMBLÉ":b.cancelled?"ANNULÉ":names[b.stage]||"À EXAMINER";
+const active=b=>!b.cancelled&&!b.consumedBy;
+const value=(id)=>$(id)?.value||"";
+const uuid=()=>crypto.randomUUID();
+const tripLabel=b=>b?.trip?.title||"Trajet introuvable";
+function table(rows){return '<div class="a3-table-wrap"><table class="a3-table"><thead><tr>'+["RACINE","CODE","ORDRE","RATTACHEMENT","APPEL","DÉSIGNATION"].map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(/^[DHLQ]\d{2}00$/.test(r[2])&&r[4].startsWith("SF")?"a3-root":/^(?:A|B|C)/.test(r[2])?"a3-territory":r[2].endsWith("00")||r[2].endsWith("50")?"a3-head":"")+'">'+r.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';}
+function readOnly(t){const d=designations(t);return '<h3>'+esc(d.title)+'</h3><div class="a3-directions">'+[["SENS 1",d.title1,t.first],["SENS 2",d.title2,t.second]].map(([l,name,seq])=>'<div><h4>'+l+' — '+esc(name)+'</h4><ol>'+seq.map(n=>'<li>'+esc(n)+'</li>').join("")+'</ol></div>').join("")+'</div>';}
+function editor(t,reference){
+ const d=designations(t);
+ return '<div class="a3-editor"><div class="a3-fields">'+["origin","stage","terminus"].map((k,i)=>'<label>'+["ORIGINE","ÉTAPE (facultative)","TERMINUS"][i]+'<input id="a3-'+k+'" value="'+esc(t[k]||"")+'"></label>').join("")+'</div><h3 id="a3-title">'+esc(d.title)+'</h3><div class="a3-directions">'+["first","second"].map((k,i)=>'<div data-direction="'+k+'"><h4 id="a3-dir-'+k+'">'+esc(i?d.title2:d.title1)+'</h4><div class="a3-stops">'+t[k].map((n,j)=>stopRow(n,j)).join("")+'</div><button type="button" class="secondary" data-stop-action="add">+ AJOUTER UN ARRÊT</button></div>').join("")+'</div><datalist id="a3-stop-list">'+reference.map(e=>'<option value="'+esc(e.name)+'">'+esc(e.call)+'</option>').join("")+'</datalist></div>';
+}
+function stopRow(n,i){return '<div class="a3-stop"><span>'+Number(i+1)+'</span><input aria-label="Arrêt '+(i+1)+'" list="a3-stop-list" value="'+esc(n)+'"><button type="button" class="secondary" data-stop-action="up" aria-label="Monter">↑</button><button type="button" class="secondary" data-stop-action="down" aria-label="Descendre">↓</button><button type="button" class="danger" data-stop-action="delete" aria-label="Supprimer">×</button></div>';}
+function readTrip(){return C.cleanTrip({origin:value("a3-origin"),stage:value("a3-stage"),terminus:value("a3-terminus"),...Object.fromEntries(["first","second"].map(k=>[k,[...document.querySelectorAll('[data-direction="'+k+'"] .a3-stop input')].map(e=>e.value.trim())]))});}
+function wireEditor(host){
+ host.oninput=()=>{const t=readTrip();$("a3-title").textContent=t.title;$("a3-dir-first").textContent=t.title1;$("a3-dir-second").textContent=t.title2;};
+ host.onclick=e=>{const b=e.target.closest("[data-stop-action]");if(!b)return;const d=b.closest("[data-direction]"),list=d.querySelector(".a3-stops"),r=b.closest(".a3-stop"),action=b.dataset.stopAction;
+ if(action==="add"){list.insertAdjacentHTML("beforeend",stopRow("",list.children.length));list.lastElementChild.querySelector("input").focus();}
+ if(action==="delete")r.remove();if(action==="up"&&r.previousElementSibling)list.insertBefore(r,r.previousElementSibling);if(action==="down"&&r.nextElementSibling)list.insertBefore(r.nextElementSibling,r);
+ [...list.children].forEach((el,i)=>{el.firstElementChild.textContent=i+1;el.querySelector("input").setAttribute("aria-label","Arrêt "+(i+1));});};
+}
+async function hash(s){const a=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(a),b=>b.toString(16).padStart(2,"0")).join("");}
+export async function collectBlocks(api){
+ const map=new Map(),s=api.data();
+ for(const b of s.baseline){const p=s.assignments.get(b.id)||"",t=api.workBlock(b);map.set(b.id,{id:b.id,sourceKind:"historique",perimeterCode:p,stage:p?3:2,trip:C.cleanTrip(t),reverseProposed:t.reverseProposed,sourceIds:[b.id]});}
+ // Réutiliser les imports antérieurs non écartés. Les fusions historiques sont archivées.
+ for(const q of s.queue){
+  for(const item of C.pairImports(q.variants.filter(v=>v.review!=="ignored"))){
+   const id="import-"+(await hash(JSON.stringify(item.signatures))).slice(0,40);
+   map.set(id,{id,sourceKind:"import",perimeterCode:q.perimeterCode||"",stage:q.perimeterCode?3:2,trip:item.trip,reverseProposed:item.reverseProposed,signatures:item.signatures,sourceRoutes:item.sourceRoutes,sourceIds:[]});
+  }
+ }
+ for(const r of s.records.values())if(r.type==="desserte"&&!r.fusionCancelled&&!(r.sources||[]).length){
+  map.set(r.id,{id:r.id,sourceKind:"ancien bloc indépendant",perimeterCode:r.perimeterCode,stage:3,trip:C.cleanTrip(r),reverseProposed:!!r.reverseProposed,sourceIds:[r.id]});
+ }
+ for(const r of s.records.values())if(r.recordKind==="atelier3-bloc")map.set(r.blockId,{...r.block,id:r.blockId});
+ return map;
+}
+export function collectGroups(api){return [...api.data().records.values()].filter(r=>r.recordKind==="atelier3-groupe").map(r=>({...r.group,id:r.groupId}));}
+function shell(api,title,body){api.root.classList.add("a3");api.root.innerHTML='<nav class="a3-nav" aria-label="Travail"><a href="/00980">ACCUEIL DU TRAVAIL</a><a href="/00981">IMPORTATION</a><a href="/00982">TRI</a><a href="/00983">ATELIERS</a><a href="/00984">RÉSULTATS</a></nav><h2>'+esc(title)+'</h2><p id="a3-status" role="status" aria-live="polite"></p>'+body;}
+function perimLinks(api,phase){return '<label>RECHERCHER UN PÉRIMÈTRE<input id="a3-perim-search" type="search" placeholder="Nom, code ou APPEL"></label><div class="a3-perims">'+api.perims.slice().sort((a,b)=>a.v[1].localeCompare(b.v[1])).map(e=>'<a data-perim href="'+api.url(phase,e)+'">'+esc(e.v[1]+" — "+e.id+" — "+e.v[4])+'</a>').join("")+'</div>';}
+function bindPerims(){if($("a3-perim-search"))$("a3-perim-search").oninput=()=>{const q=normal(value("a3-perim-search"));document.querySelectorAll("[data-perim]").forEach(a=>a.hidden=!normal(a.textContent).includes(q));};}
+function status(text,error=false){const e=$("a3-status");if(e){e.textContent=text;e.className=error?"a3-error":"a3-ok";}}
+let busy=false;
+async function run(task){if(busy)return;busy=true;const buttons=[...document.querySelectorAll(".a3 button")].filter(b=>!b.disabled);buttons.forEach(b=>b.disabled=true);status("Enregistrement…");try{await task();}catch(e){status(e.message||String(e),true);}finally{busy=false;buttons.forEach(b=>{if(b.isConnected)b.disabled=false;});}}
+const blockItem=b=>({id:blockKey(b.id),value:{type:"registre",recordKind:"atelier3-bloc",blockId:b.id,perimeterCode:b.perimeterCode,title:b.trip.title,block:b}});
+const groupItem=g=>({id:groupKey(g.id),value:{type:"registre",recordKind:"atelier3-groupe",groupId:g.id,perimeterCode:g.perimeterCode,title:g.name||"Rassemblement",group:g}});
+function csv(rows,name){const t="\ufeff"+[["RACINE","CODE","ORDRE","RATTACHEMENT","APPEL","DÉSIGNATION"],...rows].map(r=>r.map(s=>'"'+String(s).replace(/"/g,'""')+'"').join(";")).join("\r\n"),u=URL.createObjectURL(new Blob([t],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+export async function renderWork(api,phase,current){
+ if(phase==="00980"){
+  shell(api,"ACCUEIL DU TRAVAIL",'<div class="a3-home">'+[["00981","1 — IMPORTATION","Charger les nouveaux trajets."],["00982","2 — TRI","Affecter chaque bloc à un périmètre."],["00983","3 À 9 — ATELIERS","Poursuivre les travaux de constitution."],["00984","RÉSULTATS","Consulter les nomenclatures finalisées."]].map(([id,t,d])=>'<a href="/'+id+'"><strong>'+t+'</strong><span>'+d+'</span></a>').join("")+'</div><div class="a3-actions"><a href="/00954">RÉFÉRENTIEL DES ARRÊTS</a>'+btn("a3-backup","EXPORTER UNE SAUVEGARDE","secondary")+btn("a3-sync","RELANCER LA SYNCHRONISATION","secondary")+'</div>');
+  $("a3-backup").onclick=()=>api.backup();$("a3-sync").onclick=()=>run(async()=>status(await api.sync()));return;
+ }
+ if(phase==="00983"&&!current){shell(api,"CHOISIR UN PÉRIMÈTRE",perimLinks(api,"00983"));bindPerims();return;}
+ await api.load();
+ let blocks=await collectBlocks(api),groups=collectGroups(api);
+ const refresh=async()=>{blocks=await collectBlocks(api);groups=collectGroups(api);};
+ const save=async(items)=>{const msg=await api.save(items);await refresh();return msg;};
+ const ref=await api.stops(),stopMap=C.stopMap(ref);
+ const selectPerim=(id,p="")=>'<select id="'+id+'"><option value="">Choisir un périmètre</option>'+opts(api.perims.map(e=>[e.v[1],e.v[1]+" — "+e.v[4]]),p)+'</select>';
+ if(phase==="00981"){
+  shell(api,"IMPORTATION",'<p>Chargez le fichier 45000 (XLSX, XLSM ou CSV). Les variantes restent distinctes ; les deux sens sont rapprochés sans fusion automatique des arrêts.</p><input id="csv" type="file" accept=".xlsx,.xlsm,.csv"><div class="a3-actions">'+btn("a3-import-analyze","ANALYSER LE FICHIER")+'</div><div id="a3-import-preview"></div>');
+  $("a3-import-analyze").onclick=()=>run(async()=>{
+   const f=await api.readFile("csv"),parsed=api.parse(f.text);
+   if(parsed.errors.length)throw Error(parsed.errors.length+" lignes non conformes : "+parsed.errors.slice(0,20).join(", "));
+   const existing=new Set([...blocks.values()].flatMap(b=>b.signatures||[]));
+   const candidates=api.compare(parsed).groups.flatMap(g=>g.variants).filter(v=>!existing.has(v.signature));
+   const paired=C.pairImports(candidates),items=[];
+   for(const v of paired){const id="import-"+(await hash(JSON.stringify(v.signatures))).slice(0,40);if(!blocks.has(id))items.push({id,sourceKind:"import",stage:2,perimeterCode:"",trip:v.trip,signatures:v.signatures,sourceRoutes:v.sourceRoutes,sourceIds:[],reverseProposed:v.reverseProposed,sourceFile:f.name});}
+   $("a3-import-preview").innerHTML='<p>'+items.length+' nouveaux blocs — '+paired.filter(x=>x.reverseProposed).length+' retours proposés à contrôler.</p>'+btn("a3-import-save","ENVOYER AU TRI","accent")+'<div class="a3-blocks">'+items.slice(0,10).map(b=>readOnly(b.trip)).join("")+'</div>';
+   $("a3-import-save").disabled=!items.length;
+   $("a3-import-save").onclick=()=>run(async()=>{for(let i=0;i<items.length;i+=40){await save(items.slice(i,i+40).map(blockItem));status(Math.min(i+40,items.length)+" / "+items.length+" blocs enregistrés.");}location.assign("/00982");});
+   status("Analyse terminée — aucun enregistrement effectué.");
+  });return;
+ }
+ if(phase==="00982"){
+  let chosen="",showAssigned=false;
+  shell(api,"TRI ET RÉPARTITION",'<div class="a3-actions"><label>RECHERCHER UN BLOC<input id="a3-filter" type="search"></label><label><input id="a3-show-assigned" type="checkbox"> Afficher aussi les blocs affectés</label></div><div id="a3-tri-list"></div><div id="a3-tri-editor"></div>');
+  function draw(){
+   const list=[...blocks.values()].filter(b=>active(b)&&(!b.perimeterCode||showAssigned)&&normal(b.trip.title+" "+b.trip.first.join(" ")+b.trip.second.join(" ")).includes(normal(value("a3-filter"))));
+   $("a3-tri-list").innerHTML='<p>'+list.length+' blocs</p><div class="a3-picklist">'+list.map(b=>'<button type="button" data-tri-id="'+esc(b.id)+'" class="'+(b.perimeterCode?"accent":"secondary")+'">'+esc(b.trip.title)+'<small>'+esc(b.perimeterCode||"À trier")+'</small></button>').join("")+'</div>';
+   if(!list.some(b=>b.id===chosen))chosen=list[0]?.id||"";
+   const b=blocks.get(chosen),host=$("a3-tri-editor");
+   if(!b){host.innerHTML="<p>Aucun bloc à trier.</p>";return;}
+   host.innerHTML='<p class="a3-state">'+esc(blockState(b))+'</p>'+editor(b.trip,ref)+'<label>PÉRIMÈTRE DE DESTINATION</label>'+selectPerim("a3-target",b.perimeterCode)+btn("a3-assign","AFFECTER ET PASSER AU SUIVANT","accent");
+   wireEditor(host);
+   $("a3-assign").onclick=()=>run(async()=>{const p=value("a3-target"),t=readTrip();if(!p)throw Error("Choisissez le périmètre.");if(b.groupId||b.stage>3)throw Error("Ce bloc est déjà engagé dans l’atelier. Reprenez-le à son étape.");C.checkTrip(t);const next={...b,perimeterCode:p,stage:3,trip:t};const items=[blockItem(next)];if(b.sourceKind==="historique")items.push(api.assignment(b.id,p));const msg=await save(items);chosen="";draw();status(msg);});
+  }
+  $("a3-filter").oninput=draw;$("a3-show-assigned").onchange=e=>{showAssigned=e.target.checked;draw();};$("a3-tri-list").onclick=e=>{const b=e.target.closest("[data-tri-id]");if(b){chosen=b.dataset.triId;draw();}};draw();return;
+ }
+ if(phase==="00984"){
+  const p=current?.v[1]||"",list=groups.filter(g=>g.final&&(!p||g.perimeterCode===p));
+  shell(api,"NOMENCLATURES FINALISÉES",'<p>'+list.length+' familles finalisées.</p><label>RECHERCHER<input id="a3-results-filter" type="search"></label><div id="a3-results-list"></div>');
+  async function draw(){
+   const host=$("a3-results-list");host.innerHTML="";
+   for(const g of list.filter(g=>normal([g.final.name,g.final.call,g.final.code,g.perimeterCode].join(" ")).includes(normal(value("a3-results-filter"))))){
+    const box=document.createElement("section");box.className="a3-panel";box.innerHTML='<h3>'+esc(g.final.code+" — "+g.final.call+" — "+g.final.name)+'</h3><p>'+esc(g.status==="final"?"FINALISÉ":"VERSION FINALISÉE — MODIFICATION EN COURS")+'</p><div class="a3-actions"><button type="button" data-show class="secondary">VOIR LA NOMENCLATURE</button><button type="button" data-edit>MODIFIER</button><button type="button" data-publish class="accent" '+(g.status!=="final"?"disabled":"")+'>PUBLIER</button><button type="button" data-export class="secondary">EXPORTER</button></div><p data-pub-state></p><div data-rows></div>';host.append(box);
+    box.querySelector("[data-show]").onclick=()=>box.querySelector("[data-rows]").innerHTML=table(g.final.rows);
+    box.querySelector("[data-edit]").onclick=()=>{sessionStorage.setItem("50000-a3-edit-"+g.perimeterCode,g.id);location.assign(api.url("00983",api.perims.find(e=>e.v[1]===g.perimeterCode)));};
+    box.querySelector("[data-export]").onclick=()=>csv(g.final.rows,"50000-"+g.final.code+".csv");
+    box.querySelector("[data-publish]").onclick=()=>run(async()=>{if(!confirm("Publier "+g.final.call+" ?"))return;status(await api.publish(g));box.querySelector("[data-pub-state]").textContent=await api.pubLabel(g.id);});
+    box.querySelector("[data-pub-state]").textContent=await api.pubLabel(g.id);
+   }
+  }
+  $("a3-results-filter").oninput=draw;await draw();return;
+ }
+ if(phase!=="00983"||!current)throw Error("Atelier introuvable.");
+ const p=current.v[1],pc=current.id;
+ let stage=3,selectedId="",selected=new Set(),draft=null,selectedGroup="",slotDraft=null;
+ const editGroup=sessionStorage.getItem("50000-a3-edit-"+p);if(editGroup){sessionStorage.removeItem("50000-a3-edit-"+p);selectedGroup=editGroup;stage=8;}
+ const local=()=>[...blocks.values()].filter(b=>b.perimeterCode===p);
+ const mine=()=>groups.filter(g=>g.perimeterCode===p&&!g.cancelled);
+ const groupOf=id=>mine().find(g=>g.id===id);
+ const eligible=s=>local().filter(b=>active(b)&&b.stage===s&&!b.groupId);
+ const newTrip=()=>({origin:"",stage:"",terminus:"",first:["",""],second:["",""]});
+ function setStage(s){stage=s;selected.clear();draft=null;selectedId="";render();}
+ function counts(s){return s===6?eligible(6).length:s===7?mine().filter(g=>!g.call).length:s===8?mine().filter(g=>g.call&&g.status!=="final").length:s===9?mine().filter(g=>g.status==="ready"||g.status==="final").length:eligible(s).length;}
+ function render(){
+  shell(api,current.v[1]+" — "+current.v[4],'<nav class="a3-step-nav" aria-label="Étapes de l’atelier">'+Object.entries(stageTitles).map(([s,title])=>'<button type="button" data-stage="'+s+'" class="'+(Number(s)===stage?"accent":"secondary")+'"><strong>'+s+' — '+title+'</strong><small>'+counts(Number(s))+'</small></button>').join("")+'</nav><div id="a3-stage"></div>');
+  document.querySelectorAll("[data-stage]").forEach(b=>b.onclick=()=>setStage(Number(b.dataset.stage)));
+  if(stage===3||stage===5)drawExamine();else if(stage===4)drawFusion();else if(stage===6)drawGroups();else if(stage===7)drawNaming();else if(stage===8)drawClassify();else drawReview();
+ }
+ function drawExamine(){
+  const host=$("a3-stage"),list=eligible(stage);
+  if(!draft&&!list.some(b=>b.id===selectedId))selectedId=list[0]?.id||"";
+  const b=draft||blocks.get(selectedId);
+  host.innerHTML='<h3>'+stageTitles[stage]+'</h3><div class="a3-actions">'+(stage===3?btn("a3-new","CRÉER UN BLOC","secondary"):"")+'<label>BLOC À EXAMINER<select id="a3-block-select"><option value="">Choisir</option>'+opts(list.map(x=>[x.id,tripLabel(x)]),selectedId)+'</select></label></div>'+(b?'<p class="a3-state">'+esc(draft?"NOUVEAU BLOC":blockState(b))+' — '+(list.findIndex(x=>x.id===b.id)+1)+' / '+list.length+'</p>'+(b.reverseProposed?'<p class="a3-warning">Le sens 2 est proposé par inversion : contrôlez-le avant validation.</p>':'')+'<div id="a3-editor-host">'+editor(b.trip,ref)+'</div><div class="a3-actions">'+btn("a3-prev","PRÉCÉDENT","secondary")+btn("a3-save","ENREGISTRER SANS VALIDER","secondary")+btn("a3-next","SUIVANT SANS VALIDER","secondary")+btn("a3-validate","VALIDER ET PASSER AU SUIVANT","accent")+'</div>'+(stage===3?'<div class="a3-actions"><label>RÉAFFECTER À UN AUTRE PÉRIMÈTRE'+selectPerim("a3-target",p)+'</label>'+btn("a3-reassign","RÉAFFECTER","danger")+'</div>':b.sourceKind==="fusion"?btn("a3-cancel","ANNULER LA FUSION","danger"):""):'<p>Aucun bloc restant à examiner à cette étape.</p>'+btn("a3-go-next","OUVRIR L’ÉTAPE SUIVANTE","accent"));
+  $("a3-block-select").onchange=e=>{draft=null;selectedId=e.target.value;drawExamine();};
+  if($("a3-new"))$("a3-new").onclick=()=>{draft={id:"manuel-"+uuid(),sourceKind:"manuel",perimeterCode:p,stage:3,trip:newTrip(),sourceIds:[]};selectedId="";drawExamine();};
+  if(!b){$("a3-go-next").onclick=()=>setStage(stage+1);return;}
+  wireEditor($("a3-editor-host"));
+  const go=dir=>{draft=null;selectedId=list[(Math.max(0,list.findIndex(x=>x.id===b.id))+dir+list.length)%list.length]?.id||"";drawExamine();};
+  $("a3-prev").onclick=()=>go(-1);$("a3-next").onclick=()=>go(1);
+  async function write(validate){
+   const t=readTrip();C.checkTrip(t,validate&&stage===5?stopMap:null);
+   const next={...b,trip:t,reverseProposed:validate?false:b.reverseProposed,stage:validate?stage+1:stage};
+   const msg=await save([blockItem(next)]);draft=null;selectedId=validate?"":next.id;render();status(msg);
+  }
+  $("a3-save").onclick=()=>run(()=>write(false));$("a3-validate").onclick=()=>run(()=>write(true));
+  if($("a3-reassign"))$("a3-reassign").onclick=()=>run(async()=>{const target=value("a3-target"),t=readTrip();if(!target||target===p)throw Error("Choisissez un autre périmètre.");C.checkTrip(t);if(!confirm("Réaffecter ce bloc ?"))return;const next={...b,trip:t,stage:3,perimeterCode:target};const items=[blockItem(next)];if(b.sourceKind==="historique")items.push(api.assignment(b.id,target));const msg=await save(items);draft=null;selectedId="";render();status(msg);});
+  if($("a3-cancel"))$("a3-cancel").onclick=()=>run(async()=>{if(!confirm("Annuler cette fusion et rendre ses sources disponibles à l’étape 4 ?"))return;const src=b.sourceIds.map(id=>blocks.get(id));if(src.some(s=>!s||s.consumedBy!==b.id))throw Error("Sources modifiées ou introuvables.");const msg=await save([blockItem({...b,cancelled:true}),...src.map(s=>blockItem({...s,consumedBy:"",stage:4}))]);selectedId="";render();status(msg);});
+ }
+ function checkList(list){return '<div class="a3-picklist">'+list.map(b=>'<label class="a3-check '+(selected.has(b.id)?"picked":"")+'"><input type="checkbox" data-select-block="'+esc(b.id)+'" '+(selected.has(b.id)?"checked":"")+'><span>'+esc(tripLabel(b))+'<small>'+esc(blockState(b))+'</small></span></label>').join("")+'</div>';}
+ function bindPick(fn){document.querySelectorAll("[data-select-block]").forEach(b=>b.onchange=()=>{if(b.checked)selected.add(b.dataset.selectBlock);else selected.delete(b.dataset.selectBlock);fn();});}
+ function drawFusion(){
+  const host=$("a3-stage"),list=eligible(4),chosen=list.filter(b=>selected.has(b.id));
+  host.innerHTML='<h3>FUSION DES BLOCS</h3><p>Sélectionnez les trajets qui empruntent réellement le même itinéraire. Le moteur ne connaît pas la géographie des lignes.</p><label>RECHERCHER<input id="a3-fusion-filter" type="search"></label><div id="a3-fusion-list">'+checkList(list)+'</div><div class="a3-actions">'+btn("a3-merge","PRÉPARER LA FUSION")+btn("a3-keep","CONSERVER LES BLOCS INDÉPENDANTS","accent")+'</div><div id="a3-fusion-compare">'+chosen.map(b=>readOnly(b.trip)).join("")+'</div><div id="a3-fusion-editor"></div>';
+  function filtered(){const q=normal(value("a3-fusion-filter"));$("a3-fusion-list").innerHTML=checkList(list.filter(b=>normal(tripLabel(b)+" "+b.trip.first.join(" ")).includes(q)));bindPick(()=>{$("a3-fusion-compare").innerHTML=list.filter(b=>selected.has(b.id)).map(b=>readOnly(b.trip)).join("");$("a3-fusion-editor").innerHTML="";});}
+  $("a3-fusion-filter").oninput=filtered;filtered();
+  $("a3-keep").onclick=()=>run(async()=>{const picked=list.filter(b=>selected.has(b.id));if(!picked.length)throw Error("Sélectionnez un ou plusieurs blocs.");const msg=await save(picked.map(b=>blockItem({...b,stage:5})));selected.clear();render();status(msg);});
+  $("a3-merge").onclick=()=>{try{const picked=list.filter(b=>selected.has(b.id)),t=C.fusion(picked.map(b=>b.trip));$("a3-fusion-editor").innerHTML='<p class="a3-warning">'+(t.ambiguous?"Plusieurs ordres possibles : vérifiez et corrigez impérativement. ":"")+'Confirmez l’identité de l’itinéraire physique. Les sources ne seront pas supprimées.</p><div id="a3-editor-host">'+editor(t,ref)+'</div>'+btn("a3-merge-save","VALIDER LA FUSION ET TRANSMETTRE","accent");wireEditor($("a3-editor-host"));$("a3-merge-save").onclick=()=>run(async()=>{const trip=readTrip();C.checkTrip(trip);const id="fusion-"+uuid(),b={id,sourceKind:"fusion",perimeterCode:p,stage:5,trip,sourceIds:picked.map(x=>x.id)};if(!confirm("Confirmer cette fusion ?"))return;const msg=await save([blockItem(b),...picked.map(x=>blockItem({...x,consumedBy:id}))]);selected.clear();render();status(msg);});}catch(e){status(e.message,true);}};
+ }
+ function drawGroups(){
+  const host=$("a3-stage"),list=eligible(6),gg=mine().filter(g=>!g.call);
+  host.innerHTML='<h3>RASSEMBLEMENT DES BLOCS</h3><p>Les trajets conservent leurs identités et leurs deux sens. Aucun nom ni code n’est attribué.</p>'+checkList(list)+'<div class="a3-actions">'+btn("a3-group-new","CRÉER UN RASSEMBLEMENT","accent")+'<label>AJOUTER À UN RASSEMBLEMENT<select id="a3-group-target"><option value="">Choisir</option>'+opts(gg.map((g,i)=>[g.id,"Rassemblement "+(i+1)+" — "+g.members.length+" trajets"]))+'</select></label>'+btn("a3-group-add","AJOUTER","secondary")+'</div><div class="a3-group-list">'+gg.map((g,i)=>'<section class="a3-panel"><h4>RASSEMBLEMENT '+(i+1)+'</h4>'+g.members.map(id=>'<p class="a3-member">'+esc(tripLabel(blocks.get(id)))+' <button type="button" class="danger" data-ungroup="'+esc(id)+'" data-group="'+esc(g.id)+'">RETIRER</button></p>').join("")+'</section>').join("")+'</div>';
+  bindPick(()=>{});
+  async function group(existing){const members=list.filter(b=>selected.has(b.id));if(!members.length)throw Error("Sélectionnez les trajets.");const g=existing||{id:uuid(),perimeterCode:p,members:[],slots:[],status:"draft"};const next={...g,members:[...new Set([...g.members,...members.map(x=>x.id)])]};const msg=await save([groupItem(next),...members.map(b=>blockItem({...b,groupId:g.id}))]);selected.clear();render();status(msg);}
+  $("a3-group-new").onclick=()=>run(()=>group(null));$("a3-group-add").onclick=()=>run(()=>{const g=groupOf(value("a3-group-target"));if(!g||g.call)throw Error("Choisissez un rassemblement sans nom.");return group(g);});
+  document.querySelectorAll("[data-ungroup]").forEach(b=>b.onclick=()=>run(async()=>{const g=groupOf(b.dataset.group),x=blocks.get(b.dataset.ungroup),members=g.members.filter(id=>id!==x.id);const msg=await save([groupItem({...g,members,cancelled:!members.length}),blockItem({...x,groupId:""})]);render();status(msg);}));
+ }
+ function chooseGroup(list){return '<label>FAMILLE / RASSEMBLEMENT<select id="a3-group-select"><option value="">Choisir</option>'+opts(list.map((g,i)=>[g.id,g.call?g.call+" — "+g.name:"Rassemblement "+(i+1)+" — "+g.members.length+" trajets"]),selectedGroup)+'</select></label>';}
+ function bindGroup(fn){$("a3-group-select").onchange=e=>{selectedGroup=e.target.value;slotDraft=null;fn();};}
+ function pickGroup(list){if(!list.some(g=>g.id===selectedGroup))selectedGroup=list[0]?.id||"";return groupOf(selectedGroup);}
+ function drawNaming(){
+  const list=mine(),g=pickGroup(list),host=$("a3-stage");host.innerHTML='<h3>CONSTITUTION DES SERVICES FERROVIAIRES</h3>'+chooseGroup(list)+(g?'<div class="a3-members">'+g.members.map(id=>'<p>'+esc(tripLabel(blocks.get(id)))+'</p>').join("")+'</div><label>APPEL SF<input id="a3-sf-call" maxlength="5" value="'+esc(g.call||"SF")+'"></label><label>DÉSIGNATION<input id="a3-sf-name" value="'+esc(g.name||"SERVICES FERROVIAIRES ")+'"></label>'+btn("a3-sf-save","ENREGISTRER LA FAMILLE","accent"):"<p>Aucun rassemblement.</p>");bindGroup(drawNaming);
+  if(g)$("a3-sf-save").onclick=()=>run(async()=>{const call=value("a3-sf-call").trim().toUpperCase(),name=value("a3-sf-name").trim().toUpperCase();if(!/^SF[A-Z]{3}$/.test(call)||!name||mine().some(x=>x.id!==g.id&&x.call===call))throw Error("APPEL SF unique à cinq lettres et désignation requis.");const msg=await save([groupItem({...g,call,name,status:"draft"})]);render();status(msg);});
+ }
+ function drawClassify(){
+  const list=mine().filter(g=>g.call),g=pickGroup(list),host=$("a3-stage");
+  host.innerHTML='<h3>CLASSEMENT FINAL</h3>'+chooseGroup(list)+(g?'<p>'+esc(g.call+" — "+g.name)+'</p><div class="a3-members">'+g.members.map(id=>'<p>'+esc(tripLabel(blocks.get(id)))+' — '+(g.slots.some(s=>s.blockId===id)?"AFFECTÉ":"À AFFECTER")+'</p>').join("")+'</div><label>CODE FONDATEUR<select id="a3-founder"><option value="">Choisir</option>'+opts([...new Set(g.slots.map(s=>s.code))].map(c=>[c,c]),g.founderCode)+'</select></label><div id="a3-assigned"></div><div class="a3-actions">'+btn("a3-add-slot","AJOUTER UNE LIGNE / UN TRAJET","accent")+btn("a3-classify","TRANSMETTRE À LA VÉRIFICATION")+'</div><div id="a3-slot-editor"></div><div id="a3-preview"></div>':"<p>Aucune famille nommée.</p>");
+  bindGroup(drawClassify);if(!g)return;
+  $("a3-assigned").innerHTML='<div class="a3-table-wrap"><table class="a3-table"><thead><tr><th>CODE</th><th>ORDRE</th><th>APPEL</th><th>TRAJET</th><th>ACTION</th></tr></thead><tbody>'+g.slots.map((s,i)=>'<tr><td>'+esc(s.code)+'</td><td>'+esc(C.order(s.code,s.letter,1))+' / '+esc(C.order(s.code,s.letter,2))+'</td><td>'+esc(s.call)+'</td><td>'+esc(tripLabel(blocks.get(s.blockId)))+'</td><td><button type="button" data-slot-edit="'+i+'" class="secondary">MODIFIER</button><button type="button" data-slot-remove="'+i+'" class="danger">RETIRER</button></td></tr>').join("")+'</tbody></table></div>';
+  const openSlot=(existing=null)=>{
+   const q=existing?.code||"",family=existing?.family||"SR",l=existing?.letter||C.letters[family][0],cat=existing?.category||"normal";
+   $("a3-slot-editor").innerHTML='<section class="a3-panel"><h4>AFFECTER UN TRAJET À LA NOMENCLATURE</h4><label>RECHERCHER UN CODE OU UN ORDRE<input type="search" id="a3-code-search" value="'+esc(q)+'"></label><label>FAMILLE<select id="a3-family">'+opts(C.families.map(f=>[f,f]),family)+'</select></label><label>CODE<select id="a3-code"></select></label><label>NIVEAU<select id="a3-letter"></select></label><label>DÉCLINAISON<select id="a3-category">'+opts(C.categories.map(c=>[c,c==="normal"?"Normal":c]),cat)+'</select></label><label>APPEL<input id="a3-call" maxlength="5" value="'+esc(existing?.call||family)+'"></label><label>TRAJET<select id="a3-trip">'+opts(g.members.map(id=>[id,tripLabel(blocks.get(id))]),existing?.blockId)+'</select></label><div id="a3-position"></div>'+btn("a3-slot-save","AFFECTER LE TRAJET","accent")+'</section>';
+   const redraw=()=>{const f=value("a3-family"),q=normal(value("a3-code-search")),old=value("a3-code")||existing?.code||"",prev=value("a3-letter")||l;const cc=C.codesFor(p,f).filter(c=>!mine().some(x=>x.id!==g.id&&x.slots.some(s=>s.code===c))&&(!q||c.includes(q)||[...C.letters[f]].some(a=>[C.order(c,a,1),C.order(c,a,2),...C.headerOrders(c,f)].some(o=>o.includes(q)))));$("a3-code").innerHTML=opts(cc.map(c=>[c,c]),old);$("a3-letter").innerHTML=opts([...C.letters[f]].map(a=>[a,a]),prev);position();};
+   function position(){const code=value("a3-code"),letter=value("a3-letter"),f=value("a3-family"),c=value("a3-category");$("a3-position").textContent=code&&letter?code+" — "+C.order(code,letter,1)+" / "+C.order(code,letter,2)+" — "+(c==="normal"?f:c):"Aucun code correspondant.";}
+   $("a3-code-search").oninput=redraw;$("a3-family").onchange=()=>{$("a3-call").value=value("a3-family");$("a3-code-search").value="";redraw();};$("a3-code").onchange=position;$("a3-letter").onchange=position;$("a3-category").onchange=()=>{$("a3-call").value=value("a3-category")==="normal"?value("a3-family"):value("a3-category");position();};redraw();
+   $("a3-slot-save").onclick=()=>run(async()=>{const s={code:value("a3-code"),family:value("a3-family"),letter:value("a3-letter"),category:value("a3-category"),call:value("a3-call").trim().toUpperCase(),blockId:value("a3-trip")};if(!s.code||!s.letter||!s.blockId||!new RegExp("^"+(s.category==="normal"?s.family:s.category)+"[A-Z]{3}$").test(s.call))throw Error("Complétez l’emplacement, l’APPEL et le trajet.");const slots=g.slots.filter(x=>x!==existing);if(slots.some(x=>C.slotKey(x)===C.slotKey(s)))throw Error("Cet emplacement est déjà occupé.");if(slots.some(x=>(x.family==="SN")!==(s.family==="SN")))throw Error("Un SF national ne comprend que des SN.");const msg=await save([groupItem({...g,slots:[...slots,s],founderCode:value("a3-founder")||g.founderCode||s.code,status:"draft"})]);render();status(msg);});
+  };
+  $("a3-add-slot").onclick=()=>openSlot();document.querySelectorAll("[data-slot-edit]").forEach(b=>b.onclick=()=>openSlot(g.slots[Number(b.dataset.slotEdit)]));document.querySelectorAll("[data-slot-remove]").forEach(b=>b.onclick=()=>run(async()=>{if(!confirm("Retirer cette affectation ? Le trajet est conservé."))return;const msg=await save([groupItem({...g,slots:g.slots.filter((_,i)=>i!==Number(b.dataset.slotRemove)),status:"draft"})]);render();status(msg);}));
+  $("a3-classify").onclick=()=>run(async()=>{const next={...g,founderCode:value("a3-founder"),status:"ready"};C.familyRows(p,pc,next,mine(),blocks,stopMap);const msg=await save([groupItem(next)]);stage=9;render();status(msg);});
+  try{$("a3-preview").innerHTML=table(C.familyRows(p,pc,{...g,founderCode:value("a3-founder")},mine(),blocks,stopMap));}catch(e){$("a3-preview").innerHTML='<p class="a3-warning">'+esc(e.message)+'</p>';}
+  $("a3-founder").onchange=()=>run(async()=>{const msg=await save([groupItem({...g,founderCode:value("a3-founder"),status:"draft"})]);render();status(msg);});
+ }
+ function drawReview(){
+  const list=mine().filter(g=>g.status==="ready"||g.status==="final"),g=pickGroup(list),host=$("a3-stage");host.innerHTML='<h3>VÉRIFICATION AVANT PUBLICATION</h3>'+chooseGroup(list)+(g?'<div id="a3-final-table"></div><div class="a3-actions">'+btn("a3-finalize","VALIDER LA NOMENCLATURE","accent")+btn("a3-publish","PUBLIER")+'</div>':"<p>Aucune famille transmise à la vérification.</p>");bindGroup(drawReview);if(!g)return;
+  try{
+   const rows=C.familyRows(p,pc,g,mine(),blocks,stopMap);
+   const ancestry=(current.parents||[]).map(id=>api.geo.find(e=>e.id===id)).filter(Boolean).concat(current).map(e=>[...e.v.slice(0,3),api.geo.find(x=>x.id===e.parents.at(-1))?.id||e.id,e.v[3],e.v[4]]);
+   $("a3-final-table").innerHTML=table([...ancestry,...rows]);$("a3-publish").disabled=g.status!=="final";
+   $("a3-finalize").onclick=()=>run(async()=>{if(!confirm("Valider cette nomenclature ?"))return;const final={rows:[...ancestry,...rows],serviceRows:rows,code:g.founderCode,call:g.call,name:g.name,signature:await hash(JSON.stringify(rows))};const msg=await save([groupItem({...g,status:"final",final})]);render();status(msg);});
+   $("a3-publish").onclick=()=>run(async()=>{if(g.status!=="final"||g.final.signature!==await hash(JSON.stringify(rows)))throw Error("La nomenclature a changé. Validez de nouveau.");if(!confirm("Publier "+g.call+" ?"))return;status(await api.publish(g));});
+  }catch(e){$("a3-final-table").innerHTML='<p class="a3-error">'+esc(e.message)+'</p>';$("a3-finalize").disabled=true;$("a3-publish").disabled=true;}
+ }
+ render();
+}
