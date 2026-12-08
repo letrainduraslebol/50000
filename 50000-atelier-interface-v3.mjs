@@ -19,7 +19,7 @@ function table(rows){return '<div class="a3-table-wrap"><table class="a3-table">
 function readOnly(t){const d=visibleDesignations(t);return '<h3>'+esc(d.title)+'</h3><div class="a3-directions">'+[["SENS 1",d.title1,t.first],["SENS 2",d.title2,t.second]].map(([l,name,seq])=>'<div><h4>'+l+' — '+esc(name)+'</h4><ol>'+seq.map(n=>'<li>'+esc(n)+'</li>').join("")+'</ol></div>').join("")+'</div>';}
 function editor(t,reference){
  const d=visibleDesignations(t);
- return '<div class="a3-editor"><div class="a3-title-actions"><button type="button" class="secondary" data-stop-action="swap-title">⇄ ÉCHANGER ORIGINE ET TERMINUS</button><button type="button" class="accent" data-stop-action="swap-trip">⇄ INVERSER LE TRAJET COMPLET</button></div><div class="a3-fields">'+["origin","stage","terminus"].map((k,i)=>'<label>'+["ORIGINE","ÉTAPE","TERMINUS"][i]+'<input id="a3-'+(k==="stage"?"trip-stage":k)+'" value="'+esc(t[k]||"")+'"'+(k==="stage"?' list="a3-stage-options" placeholder="Indiquer l’étape du trajet"':"")+'></label>').join("")+'</div><datalist id="a3-stage-options">'+C.stageCandidates(t).map(n=>'<option value="'+esc(n)+'"></option>').join("")+'</datalist><p class="a3-stage-rule">L’étape est obligatoire si le trajet dessert un arrêt intermédiaire. Elle reste librement modifiable ; le titre des deux sens est actualisé automatiquement.</p><h3 id="a3-title">'+esc(d.title)+'</h3><div class="a3-direction-actions"><button type="button" class="secondary" data-stop-action="swap">⇄ ÉCHANGER LES DEUX SENS</button><button type="button" class="secondary" data-stop-action="reverse-both">↕ INVERSER L’ORDRE DES DEUX LISTES</button></div><div class="a3-directions">'+["first","second"].map((k,i)=>'<div data-direction="'+k+'"><h4 id="a3-dir-'+k+'">'+esc("SENS "+(i+1)+" — "+(i?d.title2:d.title1))+'</h4><button type="button" class="secondary a3-reverse" data-stop-action="reverse">↕ INVERSER L’ORDRE DES ARRÊTS</button><div class="a3-stops">'+t[k].map((n,j)=>stopRow(n,j)).join("")+'</div><button type="button" class="secondary" data-stop-action="add">+ AJOUTER UN ARRÊT</button></div>').join("")+'</div><datalist id="a3-stop-list">'+reference.map(e=>'<option value="'+esc(e.name)+'">'+esc(e.call)+'</option>').join("")+'</datalist></div>';
+ return '<div class="a3-editor"><div class="a3-title-actions"><button type="button" class="secondary" data-stop-action="swap-title">⇄ ÉCHANGER ORIGINE ET TERMINUS</button><button type="button" class="accent" data-stop-action="swap-trip">⇄ INVERSER LE TRAJET COMPLET</button></div><div class="a3-fields">'+["origin","stage","terminus"].map((k,i)=>'<label>'+["ORIGINE","ÉTAPE","TERMINUS"][i]+'<input id="a3-'+(k==="stage"?"trip-stage":k)+'" value="'+esc(t[k]||"")+'"'+(k==="stage"?' list="a3-stage-options" placeholder="Indiquer l’étape du trajet"':"")+'></label>').join("")+'</div><datalist id="a3-stage-options">'+C.stageCandidates(t).map(n=>'<option value="'+esc(n)+'"></option>').join("")+'</datalist><p class="a3-stage-rule">L’étape est obligatoire si le trajet dessert un arrêt intermédiaire. Elle reste librement modifiable ; le titre des deux sens est actualisé automatiquement.</p><h3 id="a3-title">'+esc(d.title)+'</h3><div class="a3-direction-actions"><button type="button" class="secondary" data-stop-action="swap">⇄ ÉCHANGER LES DEUX SENS</button><button type="button" class="secondary" data-stop-action="reverse-both">↕ INVERSER L’ORDRE DES DEUX LISTES</button></div><div class="a3-directions">'+["first","second"].map((k,i)=>'<div data-direction="'+k+'"><h4 id="a3-dir-'+k+'">'+esc("SENS "+(i+1)+" — "+(i?d.title2:d.title1))+'</h4><button type="button" class="secondary a3-reverse" data-stop-action="reverse">↕ INVERSER L’ORDRE DES ARRÊTS</button><div class="a3-add-stop"><label>POSITION<input class="a3-insert-position" type="number" min="1" max="'+(t[k].length+1)+'" step="1" placeholder="Fin" aria-label="Position du nouvel arrêt, sens '+(i+1)+'"></label><button type="button" class="secondary" data-stop-action="add">+ AJOUTER UN ARRÊT</button></div><div class="a3-stops">'+t[k].map((n,j)=>stopRow(n,j)).join("")+'</div></div>').join("")+'</div><datalist id="a3-stop-list">'+reference.map(e=>'<option value="'+esc(e.name)+'">'+esc(e.call)+'</option>').join("")+'</datalist></div>';
 }
 function stopRow(n,i){return '<div class="a3-stop"><span>'+Number(i+1)+'</span><input aria-label="Arrêt '+(i+1)+'" list="a3-stop-list" value="'+esc(n)+'"><button type="button" class="secondary" data-stop-action="up" aria-label="Monter">↑</button><button type="button" class="secondary" data-stop-action="down" aria-label="Descendre">↓</button><button type="button" class="danger" data-stop-action="delete" aria-label="Supprimer">×</button></div>';}
 function readTrip(){return C.cleanTrip({origin:value("a3-origin"),stage:value("a3-trip-stage"),terminus:value("a3-terminus"),...Object.fromEntries(["first","second"].map(k=>[k,[...document.querySelectorAll('[data-direction="'+k+'"] .a3-stop input')].map(e=>e.value.trim())]))});}
@@ -28,8 +28,13 @@ const discardOk=()=>!editorDirty||confirm("Des modifications ne sont pas enregis
 window.addEventListener("beforeunload",e=>{if(editorDirty){e.preventDefault();e.returnValue="";}});
 function wireEditor(host){
  editorDirty=false;
- host.oninput=()=>{editorDirty=true;const d=visibleDesignations(readTrip());$("a3-title").textContent=d.title;$("a3-dir-first").textContent="SENS 1 — "+d.title1;$("a3-dir-second").textContent="SENS 2 — "+d.title2;};
- const renumber=list=>[...list.children].forEach((el,i)=>{el.firstElementChild.textContent=i+1;el.querySelector("input").setAttribute("aria-label","Arrêt "+(i+1));});
+ host.oninput=e=>{if(e?.target?.matches(".a3-insert-position")){e.target.setCustomValidity("");return;}editorDirty=true;const d=visibleDesignations(readTrip());$("a3-title").textContent=d.title;$("a3-dir-first").textContent="SENS 1 — "+d.title1;$("a3-dir-second").textContent="SENS 2 — "+d.title2;};
+ const renumber=list=>{
+  [...list.children].forEach((el,i)=>{el.firstElementChild.textContent=i+1;el.querySelector("input").setAttribute("aria-label","Arrêt "+(i+1));});
+  const pos=list.closest("[data-direction]").querySelector(".a3-insert-position");
+  pos.max=String(list.children.length+1);pos.setCustomValidity("");
+  if(pos.value&&Number(pos.value)>Number(pos.max))pos.value="";
+ };
  const reverse=list=>{for(const r of [...list.children].reverse())list.append(r);};
  host.onclick=e=>{
   const b=e.target.closest("[data-stop-action]");if(!b)return;
@@ -49,7 +54,16 @@ function wireEditor(host){
   if(action==="reverse-both"){reverse(first);reverse(second);renumber(first);renumber(second);return;}
   const d=b.closest("[data-direction]"),list=d.querySelector(".a3-stops"),r=b.closest(".a3-stop");
   if(action==="reverse")reverse(list);
-  if(action==="add"){list.insertAdjacentHTML("beforeend",stopRow("",list.children.length));list.lastElementChild.querySelector("input").focus();}
+  if(action==="add"){
+   const field=d.querySelector(".a3-insert-position"),n=list.children.length;
+   field.setCustomValidity("");
+   const pos=field.value===""?n+1:Number(field.value);
+   if(field.validity.badInput||!Number.isInteger(pos)||pos<1||pos>n+1){field.setCustomValidity("Indiquez une position de 1 à "+(n+1)+".");field.reportValidity();return;}
+   if(n>=49){field.setCustomValidity("Maximum de 49 arrêts par sens.");field.reportValidity();return;}
+   const template=document.createElement("template");template.innerHTML=stopRow("",pos-1);
+   const row=template.content.firstElementChild;list.insertBefore(row,list.children[pos-1]||null);
+   field.value="";field.setCustomValidity("");renumber(list);row.querySelector("input").focus();return;
+  }
   if(action==="delete")r.remove();if(action==="up"&&r.previousElementSibling)list.insertBefore(r,r.previousElementSibling);if(action==="down"&&r.nextElementSibling)list.insertBefore(r.nextElementSibling,r);
   renumber(list);
  };

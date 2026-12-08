@@ -75,3 +75,6 @@ body.admin-50000.atelier-v3 .a3{background:#fff;border:1px solid #d6e0ea;border-
 
 /* Orientation de la désignation et du trajet complet. */
 .a3-title-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.a3-title-actions button{flex:1 1 240px;min-height:40px;margin:0}.a3-title-actions button.secondary:hover{background:#FFCD3C;color:#002B59}
+
+/* Insertion directe à la position voulue, sans déplacer les autres arrêts. */
+.a3-add-stop{display:flex;align-items:end;gap:8px;margin:0 0 10px}.a3-add-stop label{flex:0 0 95px;font-size:12px}.a3-add-stop input.a3-insert-position{height:40px;box-sizing:border-box;text-align:center}.a3-add-stop button{flex:1;min-height:40px;margin:0}.a3-add-stop input::placeholder{opacity:1;color:#596e82}

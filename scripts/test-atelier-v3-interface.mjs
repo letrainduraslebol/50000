@@ -73,8 +73,14 @@ try{
  await page.locator("#a3-target").selectOption("54135");await page.locator("#a3-assign").click();await success();
  const imported=data.records.find(r=>r.recordKind==="atelier3-bloc");assert.equal(imported.block.stage,3);assert.equal(imported.block.perimeterCode,"54135");assert.deepEqual(imported.block.trip.second,["B","A"]);
  await page.goto(origin+"/00983"+perim);await page.locator("#a3-block-select").selectOption(imported.blockId);
- assert.equal(await page.locator('[data-direction="first"] input').count(),2);assert.equal(await page.locator('[data-direction="second"] input').count(),2);
+ assert.equal(await page.locator('[data-direction="first"] .a3-stop input').count(),2);assert.equal(await page.locator('[data-direction="second"] .a3-stop input').count(),2);
  const directionValues=k=>page.locator('[data-direction="'+k+'"] .a3-stop input').evaluateAll(nodes=>nodes.map(n=>n.value));
+ const firstDirection=page.locator('[data-direction="first"]'),position=firstDirection.locator(".a3-insert-position");
+ await position.fill("1");await firstDirection.locator('[data-stop-action="add"]').click();await firstDirection.locator(".a3-stop input").first().fill("C");assert.deepEqual(await directionValues("first"),["C","A","B"]);assert.deepEqual(await directionValues("second"),["B","A"]);assert.equal(await position.getAttribute("max"),"4");
+ await firstDirection.locator('.a3-stop [data-stop-action="delete"]').first().click();assert.deepEqual(await directionValues("first"),["A","B"]);
+ await position.fill("2");await firstDirection.locator('[data-stop-action="add"]').click();await firstDirection.locator(".a3-stop input").nth(1).fill("C");assert.deepEqual(await directionValues("first"),["A","C","B"]);
+ await firstDirection.locator('.a3-stop [data-stop-action="delete"]').nth(1).click();assert.deepEqual(await directionValues("first"),["A","B"]);
+ await position.fill("9");await firstDirection.locator('[data-stop-action="add"]').click();assert.deepEqual(await directionValues("first"),["A","B"]);await position.fill("");
  const titlesBefore=await page.locator("#a3-title").innerText(),originBefore=await page.locator("#a3-origin").inputValue(),termBefore=await page.locator("#a3-terminus").inputValue();
  await page.locator('[data-direction="first"] [data-stop-action="reverse"]').click();assert.deepEqual(await directionValues("first"),["B","A"]);assert.deepEqual(await directionValues("second"),["B","A"]);
  await page.locator('[data-direction="first"] [data-stop-action="reverse"]').click();
@@ -118,7 +124,7 @@ try{
  await page.locator("[data-show]").click();assert.match(await page.locator("[data-rows]").innerText(),/SNABC/);
  // A new block and a fusion are saved without deleting the former sources.
  await page.goto(origin+"/00983"+perim);await page.locator("#a3-new").waitFor();
- async function create(t){await page.locator("#a3-new").click();await page.locator("#a3-origin").fill(t[0]);await page.locator("#a3-terminus").fill(t.at(-1));if(t.length>2)await page.locator("#a3-trip-stage").fill(t[1]);for(const [i,n] of t.entries()){if(i>=2)await page.locator('[data-direction="first"] [data-stop-action="add"]').click();await page.locator('[data-direction="first"] input').nth(i).fill(n);}for(const [i,n] of [...t].reverse().entries()){if(i>=2)await page.locator('[data-direction="second"] [data-stop-action="add"]').click();await page.locator('[data-direction="second"] input').nth(i).fill(n);}await page.locator("#a3-validate").click();await success();}
+ async function create(t){await page.locator("#a3-new").click();await page.locator("#a3-origin").fill(t[0]);await page.locator("#a3-terminus").fill(t.at(-1));if(t.length>2)await page.locator("#a3-trip-stage").fill(t[1]);for(const [i,n] of t.entries()){if(i>=2)await page.locator('[data-direction="first"] [data-stop-action="add"]').click();await page.locator('[data-direction="first"] .a3-stop input').nth(i).fill(n);}for(const [i,n] of [...t].reverse().entries()){if(i>=2)await page.locator('[data-direction="second"] [data-stop-action="add"]').click();await page.locator('[data-direction="second"] .a3-stop input').nth(i).fill(n);}await page.locator("#a3-validate").click();await success();}
  await create(["A","C"]);await create(["A","B","C"]);
  const created=data.records.filter(r=>r.recordKind==="atelier3-bloc"&&r.block.sourceKind==="manuel");assert.equal(created.length,2);assert.equal(created.find(r=>r.block.trip.first.length===3).block.trip.title,"A ↔ B ↔ C");assert.equal(created.find(r=>r.block.trip.first.length===3).block.trip.title2,"C → B → A");
  await page.locator('[data-stage="4"]').click();for(const r of created)await page.locator('[data-select-block="'+r.blockId+'"]').check();
