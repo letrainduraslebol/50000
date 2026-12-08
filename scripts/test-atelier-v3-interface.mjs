@@ -1,0 +1,86 @@
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import http from "node:http";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+import {chromium} from "playwright";
+import {displayed,validateStops,move,orderBlocks} from "../50000-travail.mjs";
+import {E} from "../50000-00003.js";
+import {validateRegistry,publicationSnapshot,stopOrder} from "../50000-codification.mjs";
+const root=fileURLToPath(new URL("..",import.meta.url));
+const {blocks}=JSON.parse(await fs.readFile(path.join(root,"50000-00002.json"),"utf8"));
+const geo=JSON.parse((await fs.readFile(path.join(root,"50000-00001.js"),"utf8")).match(/window\.GEO50000\s*=\s*(\[[\s\S]*?\]);/)[1]);
+assert.equal(E.stopName("Ambérieu"),"AMBÉRIEU-EN-BUGEY");assert.deepEqual(E.stopSequence(["Ambérieu","AMBÉRIEU-EN-BUGEY (AMBÉRIEU)","Lyon"]),["AMBÉRIEU-EN-BUGEY","LYON"]);assert.deepEqual(E.stopReference([{name:"Ambérieu",call:"AMBRU"},{name:"Ambérieu-en-Bugey",call:"AMBBU"},{name:"Lyon",call:"LYONX"}]),[{name:"AMBÉRIEU-EN-BUGEY",call:"AMBBU"},{name:"LYON",call:"LYONX"}]);
+assert.equal(blocks.length,1099);assert.equal(new Set(blocks.map(b=>b.id)).size,1099);
+for(const b of blocks){const x=displayed(b);validateStops(x.first,x.second);}
+assert.equal(displayed(blocks[0]).title,"BEAUVAIS — GRANDVILLIERS — ABANCOURT");
+assert.deepEqual(move(["a","b","c"],0,2),["b","c","a"]);
+assert.deepEqual(orderBlocks(["a","b","c"],["c","a","c","x"]),["c","a","b"]);
+assert.equal(stopOrder("51101","E",1,1),"E5601");assert.equal(stopOrder("54101","H",2,49),"H5999");
+const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json"};
+const server=http.createServer(async(req,res)=>{try{let rel=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname).replace(/^\/+/,"");if(!rel)rel="index.html";if(!path.extname(rel))rel+=".html";const file=path.resolve(root,rel);if(!file.startsWith(root))throw Error("Path");const data=await fs.readFile(file);res.writeHead(200,{"Content-Type":mime[path.extname(file)]||"text/plain"});res.end(data);}catch{res.writeHead(404);res.end("Not found");}});
+await new Promise(r=>server.listen(0,"127.0.0.1",r));
+const origin="http://127.0.0.1:"+server.address().port,browser=await chromium.launch({headless:true});
+const mockApp='export const initializeApp=c=>c;';
+const mockAuth='export const getAuth=()=>({currentUser:{uid:"jRBgNwyjApYB6MW6SO0bjMdtXAI3",getIdToken:async()=>"mock-admin-token"}});export class GoogleAuthProvider{setCustomParameters(){}};export const onAuthStateChanged=(a,cb)=>queueMicrotask(()=>cb(a.currentUser));export const signInWithPopup=async()=>{};export const signOut=async()=>{};';
+const mockFirestore=String.raw`
+export const getFirestore=()=>({});
+export const collection=(db,name)=>({name});
+export const where=(field,op,value)=>({field,value});
+export const query=(c,w)=>({...c,w});
+export const doc=(db,name,id)=>({name,id});
+const denied=()=>Object.assign(Error("mock permission"),{code:"permission-denied"});
+const data=()=>JSON.parse(localStorage.getItem("mock-firestore")||JSON.stringify(window.__fixture));
+const save=d=>localStorage.setItem("mock-firestore",JSON.stringify(d));
+const snap=(id,value)=>({id,exists:()=>value!==undefined,data:()=>value});
+export const getDocsFromServer=async q=>{if(q.name!=="affectations"&&!window.__cloud)throw denied();return {docs:Object.entries(data()[q.name]||{}).filter(([id,v])=>!q.w||v[q.w.field]===q.w.value).map(([id,v])=>snap(id,v)),metadata:{fromCache:false,hasPendingWrites:false}};};
+export const getDocFromServer=async r=>{if(r.name!=="affectations"&&!window.__cloud)throw denied();return snap(r.id,data()[r.name]?.[r.id]);};
+export const serverTimestamp=()=>new Date().toISOString();
+export const runTransaction=async(db,fn)=>{const d=data();const tx={get:async r=>snap(r.id,d[r.name]?.[r.id]),set:(r,v)=>{d[r.name]??={};d[r.name][r.id]=v;},update:(r,v)=>{d[r.name]??={};d[r.name][r.id]={...d[r.name][r.id],...v};},delete:r=>delete d[r.name]?.[r.id]};const result=await fn(tx);save(d);return result;};
+export const setDoc=async(r,v)=>{const d=data();d[r.name]??={};d[r.name][r.id]=v;save(d);};
+`;
+const fixture={affectations:Object.fromEntries(blocks.slice(0,3).map(b=>[b.id,{perimeterCode:"54135"}])),tri50000:{},modeles50000:{},settings50000:{arrets:{entries:[{name:"A",call:"AAAAA"},{name:"B",call:"BBBBB"}]}},imports50000:{},travail50000:{}};
+const errors=[];
+let publicFixture=[];
+function enc(v){if(v===null)return {nullValue:null};if(typeof v==="string")return {stringValue:v};if(typeof v==="boolean")return {booleanValue:v};if(typeof v==="number")return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};if(Array.isArray(v))return {arrayValue:{values:v.map(enc)}};return {mapValue:{fields:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,enc(x)]))}};}
+async function setup(cloud,shared=false){const context=await browser.newContext();if(!shared){const engine=await fs.readFile(path.join(root,"50000-00002.js"),"utf8"),marker="const githubMode=admin&&!lyonLocal&&sharedPhase;";assert.equal(engine.split(marker).length,2);await context.route(/\/50000-00002\.js\?v=/,route=>route.fulfill({body:engine.replace(marker,"const githubMode=false;"),contentType:"text/javascript"}));}await context.addInitScript(({fixture,cloud})=>{window.__fixture=fixture;window.__cloud=cloud;},{fixture,cloud});await context.route("https://**/*",route=>{const url=route.request().url();if(url.includes("/firebase-app.js"))return route.fulfill({body:mockApp,contentType:"text/javascript",headers:{"Access-Control-Allow-Origin":"*"}});if(url.includes("/firebase-auth.js"))return route.fulfill({body:mockAuth,contentType:"text/javascript",headers:{"Access-Control-Allow-Origin":"*"}});if(url.includes("/firebase-firestore.js"))return route.fulfill({body:mockFirestore,contentType:"text/javascript",headers:{"Access-Control-Allow-Origin":"*"}});if(url.includes("firestore.googleapis.com"))return route.fulfill({body:JSON.stringify({documents:publicFixture.map(s=>({fields:enc(s).mapValue.fields}))}),contentType:"application/json",headers:{"Access-Control-Allow-Origin":"*"}});return route.abort();});const page=await context.newPage();page.on("pageerror",e=>errors.push(String(e)));page.on("dialog",d=>d.accept());return {context,page};}
+
+try{
+ const perim="-54100-54135-PLBVS",githubCodes=geo.filter(e=>["perimetre","local"].includes(e.cls)).map(e=>e.v[1]);
+ let data={format:"50000-atelier-local-v2",records:[],source:{records:[],localRecords:[]},full:{affectations:blocks.map((b,i)=>({id:b.id,data:{perimeterCode:githubCodes[i%githubCodes.length]}})),tri:[]},arrets:{entries:[{name:"A",call:"AAAAA"},{name:"B",call:"BBBBB"},{name:"C",call:"CCCCC"}]}};
+ let version=1;const sha=()=>version.toString(16).padStart(40,"0");
+ const mock=async route=>{const req=route.request(),headers={"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"Authorization, Content-Type, If-Match","Access-Control-Expose-Headers":"ETag","ETag":'"'+sha()+'"',"Content-Type":"application/json"};if(req.method()==="OPTIONS")return route.fulfill({status:204,headers});if(req.headers().authorization!=="Bearer mock-admin-token")return route.fulfill({status:401,headers,body:"{}"});if(req.method()==="GET")return route.fulfill({status:200,headers,body:JSON.stringify(data)});if(req.headers()["if-match"]!==headers.ETag)return route.fulfill({status:409,headers,body:'{"erreur":"Version modifiée"}'});const changes=req.postDataJSON().changes,rs=new Map(data.records.map(r=>[r.id,r]));for(const r of changes){assert.equal(r.revision,(rs.get(r.id)?.revision||0)+1);rs.set(r.id,{...r,updatedAt:new Date().toISOString()});}data={...data,records:[...rs.values()]};version++;return route.fulfill({status:200,headers,body:JSON.stringify({ok:true,sha:sha()})});};
+ const {page,context}=await setup(true,true);page.setDefaultTimeout(20000);
+ await context.route("https://50000-90050.twilight-rain-6b3d.workers.dev/90050-00001",mock);
+ const success=()=>page.waitForFunction(()=>document.querySelector("#a3-status")?.textContent.includes("Enregistré et relu dans GitHub"));
+ await page.goto(origin+"/00980");await page.locator(".a3-home a").first().waitFor();assert.equal(await page.locator(".a3-home a").count(),4);
+ await page.goto(origin+"/00983");await page.locator(".a3-perims a").first().waitFor();assert.equal(await page.locator(".a3-perims a").count(),57);
+ await page.goto(origin+"/00981");await page.locator("#a3-import-analyze").waitFor();
+ const hdr=["ID ROUTE","NOM ROUTE","ORIGINE","TERMINUS",...Array.from({length:48},(_,i)=>"ST"+String(i+1).padStart(3,"0"))].join(";");
+ const csv=hdr+"\nroute-test;NOUVEAU;A;B;A;B\nroute-test;NOUVEAU;B;A;B;A\n";
+ await page.locator("#csv").setInputFiles({name:"test.csv",mimeType:"text/csv",buffer:Buffer.from(csv)});
+ await page.locator("#a3-import-analyze").click();await page.locator("#a3-import-save").click();await page.waitForURL("**/00982");
+ await page.locator("#a3-target").selectOption("54135");await page.locator("#a3-assign").click();await success();
+ const imported=data.records.find(r=>r.recordKind==="atelier3-bloc");assert.equal(imported.block.stage,3);assert.equal(imported.block.perimeterCode,"54135");assert.deepEqual(imported.block.trip.second,["B","A"]);
+ await page.goto(origin+"/00983"+perim);await page.locator("#a3-block-select").selectOption(imported.blockId);
+ assert.equal(await page.locator('[data-direction="first"] input').count(),2);assert.equal(await page.locator('[data-direction="second"] input').count(),2);
+ await page.locator("#a3-validate").click();await success();assert.equal(data.records.find(r=>r.id===imported.id).block.stage,4);
+ await page.locator('[data-stage="4"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();await page.locator("#a3-keep").click();await success();
+ await page.locator('[data-stage="5"]').click();await page.locator("#a3-validate").click();await success();
+ await page.locator('[data-stage="6"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();await page.locator("#a3-group-new").click();await success();
+ await page.locator('[data-stage="7"]').click();await page.locator("#a3-sf-call").fill("SFABC");await page.locator("#a3-sf-name").fill("SERVICES FERROVIAIRES TEST");await page.locator("#a3-sf-save").click();await success();
+ await page.locator('[data-stage="8"]').click();await page.locator("#a3-add-slot").click();await page.locator("#a3-family").selectOption("SN");await page.locator("#a3-code").selectOption("54191");await page.locator("#a3-call").fill("SNABC");await page.locator("#a3-slot-save").click();await success();
+ await page.locator("#a3-classify").click();await success();assert.match(await page.locator("#a3-final-table").innerText(),/D5901/);
+ await page.locator("#a3-finalize").click();await success();
+ const g=data.records.find(r=>r.recordKind==="atelier3-groupe");assert.equal(g.group.status,"final");assert.equal(g.group.final.rows[0][2],"A5000");assert.ok(g.group.final.rows.some(r=>r.join("|")==="54135|54191|D5901|SNABC|AAAAA|A"));
+ assert.equal(page.url(),origin+"/00983"+perim);
+ await page.locator("#a3-publish").click();await success();
+ const intent=data.records.find(r=>r.recordKind==="publication-90050");assert.ok(intent);assert.equal(intent.snapshot.children[0].rowsFormat,"atelier3");assert.equal(intent.snapshot.children[0].nomenclatureRows[0][4],"SFABC");
+ publicFixture=[intent.snapshot];
+ await page.goto(origin+"/00554"+perim+"?service="+encodeURIComponent(g.groupId));await page.getByText("AAAAA",{exact:true}).first().waitFor();assert.match(await page.locator("#ref-services").innerText(),/SNABC/);assert.match(await page.locator("#ref-services thead").first().innerText(),/RATTACHEMENT/);
+ await page.goto(origin+"/00984");await page.getByText("SERVICES FERROVIAIRES TEST",{exact:false}).first().waitFor();
+ await page.locator("[data-show]").click();assert.match(await page.locator("[data-rows]").innerText(),/SNABC/);
+ await page.locator("[data-edit]").click();await page.waitForURL("**/00983"+perim);await page.locator("#a3-add-slot").waitFor();
+ assert.equal(data.records.find(r=>r.recordKind==="publication-90050").snapshot.name,"SERVICES FERROVIAIRES TEST");
+ assert.deepEqual(errors,[]);await context.close();console.log("Importation, tri, examen, conservation, rassemblement, SF national, classement, finalisation, demande de publication et lecture publique : OK.");
+}finally{await browser.close();await new Promise(r=>server.close(r));}
