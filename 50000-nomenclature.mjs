@@ -38,7 +38,7 @@ async function publications(){
 }
 function serviceRow(v,href,kind){
  const row=document.createElement("tr");row.className="row-service-"+kind;row.setAttribute("data-notion","");
- v.forEach((value,i)=>{const td=row.insertCell();if(i===4){const a=document.createElement("a");a.href=href;a.textContent=String(value??"");td.append(a);}else td.textContent=String(value??"");});
+ v.forEach((value,i)=>{const td=row.insertCell();if(i===v.length-1){const a=document.createElement("a");a.href=href;a.textContent=String(value??"");td.append(a);}else td.textContent=String(value??"");});
  return row;
 }
 if(app.dataset.publications==="1"){
@@ -46,11 +46,25 @@ if(app.dataset.publications==="1"){
  const exportButton=document.getElementById("ref-export");
  exportButton.addEventListener("click",()=>{
  const rows=Array.from(root.querySelectorAll("[data-notion]"),r=>Array.from(r.cells,c=>c.textContent));
- const csv="\ufeff"+[["ORIGINE","CODE","ORDRE","APPEL","DÉSIGNATION"],...rows].map(r=>r.map(v=>'"'+(/^[=+@-]/.test(v)?"'":"")+v.replace(/"/g,'""')+'"').join(";")).join("\r\n");
+ const csv="\ufeff"+[app.dataset.sixColumns==="1"?["RACINE","CODE","ORDRE","RATTACHEMENT","APPEL","DÉSIGNATION"]:["ORIGINE","CODE","ORDRE","APPEL","DÉSIGNATION"],...rows].map(r=>r.map(v=>'"'+(/^[=+@-]/.test(v)?"'":"")+v.replace(/"/g,'""')+'"').join(";")).join("\r\n");
  const u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})),a=document.createElement("a");a.href=u;a.download="50000-nomenclature-"+location.pathname.replace(/^\//,"").replace(/\.html$/,"").replace(/\/$/,"")+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
  });
  try{
  const [{snapshotRows},all]=await Promise.all([import("/50000-codification-v2.mjs?v=20261207-04"),publications()]);
+ const v3=all.some(s=>perimeters.some(p=>p.cells[1].textContent===String(s.perimeterCode))&&(!wanted||s.id===wanted)&&s.children?.[0]?.rowsFormat==="atelier3");
+ if(v3){
+ app.dataset.sixColumns="1";
+ const territories=[...root.querySelectorAll("[data-notion]")],original=territories.map(row=>({row,code:row.cells[1].textContent,call:row.cells[3].textContent}));
+ for(const row of territories){
+ const cells=[...row.cells],parent=row.classList.contains("row-rm")?cells[3].textContent:original.find(t=>t.row!==row&&t.code===cells[0].textContent&&t.row.matches(".row-rm,.row-sg,.row-sc"))?.call||"";
+ row.insertCell(3).textContent=parent;
+ }
+ for(const table of root.querySelectorAll(".doc-table")){
+ const col=table.querySelector(".doc-short");if(col)col.span=5;
+ table.classList.add("doc-six");
+ const header=table.querySelector("thead tr");if(header){header.cells[0].textContent="RACINE";const th=document.createElement("th");th.scope="col";th.textContent="RATTACHEMENT";header.insertBefore(th,header.cells[3]);}
+ }
+ }
  let found=0;
  for(const p of perimeters){
  const code=p.cells[1].textContent,base=p.querySelector("a").getAttribute("href");
@@ -58,7 +72,7 @@ if(app.dataset.publications==="1"){
  let tail=p;
  for(const s of services){
  const href=base+"?service="+encodeURIComponent(s.id);
- const rows=snapshotRows(s);
+ const rows=s.children?.[0]?.rowsFormat==="atelier3"?s.children[0].nomenclatureRows:snapshotRows(s).map(v=>v3?[...v.slice(0,3),"",...v.slice(3)]:v);
  for(const [i,v] of rows.entries()){
  const order=String(v[2]),kind=i===0?"root":/(?:00|50|60|65)$/.test(order)?"head":"stop";
  const row=serviceRow(v,href,kind);tail.after(row);tail=row;

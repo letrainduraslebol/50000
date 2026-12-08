@@ -26,3 +26,5 @@
 .nomenclature-doc .doc-table tr.row-service-stop{background:#fff;color:#002B59;font-weight:400}
 .nomenclature-doc .doc-pub-status{margin:0 0 12px;color:#002B59}
 .nomenclature-doc .doc-export{font-family:Poppins,Arial,sans-serif}
+
+.nomenclature-doc .doc-six .doc-short{width:10%}.nomenclature-doc .doc-six .doc-name{width:50%}.nomenclature-doc .doc-six tr.row-pl td:nth-child(4){font-weight:400}.nomenclature-doc .doc-six tr.row-pl td:nth-child(5){font-weight:700}

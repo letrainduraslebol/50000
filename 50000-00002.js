@@ -826,7 +826,7 @@ async function renderNewWork(phase){
  const api={
  root,geo,perims,url:(phase,e)=>refonte.url(phase,e),
  load,data:()=>({baseline:baseline?.blocks||[],assignments,queue,records:workRecords}),
- workBlock,readFile,parse:t=>E.parseFile(t),
+ workBlock,readFile,parse:t=>E.parseFile(t),localPending:()=>localWork().size,
  compare:parsed=>E.compare(baseline.blocks,assignments,queue,parsed),
  stops:async()=>((await readSetting("arrets"))?.entries||[]),
  assignment:(id,p)=>{const item=referenceItem("affectations",id,{perimeterCode:p},"Réaffectation "+id);return {id:item.id,value:item.value};},
