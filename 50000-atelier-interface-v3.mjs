@@ -75,8 +75,35 @@ export async function collectBlocks(api){
 }
 export function collectGroups(api){return [...api.data().records.values()].filter(r=>r.recordKind==="atelier3-groupe").map(r=>({...r.group,id:r.groupId}));}
 function shell(api,title,body){editorDirty=false;document.body.classList.add("atelier-v3");api.root.classList.add("a3");api.root.innerHTML='<nav class="a3-nav" aria-label="Travail"><a href="/00980">ACCUEIL DU TRAVAIL</a><a href="/00981">IMPORTATION</a><a href="/00982">TRI</a><a href="/00983">ATELIERS</a><a href="/00984">RÉSULTATS</a></nav><h2>'+esc(title)+'</h2><p id="a3-status" role="status" aria-live="polite"></p>'+body;}
-function perimLinks(api,phase){return '<label>RECHERCHER UN PÉRIMÈTRE<input id="a3-perim-search" type="search" placeholder="Nom, code ou APPEL"></label><div class="a3-perims">'+api.perims.slice().sort((a,b)=>a.v[1].localeCompare(b.v[1])).map(e=>'<a data-perim href="'+api.url(phase,e)+'">'+esc(e.v[1]+" — "+e.id+" — "+e.v[4])+'</a>').join("")+'</div>';}
-function bindPerims(){if($("a3-perim-search"))$("a3-perim-search").oninput=()=>{const q=normal(value("a3-perim-search"));document.querySelectorAll("[data-perim]").forEach(a=>a.hidden=!normal(a.textContent).includes(q));};}
+function perimeterCity(e){
+ return e.v[4].replace(/^PÉRIMÈTRE (?:GESTIONNAIRE|COORDINATEUR|LOCAL)\s+/u,"").replace(/^DU\s+/u,"LE ").replace(/^DES\s+/u,"LES ").replace(/^(?:DE\s+|D[’'])/u,"");
+}
+function perimLinks(api,phase){
+ const sectors=api.geo.filter(e=>e.cls==="gestionnaire"||e.cls==="coordinateur");
+ const groups=sectors.map(s=>{
+  const members=api.perims.filter(e=>e.sector===s.id).sort((a,b)=>a.v[1].localeCompare(b.v[1]));
+  if(!members.length)return "";
+  return '<div class="a3-sector" data-sector="'+esc(s.id)+'"><h3 class="a3-sector-heading"><span class="a3-sector-code">'+esc(s.v[1]+" | "+s.id)+'</span><span>'+esc(s.v[4])+'</span></h3><div class="a3-perims">'+members.map(e=>{
+   const codes=[e.v[0],e.v[1],e.id].join(" | "),city=perimeterCity(e);
+   return '<a class="a3-perim-card" data-perim data-search="'+esc([codes,city,e.v[4],s.v[1],s.id,s.v[4]].join(" "))+'" href="'+esc(api.url(phase,e))+'" aria-label="'+esc(codes+" — "+city)+'"><span class="a3-perim-code">'+esc(codes)+'</span><strong class="a3-perim-city">'+esc(city)+'</strong></a>';
+  }).join("")+'</div></div>';
+ }).join("");
+ return '<label for="a3-perim-search">RECHERCHER UN PÉRIMÈTRE</label><input id="a3-perim-search" type="search" placeholder="Ville, code, APPEL ou secteur"><div class="a3-sector-list">'+groups+'</div><p id="a3-perim-empty" hidden>Aucun périmètre correspondant.</p>';
+}
+function bindPerims(){
+ const field=$("a3-perim-search");if(!field)return;
+ const draw=()=>{
+  const terms=normal(field.value).split(/[\s|]+/).filter(Boolean);
+  for(const a of document.querySelectorAll("[data-perim]"))a.hidden=!terms.every(t=>normal(a.dataset.search).includes(t));
+  let found=0;
+  for(const s of document.querySelectorAll("[data-sector]")){
+   s.hidden=![...s.querySelectorAll("[data-perim]")].some(a=>!a.hidden);
+   if(!s.hidden)found++;
+  }
+  $("a3-perim-empty").hidden=found!==0;
+ };
+ field.oninput=draw;draw();
+}
 function status(text,error=false){const e=$("a3-status");if(e){e.textContent=text;e.className=error?"a3-error":"a3-ok";}}
 let busy=false;
 async function run(task){if(busy)return;busy=true;const buttons=[...document.querySelectorAll(".a3 button")].filter(b=>!b.disabled);buttons.forEach(b=>b.disabled=true);status("Enregistrement…");try{await task();}catch(e){status(e.message||String(e),true);}finally{busy=false;buttons.forEach(b=>{if(b.isConnected)b.disabled=false;});}}

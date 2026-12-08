@@ -55,6 +55,16 @@ try{
  const success=()=>page.waitForFunction(()=>document.querySelector("#a3-status")?.textContent.includes("Enregistré et relu dans GitHub"));
  await page.goto(origin+"/00980");await page.locator(".a3-home a").first().waitFor();assert.equal(await page.locator(".a3-home a").count(),4);await page.locator("#a3-github-check").click();await page.getByText("GITHUB CONNECTÉ",{exact:false}).waitFor();await page.locator("#github-mode-switch").click();await page.waitForURL("**/00983");assert.equal(data.records.length,0);
  await page.goto(origin+"/00983");await page.locator(".a3-perims a").first().waitFor();assert.equal(await page.locator(".a3-perims a").count(),57);
+ assert.equal(await page.locator(".a3-sector").count(),19);
+ assert.ok((await page.locator(".a3-sector").evaluateAll(nodes=>nodes.map(n=>n.querySelectorAll("[data-perim]").length))).every(n=>n===3));
+ const grenoble=page.locator('a[href="/00983-51100-51120-PLGBL"]');
+ assert.equal(await grenoble.locator(".a3-perim-code").innerText(),"51100 | 51120 | PLGBL");
+ assert.equal(await grenoble.locator(".a3-perim-city").innerText(),"GRENOBLE");
+ const sizes=await page.locator(".a3-perim-card").evaluateAll(nodes=>nodes.map(n=>[n.getBoundingClientRect().width,n.getBoundingClientRect().height]));assert.ok(sizes.every(s=>Math.abs(s[0]-sizes[0][0])<1&&s[1]===sizes[0][1]));assert.equal(sizes[0][1],92);
+ assert.equal(await grenoble.locator(".a3-perim-code").evaluate(n=>getComputedStyle(n).backgroundColor),"rgb(255, 205, 60)");
+ await page.locator("#a3-perim-search").fill("51100 51120 PLGBL");assert.equal(await page.locator(".a3-perim-card:visible").count(),1);assert.equal(await page.locator(".a3-sector:visible").count(),1);
+ await page.locator("#a3-perim-search").fill("SCTSL");assert.equal(await page.locator(".a3-perim-card:visible").count(),3);
+ await page.locator("#a3-perim-search").fill("");assert.equal(await page.locator(".a3-perim-card:visible").count(),57);
  await page.goto(origin+"/00981");await page.locator("#a3-import-analyze").waitFor();
  const hdr=["ID ROUTE","NOM ROUTE","ORIGINE","TERMINUS",...Array.from({length:48},(_,i)=>"ST"+String(i+1).padStart(3,"0"))].join(";");
  const csv=hdr+"\nroute-test;NOUVEAU;A;B;A;B\nroute-test;NOUVEAU;B;A;B;A\n";
