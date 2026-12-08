@@ -100,6 +100,13 @@ try{
  assert.match(await page.locator('[data-select-block="'+imported.blockId+'"]').locator("..").innerText(),/Omnibus privé/);
  await page.locator("#a3-fusion-filter").fill("Omnibus privé");assert.equal(await page.locator("[data-select-block]").count(),1);await page.locator("#a3-fusion-filter").fill("");
  const savedTrip=JSON.stringify(data.records.find(r=>r.id===imported.id).block.trip);
+ const savedOriginal=JSON.stringify(data.records.find(r=>r.id===imported.id));
+ await page.locator("#a3-fusion-duplicate").click();await success();
+ const copy=data.records.find(r=>r.recordKind==="atelier3-bloc"&&r.block.copiedFrom===imported.blockId);
+ assert.ok(copy);assert.equal(copy.block.stage,3);assert.equal(copy.block.perimeterCode,"54135");assert.equal(JSON.stringify(copy.block.trip),savedTrip);assert.equal(JSON.stringify(data.records.find(r=>r.id===imported.id)),savedOriginal);
+ assert.equal(await page.locator("#a3-block-select").inputValue(),copy.blockId);assert.equal(await page.locator("#a3-comment").inputValue(),"Omnibus privé");
+ await page.locator("#a3-comment").fill("Copie modifiée");await page.locator("#a3-save").click();await success();assert.equal(data.records.find(r=>r.id===copy.id).block.trip.comment,"Copie modifiée");assert.equal(JSON.stringify(data.records.find(r=>r.id===imported.id)),savedOriginal);
+ await page.locator('[data-stage="4"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();
  await page.locator("#a3-fusion-back").click();await success();
  assert.equal(data.records.find(r=>r.id===imported.id).block.stage,3);
  assert.equal(JSON.stringify(data.records.find(r=>r.id===imported.id).block.trip),savedTrip);

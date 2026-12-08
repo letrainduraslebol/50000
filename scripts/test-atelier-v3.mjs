@@ -32,3 +32,10 @@ const viaTrip=cleanTrip({...t,via:"  culOz "});assert.equal(viaTrip.via,"CULOZ")
 const viaBlocks=new Map(blocks);viaBlocks.set("a",{stage:6,trip:viaTrip});const viaRows=familyRows("51100","PGLYN",g,[g],viaBlocks,stops);assert.ok(viaRows.some(r=>r[2]==="D5550"&&r[5]==="A ↔ B (VIA CULOZ)"));assert.ok(viaRows.some(r=>r[2]==="D5650"&&r[5].includes("B → A (VIA CULOZ)")));
 
 const noted=cleanTrip({...t,via:"VIA CULOZ",comment:"  Omnibus  "});assert.equal(noted.comment,"Omnibus");assert.equal(noted.via,"CULOZ");assert.equal(noted.title,"A ↔ B (VIA CULOZ)");assert.equal(fusion([noted,{...noted,comment:"Semi-direct"}]).comment,"Omnibus / Semi-direct");assert.equal(fusion([noted,{...noted,comment:"omnibus"}]).comment,"omnibus");const privateBlocks=new Map(blocks);privateBlocks.set("a",{stage:6,trip:noted});const {makeSnapshot}=await import("../50000-atelier-v3.mjs");assert.ok(!JSON.stringify(makeSnapshot("51100","PGLYN",g,[g],privateBlocks,stops,{})).includes("Omnibus"));
+
+const {duplicateBlock}=await import("../50000-atelier-v3.mjs");
+const original={id:"source",sourceKind:"fusion",perimeterCode:"51100",stage:6,trip:noted,groupId:"g",consumedBy:"old",sourceIds:["a","b"],signatures:["sig"],reverseProposed:true};
+const originalJSON=JSON.stringify(original),copy=duplicateBlock(original,"copie-test","51100");
+assert.equal(copy.id,"copie-test");assert.equal(copy.stage,3);assert.equal(copy.copiedFrom,original.id);assert.equal(copy.perimeterCode,"51100");assert.deepEqual(copy.trip,noted);assert.equal(copy.reverseProposed,true);assert.deepEqual(copy.sourceIds,[]);assert.equal(copy.groupId,undefined);assert.equal(copy.consumedBy,undefined);assert.equal(copy.signatures,undefined);
+copy.trip.first.push("C");copy.trip.comment="Autre";assert.equal(JSON.stringify(original),originalJSON);
+assert.throws(()=>duplicateBlock(original,original.id,"51100"));

@@ -149,3 +149,10 @@ export function makeSnapshot(p,pc,g,groups,blocks,stops,refs){
  children[0].rowsFormat="atelier3";children[0].nomenclatureRows=rows;
  return {id:g.id,family:"SF",code:g.founderCode,call:g.call,name:g.name,dessertes:[],children,perimeter:pc,perimeterCode:p,variants:[...new Set(g.slots.map(s=>s.code))].sort(),publicRef:refs.publicRef,adminRef:refs.adminRef,published:true};
 }
+
+// A copy has its own identity and progress. It does not inherit membership,
+// publication, source-consumption, import signatures or any code allocation.
+export function duplicateBlock(source,id,perimeterCode,trip=source.trip){
+ if(!source?.id||!id||id===source.id||!perimeterCode||!trip)throw Error("Bloc à dupliquer non valide.");
+ return {id,sourceKind:"duplication",copiedFrom:source.id,perimeterCode,stage:3,trip:cleanTrip(trip),sourceIds:[],reverseProposed:!!source.reverseProposed,stageProposal:!!source.stageProposal};
+}
