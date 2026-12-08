@@ -63,10 +63,10 @@ try{
    return {rm:info(".row-rm"),sg:info(".row-sg"),pl:info(".row-pl"),gap:sg.getBoundingClientRect().top-rm.getBoundingClientRect().bottom,margin:parseFloat(getComputedStyle(rm.closest("table")).marginBottom),color:getComputedStyle(rm).color,background:getComputedStyle(rm).backgroundColor};
   });
   assert.ok(sizes.rm.size>sizes.sg.size&&sizes.sg.size>sizes.pl.size);
-  assert.ok(sizes.rm.height>=54&&sizes.sg.height>=42&&sizes.sg.height>sizes.pl.height);
-  assert.ok(sizes.gap>=26);assert.equal(sizes.margin,26);assert.equal(sizes.color,"rgb(255, 205, 60)");assert.equal(sizes.background,"rgb(0, 43, 89)");
+  assert.ok(sizes.rm.height>=46&&sizes.sg.height>=38&&sizes.sg.height>sizes.pl.height);
+  assert.ok(sizes.gap>=22);assert.equal(sizes.margin,22);assert.equal(sizes.color,"rgb(0, 43, 89)");assert.equal(sizes.background,"rgb(255, 255, 255)");
  }
- await page.goto(origin+"/00554");await page.locator("#ref-search").fill("PLSET");assert.equal(await page.locator("[data-notion]:visible").count(),1);assert.equal(await page.locator(".doc-region:visible .doc-table").first().evaluate(n=>getComputedStyle(n).marginBottom),"10px");
+ await page.goto(origin+"/00554");await page.locator("#ref-search").fill("PLSET");assert.equal(await page.locator("[data-notion]:visible").count(),1);assert.equal(await page.locator(".doc-region:visible .doc-table").first().evaluate(n=>getComputedStyle(n).marginBottom),"14px");
  await page.goto(origin+"/00980");await page.locator(".a3-home a").first().waitFor();assert.equal(await page.locator(".a3-home a").count(),4);await page.locator("#a3-github-check").click();await page.getByText("GITHUB CONNECTÉ",{exact:false}).waitFor();await page.locator("#github-mode-switch").click();await page.waitForURL("**/00983");assert.equal(data.records.length,0);
  await page.goto(origin+"/00983");await page.locator(".a3-perims a").first().waitFor();assert.equal(await page.locator(".a3-perims a").count(),57);
  assert.equal(await page.locator(".a3-sector").count(),19);

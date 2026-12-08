@@ -1,42 +1,53 @@
 
-#app.nomenclature-doc{font-family:Poppins,Arial,sans-serif;color:#002B59;background:#fff;padding:0;max-width:none}
-.nomenclature-doc .doc-search{margin:0 0 16px}
-.nomenclature-doc .doc-search label{display:block;font-weight:700;color:#002B59;margin-bottom:5px}
-.nomenclature-doc .doc-search input{box-sizing:border-box;width:100%;max-width:560px;border:1.5px solid #002B59;border-radius:0;background:#fff;color:#002B59;font:inherit;padding:9px}
-.nomenclature-doc #ref-count{font-size:13px;margin:6px 0 0}
+/* Nomenclature publique 00554 — hiérarchie légère, sans encadrements massifs. */
+#app.nomenclature-doc{font-family:Poppins,Arial,sans-serif;color:#002B59;background:#fff;padding:0;max-width:none;--doc-blue:#002B59;--doc-yellow:#FFCD3C;--doc-rule:#dce4ec;--doc-tint:#f3f6f9}
+.nomenclature-doc .doc-search{margin:0 0 18px}
+.nomenclature-doc .doc-search label{display:block;font-size:12px;font-weight:600;color:var(--doc-blue);margin-bottom:6px}
+.nomenclature-doc .doc-search input{box-sizing:border-box;width:100%;max-width:560px;border:1px solid #aebdcb;border-radius:5px;background:#fff;color:var(--doc-blue);font:inherit;padding:9px 12px}
+.nomenclature-doc .doc-search input:focus{outline:2px solid var(--doc-blue);outline-offset:2px}
+.nomenclature-doc #ref-count{font-size:12px;margin:6px 0 0;color:#52677b}
 .nomenclature-doc #ref-services{overflow-x:auto}
-.nomenclature-doc .doc-region{margin:0 0 24px;min-width:660px;border:0;background:transparent;padding:0}
-.nomenclature-doc .doc-table{width:100%;table-layout:fixed;border-collapse:collapse;border:2px solid #002B59;margin:0 0 10px;color:#002B59;font-size:13.333px;line-height:1.25;background:#fff}
+.nomenclature-doc .doc-region{margin:0 0 30px;min-width:660px;border:0;background:transparent;padding:0}
+.nomenclature-doc .doc-table{width:100%;table-layout:fixed;border-collapse:collapse;border:0;margin:0 0 14px;color:var(--doc-blue);font-size:13px;line-height:1.4;background:#fff}
 .nomenclature-doc .doc-short{width:9.21%}
 .nomenclature-doc .doc-name{width:63.16%}
-.nomenclature-doc .doc-table th,.nomenclature-doc .doc-table td{height:28px;box-sizing:border-box;padding:4px 6px;border:0;vertical-align:middle;text-align:center;white-space:normal;color:inherit;background:transparent}
+.nomenclature-doc .doc-table th,.nomenclature-doc .doc-table td{height:30px;box-sizing:border-box;padding:6px 7px;border:0;border-bottom:1px solid var(--doc-rule);vertical-align:middle;text-align:center;white-space:normal;color:inherit;background:transparent;font-variant-numeric:tabular-nums}
 .nomenclature-doc .doc-table th:last-child,.nomenclature-doc .doc-table td:last-child{text-align:left}
-.nomenclature-doc .doc-table thead{background:#FFCD3C;color:#002B59;font-weight:700}
-.nomenclature-doc .doc-table tr.row-rm,.nomenclature-doc .doc-table tr.row-sg{background:#002B59;color:#FFCD3C;font-weight:700}
-.nomenclature-doc .doc-table tr.row-sc{background:#002B59;color:#fff;font-weight:700}
-.nomenclature-doc .doc-table tr.row-pg,.nomenclature-doc .doc-table tr.row-pc{background:#fff;color:#002B59;font-weight:700}
-.nomenclature-doc .doc-table tr.row-pl{background:#fff;color:#002B59;font-weight:400}
+.nomenclature-doc .doc-table thead{background:#fff;color:var(--doc-blue);font-size:11px;font-weight:600;letter-spacing:.025em}
+.nomenclature-doc .doc-table thead th{height:29px;border-bottom:2px solid var(--doc-yellow)}
+/* RM : titre affirmé, fond blanc, un filet jaune plutôt qu'un grand aplat. */
+.nomenclature-doc .doc-table tr.row-rm{background:#fff;color:var(--doc-blue);font-size:17px;font-weight:700;line-height:1.35}
+.nomenclature-doc .doc-table tr.row-rm>td{height:46px;padding:9px 7px;border-bottom:1px solid var(--doc-rule)}
+.nomenclature-doc .doc-table tr.row-rm>td:first-child{box-shadow:inset 4px 0 var(--doc-yellow)}
+.nomenclature-doc .doc-table:has(>tbody>tr.row-rm:not([hidden])){margin-bottom:22px}
+/* SG et SC : bandes très claires, deux niveaux de lecture distincts. */
+.nomenclature-doc .doc-table tr.row-sg{background:var(--doc-tint);color:var(--doc-blue);font-size:14.5px;font-weight:700}
+.nomenclature-doc .doc-table tr.row-sg>td{height:38px;padding:7px;border-bottom:1px solid var(--doc-rule)}
+.nomenclature-doc .doc-table tr.row-sg>td:first-child{box-shadow:inset 3px 0 var(--doc-blue)}
+.nomenclature-doc .doc-table tr.row-sc{background:#f8fafc;color:var(--doc-blue);font-size:13.5px;font-weight:600}
+.nomenclature-doc .doc-table tr.row-sc>td{height:34px;border-top:1px solid var(--doc-rule)}
+.nomenclature-doc .doc-table tr.row-sc>td:first-child{box-shadow:inset 3px 0 var(--doc-yellow)}
+.nomenclature-doc .doc-table tr.row-pg,.nomenclature-doc .doc-table tr.row-pc{background:#fff;color:var(--doc-blue);font-weight:700}
+.nomenclature-doc .doc-table tr.row-pl{background:#fff;color:var(--doc-blue);font-weight:400}
 .nomenclature-doc .doc-table tr.row-pl td:nth-child(4){font-weight:700}
 .nomenclature-doc .doc-table a{color:inherit;font-weight:inherit;text-decoration:none}
-.nomenclature-doc .doc-table a:hover,.nomenclature-doc .doc-table a:focus-visible{text-decoration:underline}
+.nomenclature-doc .doc-table tbody tr:hover{background:#fff9e7}
+.nomenclature-doc .doc-table a:hover,.nomenclature-doc .doc-table a:focus-visible{text-decoration:underline;text-underline-offset:3px}
 .nomenclature-doc [hidden]{display:none!important}
-
-.nomenclature-doc .doc-table tr.row-service-root{background:#002B59;color:#FFCD3C;font-weight:700}
-.nomenclature-doc .doc-table tr.row-service-head{background:#fff;color:#002B59;font-weight:700}
-.nomenclature-doc .doc-table tr.row-service-stop{background:#fff;color:#002B59;font-weight:400}
-.nomenclature-doc .doc-pub-status{margin:0 0 12px;color:#002B59}
+/* Services publiés : même logique, sans modifier la codification. */
+.nomenclature-doc .doc-table tr.row-service-root{background:var(--doc-tint);color:var(--doc-blue);font-weight:700}
+.nomenclature-doc .doc-table tr.row-service-root>td:first-child{box-shadow:inset 3px 0 var(--doc-yellow)}
+.nomenclature-doc .doc-table tr.row-service-head{background:#fff;color:var(--doc-blue);font-weight:700}
+.nomenclature-doc .doc-table tr.row-service-stop{background:#fff;color:var(--doc-blue);font-weight:400}
+.nomenclature-doc .doc-table tr.row-service-stop>td{height:27px;padding-top:4px;padding-bottom:4px}
+.nomenclature-doc .doc-pub-status{margin:0 0 12px;color:var(--doc-blue)}
 .nomenclature-doc .doc-export{font-family:Poppins,Arial,sans-serif}
-
-.nomenclature-doc .doc-six .doc-short{width:10%}.nomenclature-doc .doc-six .doc-name{width:50%}.nomenclature-doc .doc-six tr.row-pl td:nth-child(4){font-weight:400}.nomenclature-doc .doc-six tr.row-pl td:nth-child(5){font-weight:700}
-
-/* Hiérarchie territoriale 00554 : regroupement > secteur gestionnaire > périmètre. */
-.nomenclature-doc .doc-table tr.row-rm{font-size:18px;line-height:1.35}
-.nomenclature-doc .doc-table tr.row-rm>td{height:54px;padding:10px 6px}
-.nomenclature-doc .doc-table tr.row-sg{font-size:15.5px;line-height:1.35}
-.nomenclature-doc .doc-table tr.row-sg>td{height:42px;padding:8px 6px}
-.nomenclature-doc .doc-table:has(>tbody>tr.row-rm:not([hidden])){margin-bottom:26px}
+.nomenclature-doc .doc-six .doc-short{width:10%}
+.nomenclature-doc .doc-six .doc-name{width:50%}
+.nomenclature-doc .doc-six tr.row-pl td:nth-child(4){font-weight:400}
+.nomenclature-doc .doc-six tr.row-pl td:nth-child(5){font-weight:700}
 @media(max-width:720px){
  .nomenclature-doc .doc-table tr.row-rm{font-size:16px}
- .nomenclature-doc .doc-table tr.row-sg{font-size:15px}
- .nomenclature-doc .doc-table tr.row-rm>td,.nomenclature-doc .doc-table tr.row-sg>td{padding-left:3px;padding-right:3px}
+ .nomenclature-doc .doc-table tr.row-sg{font-size:14px}
+ .nomenclature-doc .doc-table th,.nomenclature-doc .doc-table td{padding-left:4px;padding-right:4px}
 }
