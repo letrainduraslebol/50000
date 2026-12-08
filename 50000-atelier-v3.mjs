@@ -34,9 +34,20 @@ export function cleanTrip(t){
  const trip={origin:clean(x.origin),stage:clean(x.stage),terminus:clean(x.terminus),first:(t.first||[]).map(clean),second:(t.second||[]).map(clean)};
  return {...trip,...designations(trip)};
 }
-export function checkTrip(t,stops){
+export const needsStage=t=>(t.first?.length||0)>2||(t.second?.length||0)>2;
+export function stageCandidates(t){
+ const b=new Set((t.second||[]).slice(1,-1).map(normal));
+ return [...new Map((t.first||[]).slice(1,-1).filter(n=>n&&b.has(normal(n))).map(n=>[normal(n),n])).values()];
+}
+export function recoverStage(t,source){
+ if(t.stage||!needsStage(t))return {trip:t,proposed:false};
+ const candidates=stageCandidates(t),stage=source?.stage||(candidates.length===1?candidates[0]:"");
+ return {trip:stage?cleanTrip({...t,stage}):t,proposed:!!stage};
+}
+export function checkTrip(t,stops,requireStage=true){
  validateStops(t.first,t.second);
  if(!t.origin||!t.terminus)throw Error("L’origine et le terminus sont nécessaires.");
+ if(requireStage&&needsStage(t)&&!String(t.stage||"").trim())throw Error("ÉTAPE À RENSEIGNER : ce trajet dessert des arrêts intermédiaires. Indiquez son étape dans la désignation.");
  if(t.first.some((x,i)=>t.first.slice(0,i).some(n=>normal(n)===normal(x)))||t.second.some((x,i)=>t.second.slice(0,i).some(n=>normal(n)===normal(x))))throw Error("Un arrêt est répété dans un sens. Contrôlez le trajet.");
  if(stops)for(const s of [...t.first,...t.second])if(!stops.get(normal(s)))throw Error("APPEL absent ou ambigu pour "+s+". Vérifiez le référentiel 00954.");
  return true;

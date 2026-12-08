@@ -1,4 +1,4 @@
-import * as C from "./50000-atelier-v3.mjs";
+import * as C from "./50000-atelier-v3.mjs?v=20261208-3";
 import {normal,designations} from "./50000-atelier.mjs";
 const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const $=id=>document.getElementById(id);
@@ -12,21 +12,23 @@ const blockState=b=>b.consumedBy?"FUSIONNÉ":b.groupId?"RASSEMBLÉ":b.cancelled?
 const active=b=>!b.cancelled&&!b.consumedBy;
 const value=(id)=>$(id)?.value||"";
 const uuid=()=>crypto.randomUUID();
-const tripLabel=b=>b?.trip?.title||"Trajet introuvable";
+const visibleDesignations=t=>designations(C.needsStage(t)&&!t.stage?{...t,stage:"ÉTAPE À RENSEIGNER"}:t);
+const tripLabel=b=>b?.trip?visibleDesignations(b.trip).title:"Trajet introuvable";
+const stageNotice=b=>b.stageProposal?'<p class="a3-warning">ÉTAPE PROPOSÉE : '+esc(b.trip.stage)+' — vérifiez ou corrigez cette étape avant de poursuivre.</p>':C.needsStage(b.trip)&&!b.trip.stage?'<p class="a3-warning">ÉTAPE À RENSEIGNER — ce trajet comporte des arrêts intermédiaires.</p>':"";
 function table(rows){return '<div class="a3-table-wrap"><table class="a3-table"><thead><tr>'+["RACINE","CODE","ORDRE","RATTACHEMENT","APPEL","DÉSIGNATION"].map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(/^[DHLQ]\d{2}00$/.test(r[2])&&r[4].startsWith("SF")?"a3-root":/^(?:A|B|C)/.test(r[2])?"a3-territory":r[2].endsWith("00")||r[2].endsWith("50")?"a3-head":"")+'">'+r.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';}
-function readOnly(t){const d=designations(t);return '<h3>'+esc(d.title)+'</h3><div class="a3-directions">'+[["SENS 1",d.title1,t.first],["SENS 2",d.title2,t.second]].map(([l,name,seq])=>'<div><h4>'+l+' — '+esc(name)+'</h4><ol>'+seq.map(n=>'<li>'+esc(n)+'</li>').join("")+'</ol></div>').join("")+'</div>';}
+function readOnly(t){const d=visibleDesignations(t);return '<h3>'+esc(d.title)+'</h3><div class="a3-directions">'+[["SENS 1",d.title1,t.first],["SENS 2",d.title2,t.second]].map(([l,name,seq])=>'<div><h4>'+l+' — '+esc(name)+'</h4><ol>'+seq.map(n=>'<li>'+esc(n)+'</li>').join("")+'</ol></div>').join("")+'</div>';}
 function editor(t,reference){
- const d=designations(t);
- return '<div class="a3-editor"><div class="a3-fields">'+["origin","stage","terminus"].map((k,i)=>'<label>'+["ORIGINE","ÉTAPE (facultative)","TERMINUS"][i]+'<input id="a3-'+k+'" value="'+esc(t[k]||"")+'"></label>').join("")+'</div><h3 id="a3-title">'+esc(d.title)+'</h3><div class="a3-directions">'+["first","second"].map((k,i)=>'<div data-direction="'+k+'"><h4 id="a3-dir-'+k+'">'+esc(i?d.title2:d.title1)+'</h4><div class="a3-stops">'+t[k].map((n,j)=>stopRow(n,j)).join("")+'</div><button type="button" class="secondary" data-stop-action="add">+ AJOUTER UN ARRÊT</button></div>').join("")+'</div><datalist id="a3-stop-list">'+reference.map(e=>'<option value="'+esc(e.name)+'">'+esc(e.call)+'</option>').join("")+'</datalist></div>';
+ const d=visibleDesignations(t);
+ return '<div class="a3-editor"><div class="a3-fields">'+["origin","stage","terminus"].map((k,i)=>'<label>'+["ORIGINE","ÉTAPE","TERMINUS"][i]+'<input id="a3-'+(k==="stage"?"trip-stage":k)+'" value="'+esc(t[k]||"")+'"'+(k==="stage"?' list="a3-stage-options" placeholder="Indiquer l’étape du trajet"':"")+'></label>').join("")+'</div><datalist id="a3-stage-options">'+C.stageCandidates(t).map(n=>'<option value="'+esc(n)+'"></option>').join("")+'</datalist><p class="a3-stage-rule">L’étape est obligatoire si le trajet dessert un arrêt intermédiaire. Elle reste librement modifiable ; le titre des deux sens est actualisé automatiquement.</p><h3 id="a3-title">'+esc(d.title)+'</h3><div class="a3-directions">'+["first","second"].map((k,i)=>'<div data-direction="'+k+'"><h4 id="a3-dir-'+k+'">'+esc(i?d.title2:d.title1)+'</h4><div class="a3-stops">'+t[k].map((n,j)=>stopRow(n,j)).join("")+'</div><button type="button" class="secondary" data-stop-action="add">+ AJOUTER UN ARRÊT</button></div>').join("")+'</div><datalist id="a3-stop-list">'+reference.map(e=>'<option value="'+esc(e.name)+'">'+esc(e.call)+'</option>').join("")+'</datalist></div>';
 }
 function stopRow(n,i){return '<div class="a3-stop"><span>'+Number(i+1)+'</span><input aria-label="Arrêt '+(i+1)+'" list="a3-stop-list" value="'+esc(n)+'"><button type="button" class="secondary" data-stop-action="up" aria-label="Monter">↑</button><button type="button" class="secondary" data-stop-action="down" aria-label="Descendre">↓</button><button type="button" class="danger" data-stop-action="delete" aria-label="Supprimer">×</button></div>';}
-function readTrip(){return C.cleanTrip({origin:value("a3-origin"),stage:value("a3-stage"),terminus:value("a3-terminus"),...Object.fromEntries(["first","second"].map(k=>[k,[...document.querySelectorAll('[data-direction="'+k+'"] .a3-stop input')].map(e=>e.value.trim())]))});}
+function readTrip(){return C.cleanTrip({origin:value("a3-origin"),stage:value("a3-trip-stage"),terminus:value("a3-terminus"),...Object.fromEntries(["first","second"].map(k=>[k,[...document.querySelectorAll('[data-direction="'+k+'"] .a3-stop input')].map(e=>e.value.trim())]))});}
 let editorDirty=false;
 const discardOk=()=>!editorDirty||confirm("Des modifications ne sont pas enregistrées. Les abandonner ?");
 window.addEventListener("beforeunload",e=>{if(editorDirty){e.preventDefault();e.returnValue="";}});
 function wireEditor(host){
  editorDirty=false;
- host.oninput=()=>{editorDirty=true;const t=readTrip();$("a3-title").textContent=t.title;$("a3-dir-first").textContent=t.title1;$("a3-dir-second").textContent=t.title2;};
+ host.oninput=()=>{editorDirty=true;const d=visibleDesignations(readTrip());$("a3-title").textContent=d.title;$("a3-dir-first").textContent=d.title1;$("a3-dir-second").textContent=d.title2;};
  host.onclick=e=>{const b=e.target.closest("[data-stop-action]");if(!b)return;editorDirty=true;const d=b.closest("[data-direction]"),list=d.querySelector(".a3-stops"),r=b.closest(".a3-stop"),action=b.dataset.stopAction;
  if(action==="add"){list.insertAdjacentHTML("beforeend",stopRow("",list.children.length));list.lastElementChild.querySelector("input").focus();}
  if(action==="delete")r.remove();if(action==="up"&&r.previousElementSibling)list.insertBefore(r,r.previousElementSibling);if(action==="down"&&r.nextElementSibling)list.insertBefore(r.nextElementSibling,r);
@@ -46,7 +48,16 @@ export async function collectBlocks(api){
  for(const r of s.records.values())if(r.type==="desserte"&&!r.fusionCancelled&&!(r.sources||[]).length){
   map.set(r.id,{id:r.id,sourceKind:"ancien bloc indépendant",perimeterCode:r.perimeterCode,stage:3,trip:C.cleanTrip(r),reverseProposed:!!r.reverseProposed,sourceIds:[r.id]});
  }
- for(const r of s.records.values())if(r.recordKind==="atelier3-bloc")map.set(r.blockId,{...r.block,id:r.blockId});
+ for(const r of s.records.values())if(r.recordKind==="atelier3-bloc"){
+  const old=map.get(r.blockId),b={...r.block,id:r.blockId};
+  const recovered=C.recoverStage(b.trip,old?.trip);
+  map.set(b.id,{...b,trip:recovered.trip,stageProposal:!!b.stageProposal||recovered.proposed});
+ }
+ for(const [id,b] of map){
+  if(b.trip.stage)continue;
+  const recovered=C.recoverStage(b.trip);
+  if(recovered.proposed)map.set(id,{...b,trip:recovered.trip,stageProposal:true});
+ }
  return map;
 }
 export function collectGroups(api){return [...api.data().records.values()].filter(r=>r.recordKind==="atelier3-groupe").map(r=>({...r.group,id:r.groupId}));}
@@ -89,7 +100,7 @@ export async function renderWork(api,phase,current){
    const candidates=api.compare(parsed).groups.flatMap(g=>g.variants).filter(v=>!existing.has(v.signature));
    const paired=C.pairImports(candidates),items=[];
    for(const v of paired){const id="import-"+(await hash(JSON.stringify(v.signatures))).slice(0,40);if(!blocks.has(id))items.push({id,sourceKind:"import",stage:2,perimeterCode:"",trip:v.trip,signatures:v.signatures,sourceRoutes:v.sourceRoutes,sourceIds:[],reverseProposed:v.reverseProposed,sourceFile:f.name});}
-   $("a3-import-preview").innerHTML='<p>'+items.length+' nouveaux blocs — '+paired.filter(x=>x.reverseProposed).length+' retours proposés à contrôler.</p>'+btn("a3-import-save","ENVOYER AU TRI","accent")+'<div class="a3-blocks">'+items.slice(0,10).map(b=>readOnly(b.trip)).join("")+'</div>';
+   $("a3-import-preview").innerHTML='<p>'+items.length+' nouveaux blocs — '+paired.filter(x=>x.reverseProposed).length+' retours proposés à contrôler.</p>'+btn("a3-import-save","ENVOYER AU TRI","accent")+'<div class="a3-blocks">'+items.slice(0,10).map(b=>stageNotice(b)+readOnly(b.trip)).join("")+'</div>';
    $("a3-import-save").disabled=!items.length;
    $("a3-import-save").onclick=()=>run(async()=>{for(let i=0;i<items.length;i+=40){await save(items.slice(i,i+40).map(blockItem));status(Math.min(i+40,items.length)+" / "+items.length+" blocs enregistrés.");}location.assign("/00982");});
    status("Analyse terminée — aucun enregistrement effectué.");
@@ -106,7 +117,7 @@ export async function renderWork(api,phase,current){
    if(!b){host.innerHTML="<p>Aucun bloc à trier.</p>";return;}
    host.innerHTML='<p class="a3-state">'+esc(blockState(b))+'</p>'+editor(b.trip,ref)+'<label>PÉRIMÈTRE DE DESTINATION</label>'+selectPerim("a3-target",b.perimeterCode)+btn("a3-assign","AFFECTER ET PASSER AU SUIVANT","accent");
    wireEditor(host);
-   $("a3-assign").onclick=()=>run(async()=>{const p=value("a3-target"),t=readTrip();if(!p)throw Error("Choisissez le périmètre.");if(b.groupId||b.stage>3)throw Error("Ce bloc est déjà engagé dans l’atelier. Reprenez-le à son étape.");C.checkTrip(t);const next={...b,perimeterCode:p,stage:3,trip:t};const items=[blockItem(next)];if(b.sourceKind==="historique")items.push(api.assignment(b.id,p));const msg=await save(items);editorDirty=false;chosen="";draw();status(msg);});
+   $("a3-assign").onclick=()=>run(async()=>{const p=value("a3-target"),t=readTrip();if(!p)throw Error("Choisissez le périmètre.");if(b.groupId||b.stage>3)throw Error("Ce bloc est déjà engagé dans l’atelier. Reprenez-le à son étape.");C.checkTrip(t,null,false);const next={...b,perimeterCode:p,stage:3,trip:t,stageProposal:false};const items=[blockItem(next)];if(b.sourceKind==="historique")items.push(api.assignment(b.id,p));const msg=await save(items);editorDirty=false;chosen="";draw();status(msg);});
   }
   $("a3-filter").oninput=draw;$("a3-show-assigned").onchange=e=>{showAssigned=e.target.checked;draw();};$("a3-tri-list").onclick=e=>{const b=e.target.closest("[data-tri-id]");if(b&&discardOk()){chosen=b.dataset.triId;draw();}};draw();return;
  }
@@ -148,7 +159,7 @@ export async function renderWork(api,phase,current){
   const host=$("a3-stage"),list=eligible(stage).filter(b=>normal(tripLabel(b)+" "+b.trip.first.join(" ")+" "+b.trip.second.join(" ")).includes(normal(examQuery)));
   if(!draft&&!list.some(b=>b.id===selectedId))selectedId=list[0]?.id||"";
   const b=draft||blocks.get(selectedId);
-  host.innerHTML='<h3>'+stageTitles[stage]+'</h3><div class="a3-actions">'+(stage===3?btn("a3-new","CRÉER UN BLOC","secondary"):"")+'<label>RECHERCHER UN BLOC<input id="a3-exam-filter" type="search" value="'+esc(examQuery)+'"></label><label>BLOC À EXAMINER<select id="a3-block-select"><option value="">Choisir</option>'+opts(list.map(x=>[x.id,tripLabel(x)]),selectedId)+'</select></label></div>'+(b?'<p class="a3-state">'+esc(draft?"NOUVEAU BLOC":blockState(b))+' — '+(list.findIndex(x=>x.id===b.id)+1)+' / '+list.length+'</p>'+(b.reverseProposed?'<p class="a3-warning">Le sens 2 est proposé par inversion : contrôlez-le avant validation.</p>':'')+'<div id="a3-editor-host">'+editor(b.trip,ref)+'</div><div class="a3-actions">'+btn("a3-prev","PRÉCÉDENT","secondary")+btn("a3-save","ENREGISTRER SANS VALIDER","secondary")+btn("a3-next","SUIVANT SANS VALIDER","secondary")+btn("a3-validate","VALIDER ET PASSER AU SUIVANT","accent")+'</div>'+(stage===3?'<div class="a3-actions"><label>RÉAFFECTER À UN AUTRE PÉRIMÈTRE'+selectPerim("a3-target",p)+'</label>'+btn("a3-reassign","RÉAFFECTER","danger")+'</div>':b.sourceKind==="fusion"?btn("a3-cancel","ANNULER LA FUSION","danger"):""):'<p>Aucun bloc restant à examiner à cette étape.</p>'+btn("a3-go-next","OUVRIR L’ÉTAPE SUIVANTE","accent"));
+  host.innerHTML='<h3>'+stageTitles[stage]+'</h3><div class="a3-actions">'+(stage===3?btn("a3-new","CRÉER UN BLOC","secondary"):"")+'<label>RECHERCHER UN BLOC<input id="a3-exam-filter" type="search" value="'+esc(examQuery)+'"></label><label>BLOC À EXAMINER<select id="a3-block-select"><option value="">Choisir</option>'+opts(list.map(x=>[x.id,tripLabel(x)]),selectedId)+'</select></label></div>'+(b?'<p class="a3-state">'+esc(draft?"NOUVEAU BLOC":blockState(b))+' — '+(list.findIndex(x=>x.id===b.id)+1)+' / '+list.length+'</p>'+(b.reverseProposed?'<p class="a3-warning">Le sens 2 est proposé par inversion : contrôlez-le avant validation.</p>':'')+stageNotice(b)+'<div id="a3-editor-host">'+editor(b.trip,ref)+'</div><div class="a3-actions">'+btn("a3-prev","PRÉCÉDENT","secondary")+btn("a3-save","ENREGISTRER SANS VALIDER","secondary")+btn("a3-next","SUIVANT SANS VALIDER","secondary")+btn("a3-validate","VALIDER ET PASSER AU SUIVANT","accent")+'</div>'+(stage===3?'<div class="a3-actions"><label>RÉAFFECTER À UN AUTRE PÉRIMÈTRE'+selectPerim("a3-target",p)+'</label>'+btn("a3-reassign","RÉAFFECTER","danger")+'</div>':b.sourceKind==="fusion"?btn("a3-cancel","ANNULER LA FUSION","danger"):""):'<p>Aucun bloc restant à examiner à cette étape.</p>'+btn("a3-go-next","OUVRIR L’ÉTAPE SUIVANTE","accent"));
   $("a3-exam-filter").onchange=e=>{if(!discardOk()){e.target.value=examQuery;return;}examQuery=e.target.value;draft=null;drawExamine();};$("a3-block-select").onchange=e=>{if(!discardOk()){e.target.value=selectedId;return;}draft=null;selectedId=e.target.value;drawExamine();};
   if($("a3-new"))$("a3-new").onclick=()=>{if(!discardOk())return;draft={id:"manuel-"+uuid(),sourceKind:"manuel",perimeterCode:p,stage:3,trip:newTrip(),sourceIds:[]};selectedId="";drawExamine();};
   if(!b){$("a3-go-next").onclick=()=>setStage(stage+1);return;}
@@ -156,27 +167,27 @@ export async function renderWork(api,phase,current){
   const go=dir=>{if(!discardOk())return;draft=null;selectedId=list[(Math.max(0,list.findIndex(x=>x.id===b.id))+dir+list.length)%list.length]?.id||"";drawExamine();};
   $("a3-prev").onclick=()=>go(-1);$("a3-next").onclick=()=>go(1);
   async function write(validate){
-   const t=readTrip();C.checkTrip(t,validate&&stage===5?stopMap:null);
-   const next={...b,trip:t,reverseProposed:validate?false:b.reverseProposed,stage:validate?stage+1:stage};
+   const t=readTrip();C.checkTrip(t,validate&&stage===5?stopMap:null,validate);
+   const next={...b,trip:t,stageProposal:false,reverseProposed:validate?false:b.reverseProposed,stage:validate?stage+1:stage};
    const msg=await save([blockItem(next)]);draft=null;selectedId=validate?"":next.id;render();status(msg);
   }
   $("a3-save").onclick=()=>run(()=>write(false));$("a3-validate").onclick=()=>run(()=>write(true));
-  if($("a3-reassign"))$("a3-reassign").onclick=()=>run(async()=>{const target=value("a3-target"),t=readTrip();if(!target||target===p)throw Error("Choisissez un autre périmètre.");C.checkTrip(t);if(!confirm("Réaffecter ce bloc ?"))return;const next={...b,trip:t,stage:3,perimeterCode:target};const items=[blockItem(next)];if(b.sourceKind==="historique")items.push(api.assignment(b.id,target));const msg=await save(items);draft=null;selectedId="";render();status(msg);});
+  if($("a3-reassign"))$("a3-reassign").onclick=()=>run(async()=>{const target=value("a3-target"),t=readTrip();if(!target||target===p)throw Error("Choisissez un autre périmètre.");C.checkTrip(t,null,false);if(!confirm("Réaffecter ce bloc ?"))return;const next={...b,trip:t,stageProposal:false,stage:3,perimeterCode:target};const items=[blockItem(next)];if(b.sourceKind==="historique")items.push(api.assignment(b.id,target));const msg=await save(items);draft=null;selectedId="";render();status(msg);});
   if($("a3-cancel"))$("a3-cancel").onclick=()=>run(async()=>{if(!confirm("Annuler cette fusion et rendre ses sources disponibles à l’étape 4 ?"))return;const src=b.sourceIds.map(id=>blocks.get(id));if(src.some(s=>!s||s.consumedBy!==b.id))throw Error("Sources modifiées ou introuvables.");const msg=await save([blockItem({...b,cancelled:true}),...src.map(s=>blockItem({...s,consumedBy:"",stage:4}))]);selectedId="";render();status(msg);});
  }
  function checkList(list){return '<div class="a3-picklist">'+list.map(b=>'<label class="a3-check '+(selected.has(b.id)?"picked":"")+'"><input type="checkbox" data-select-block="'+esc(b.id)+'" '+(selected.has(b.id)?"checked":"")+'><span>'+esc(tripLabel(b))+'<small>'+esc(blockState(b))+'</small></span></label>').join("")+'</div>';}
  function bindPick(fn){document.querySelectorAll("[data-select-block]").forEach(b=>b.onchange=()=>{if(b.checked)selected.add(b.dataset.selectBlock);else selected.delete(b.dataset.selectBlock);fn();});}
  function drawFusion(){
   const host=$("a3-stage"),list=eligible(4),chosen=list.filter(b=>selected.has(b.id));
-  host.innerHTML='<h3>FUSION DES BLOCS</h3><p>Sélectionnez les trajets qui empruntent réellement le même itinéraire. Le moteur ne connaît pas la géographie des lignes.</p><label>RECHERCHER<input id="a3-fusion-filter" type="search"></label><div id="a3-fusion-list">'+checkList(list)+'</div><div class="a3-actions">'+btn("a3-merge","PRÉPARER LA FUSION")+btn("a3-fusion-edit","MODIFIER UN BLOC","secondary")+btn("a3-keep","CONSERVER LES BLOCS INDÉPENDANTS","accent")+'</div><div id="a3-fusion-compare">'+chosen.map(b=>readOnly(b.trip)).join("")+'</div><div id="a3-fusion-editor"></div>';
-  function filtered(){const q=normal(value("a3-fusion-filter"));$("a3-fusion-list").innerHTML=checkList(list.filter(b=>normal(tripLabel(b)+" "+b.trip.first.join(" ")).includes(q)));bindPick(()=>{$("a3-fusion-compare").innerHTML=list.filter(b=>selected.has(b.id)).map(b=>readOnly(b.trip)).join("");$("a3-fusion-editor").innerHTML="";});}
+  host.innerHTML='<h3>FUSION DES BLOCS</h3><p>Sélectionnez les trajets qui empruntent réellement le même itinéraire. Le moteur ne connaît pas la géographie des lignes.</p><label>RECHERCHER<input id="a3-fusion-filter" type="search"></label><div id="a3-fusion-list">'+checkList(list)+'</div><div class="a3-actions">'+btn("a3-merge","PRÉPARER LA FUSION")+btn("a3-fusion-edit","MODIFIER UN BLOC","secondary")+btn("a3-keep","CONSERVER LES BLOCS INDÉPENDANTS","accent")+'</div><div id="a3-fusion-compare">'+chosen.map(b=>stageNotice(b)+readOnly(b.trip)).join("")+'</div><div id="a3-fusion-editor"></div>';
+  function filtered(){const q=normal(value("a3-fusion-filter"));$("a3-fusion-list").innerHTML=checkList(list.filter(b=>normal(tripLabel(b)+" "+b.trip.first.join(" ")).includes(q)));bindPick(()=>{$("a3-fusion-compare").innerHTML=list.filter(b=>selected.has(b.id)).map(b=>stageNotice(b)+readOnly(b.trip)).join("");$("a3-fusion-editor").innerHTML="";});}
   $("a3-fusion-filter").oninput=filtered;filtered();
   $("a3-fusion-edit").onclick=()=>{
    const picked=list.filter(b=>selected.has(b.id));if(picked.length!==1){status("Sélectionnez un seul bloc à modifier.",true);return;}
    const b=picked[0];$("a3-fusion-editor").innerHTML='<div id="a3-editor-host">'+editor(b.trip,ref)+'</div>'+btn("a3-fusion-edit-save","ENREGISTRER LE BLOC","accent");
-   wireEditor($("a3-editor-host"));$("a3-fusion-edit-save").onclick=()=>run(async()=>{const t=readTrip();C.checkTrip(t);const msg=await save([blockItem({...b,trip:t})]);render();status(msg);});
+   wireEditor($("a3-editor-host"));$("a3-fusion-edit-save").onclick=()=>run(async()=>{const t=readTrip();C.checkTrip(t);const msg=await save([blockItem({...b,trip:t,stageProposal:false})]);render();status(msg);});
   };
-  $("a3-keep").onclick=()=>run(async()=>{const picked=list.filter(b=>selected.has(b.id));if(!picked.length)throw Error("Sélectionnez un ou plusieurs blocs.");const msg=await save(picked.map(b=>blockItem({...b,stage:5})));selected.clear();render();status(msg);});
+  $("a3-keep").onclick=()=>run(async()=>{const picked=list.filter(b=>selected.has(b.id));if(!picked.length)throw Error("Sélectionnez un ou plusieurs blocs.");for(const b of picked)C.checkTrip(b.trip);const proposals=picked.filter(b=>b.stageProposal);if(proposals.length&&!confirm("Confirmer les étapes proposées ?\n"+proposals.map(b=>b.trip.title).join("\n")))return;const msg=await save(picked.map(b=>blockItem({...b,stage:5,stageProposal:false})));selected.clear();render();status(msg);});
   $("a3-merge").onclick=()=>{try{const picked=list.filter(b=>selected.has(b.id)),t=C.fusion(picked.map(b=>b.trip));$("a3-fusion-editor").innerHTML='<p class="a3-warning">'+(t.ambiguous?"Plusieurs ordres possibles : vérifiez et corrigez impérativement. ":"")+'Confirmez l’identité de l’itinéraire physique. Les sources ne seront pas supprimées.</p><div id="a3-editor-host">'+editor(t,ref)+'</div>'+btn("a3-merge-save","VALIDER LA FUSION ET TRANSMETTRE","accent");wireEditor($("a3-editor-host"));$("a3-merge-save").onclick=()=>run(async()=>{const trip=readTrip();C.checkTrip(trip);const id="fusion-"+uuid(),b={id,sourceKind:"fusion",perimeterCode:p,stage:5,trip,sourceIds:picked.map(x=>x.id)};if(!confirm("Confirmer cette fusion ?"))return;const msg=await save([blockItem(b),...picked.map(x=>blockItem({...x,consumedBy:id}))]);selected.clear();render();status(msg);});}catch(e){status(e.message,true);}};
  }
  function drawGroups(){
@@ -202,7 +213,7 @@ export async function renderWork(api,phase,current){
   document.querySelectorAll("[data-edit-member]").forEach(button=>button.onclick=()=>{
    const b=blocks.get(button.dataset.editMember);$("a3-slot-editor").innerHTML="";
    $("a3-member-editor").innerHTML='<div id="a3-editor-host">'+editor(b.trip,ref)+'</div>'+btn("a3-edit-member-save","ENREGISTRER LE TRAJET MODIFIÉ","accent");
-   wireEditor($("a3-editor-host"));$("a3-edit-member-save").onclick=()=>run(async()=>{const t=readTrip();C.checkTrip(t,stopMap);const msg=await save([blockItem({...b,trip:t}),groupItem({...g,status:"draft"})]);render();status(msg);});
+   wireEditor($("a3-editor-host"));$("a3-edit-member-save").onclick=()=>run(async()=>{const t=readTrip();C.checkTrip(t,stopMap);const msg=await save([blockItem({...b,trip:t,stageProposal:false}),groupItem({...g,status:"draft"})]);render();status(msg);});
   });
   $("a3-assigned").innerHTML='<div class="a3-table-wrap"><table class="a3-table"><thead><tr><th>CODE</th><th>ORDRE</th><th>APPEL</th><th>TRAJET</th><th>ACTION</th></tr></thead><tbody>'+g.slots.map((s,i)=>'<tr><td>'+esc(s.code)+'</td><td>'+esc(C.order(s.code,s.letter,1))+' / '+esc(C.order(s.code,s.letter,2))+'</td><td>'+esc(s.call)+'</td><td>'+esc(tripLabel(blocks.get(s.blockId)))+'</td><td><button type="button" data-slot-edit="'+i+'" class="secondary">MODIFIER</button><button type="button" data-slot-remove="'+i+'" class="danger">RETIRER</button></td></tr>').join("")+'</tbody></table></div>';
   const openSlot=(existing=null)=>{$("a3-member-editor").innerHTML="";

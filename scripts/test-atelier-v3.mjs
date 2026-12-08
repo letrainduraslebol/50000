@@ -22,3 +22,8 @@ const n={...g,founderCode:"51156",slots:[{...g.slots[0],code:"51156",family:"SN"
 const pairs=pairImports([{origin:"A",destination:"B",routeId:"r",signature:"1",stops:["A","B"]},{origin:"B",destination:"A",routeId:"r",signature:"2",stops:["B","A"]}]);assert.equal(pairs.length,1);assert.equal(pairs[0].reverseProposed,false);
 assert.deepEqual(fusion([{...t,terminus:"C",first:["A","C"],second:["C","A"]},{...t,terminus:"C",first:["A","B","C"],second:["C","B","A"]}]).first,["A","B","C"]);
 console.log("Codification, rattachements, SN, SW, imports et fusion : OK");
+
+const {checkTrip,cleanTrip,recoverStage}=await import("../50000-atelier-v3.mjs");
+const missing=cleanTrip({origin:"LYON",stage:"",terminus:"BELLEGARDE",first:["LYON-PART-DIEU","AMBÉRIEU-EN-BUGEY","TENAY-HAUTEVILLE","BELLEGARDE"],second:["BELLEGARDE","TENAY-HAUTEVILLE","AMBÉRIEU-EN-BUGEY","LYON-PART-DIEU"]});
+assert.throws(()=>checkTrip(missing),/ÉTAPE À RENSEIGNER/);
+const restored=recoverStage(missing,{stage:"TENAY-HAUTEVILLE"});assert.equal(restored.proposed,true);assert.equal(restored.trip.title,"LYON ↔ TENAY-HAUTEVILLE ↔ BELLEGARDE");assert.equal(restored.trip.title2,"BELLEGARDE → TENAY-HAUTEVILLE → LYON");assert.equal(checkTrip(restored.trip),true);assert.equal(recoverStage({...missing,stage:"AMBÉRIEU-EN-BUGEY"},{stage:"TENAY-HAUTEVILLE"}).proposed,false);assert.equal(checkTrip(t),true);
