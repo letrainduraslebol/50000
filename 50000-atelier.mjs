@@ -7,7 +7,8 @@ export function parts(t){
 }
 export function designations(t){
  const {origin,stage,terminus}=parts(t),a=[origin,stage,terminus].filter(Boolean);
- return {title:a.join(" ↔ "),title1:a.join(" → "),title2:[...a].reverse().join(" → ")};
+ const via=String(t.via??"").trim(),suffix=via?" (VIA "+via+")":"";
+ return {title:a.join(" ↔ ")+suffix,title1:a.join(" → ")+suffix,title2:[...a].reverse().join(" → ")+suffix};
 }
 // Fusion par ordre partiel : les contraintes de chaque liste sont conservées.
 // Si plusieurs ordres sont possibles, une proposition stable est affichée, jamais validée automatiquement.

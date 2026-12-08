@@ -1,5 +1,5 @@
 // Règles du nouvel atelier. Aucune écriture ni dépendance au navigateur.
-import {parts,designations,normal,mergePair} from "./50000-atelier.mjs";
+import {parts,designations,normal,mergePair} from "./50000-atelier.mjs?v=20261208-9";
 import {validateStops} from "./50000-travail.mjs";
 export const families=["SR","ST","SS","SD","SN"];
 export const letters={SR:"DEFGH",ST:"LMNOP",SS:"QRSTU",SD:"DEFGH",SN:"DEFGH"};
@@ -31,7 +31,7 @@ export function* blankRows(p,perimeterCall){
 }
 export function cleanTrip(t){
  const x=parts(t),clean=s=>String(s??"").trim().toUpperCase();
- const trip={origin:clean(x.origin),stage:clean(x.stage),terminus:clean(x.terminus),first:(t.first||[]).map(clean),second:(t.second||[]).map(clean)};
+ const trip={origin:clean(x.origin),stage:clean(x.stage),terminus:clean(x.terminus),via:clean(t.via),first:(t.first||[]).map(clean),second:(t.second||[]).map(clean)};
  return {...trip,...designations(trip)};
 }
 export const needsStage=t=>(t.first?.length||0)>2||(t.second?.length||0)>2;
@@ -58,9 +58,13 @@ export function stopMap(entries){
 export function fusion(trips){
  if(trips.length<2)throw Error("Sélectionnez au moins deux blocs.");
  let t=cleanTrip(trips[0]),ambiguous=false;
+ const vias=[...new Map(trips.map(x=>String(x.via??"").trim()).filter(Boolean).map(v=>[normal(v),v])).values()];
+ const viaConflict=vias.length>1;
+ if(!t.via&&vias.length===1)t.via=vias[0];
+ if(viaConflict){t.via="";ambiguous=true;}
  for(const x of trips.slice(1)){const merged=mergePair(t,x);ambiguous||=merged.ambiguous;t={...t,...merged};}
  if(normal(t.first[0])!==normal(trips[0].first[0])||normal(t.first.at(-1))!==normal(trips[0].first.at(-1)))ambiguous=true;
- return {...cleanTrip(t),ambiguous};
+ return {...cleanTrip(t),ambiguous,viaConflict};
 }
 // Un bloc importé ne mélange pas automatiquement plusieurs variantes. Un retour
 // manquant est une proposition explicite, à confirmer pendant l'examen.
