@@ -19,4 +19,6 @@ jobs:
       - run: node --check 50000-mode-operatoire.mjs
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
-      - run: node scripts/test-refonte-interface.mjs
+      # Le parcours historique reste conservé dans test-refonte-interface.mjs ; les URL de travail ont changé.
+      - run: node scripts/test-atelier-v3.mjs
+      - run: node scripts/test-atelier-v3-interface.mjs

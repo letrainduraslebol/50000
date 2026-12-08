@@ -80,6 +80,17 @@ try{
  await page.goto(origin+"/00554"+perim+"?service="+encodeURIComponent(g.groupId));await page.getByText("AAAAA",{exact:true}).first().waitFor();assert.match(await page.locator("#ref-services").innerText(),/SNABC/);assert.match(await page.locator("#ref-services thead").first().innerText(),/RATTACHEMENT/);
  await page.goto(origin+"/00984");await page.getByText("SERVICES FERROVIAIRES TEST",{exact:false}).first().waitFor();
  await page.locator("[data-show]").click();assert.match(await page.locator("[data-rows]").innerText(),/SNABC/);
+ // A new block and a fusion are saved without deleting the former sources.
+ await page.goto(origin+"/00983"+perim);await page.locator("#a3-new").waitFor();
+ async function create(t){await page.locator("#a3-new").click();await page.locator("#a3-origin").fill(t[0]);await page.locator("#a3-terminus").fill(t.at(-1));for(const [i,n] of t.entries()){if(i>=2)await page.locator('[data-direction="first"] [data-stop-action="add"]').click();await page.locator('[data-direction="first"] input').nth(i).fill(n);}for(const [i,n] of [...t].reverse().entries()){if(i>=2)await page.locator('[data-direction="second"] [data-stop-action="add"]').click();await page.locator('[data-direction="second"] input').nth(i).fill(n);}await page.locator("#a3-validate").click();await success();}
+ await create(["A","C"]);await create(["A","B","C"]);
+ const created=data.records.filter(r=>r.recordKind==="atelier3-bloc"&&r.block.sourceKind==="manuel");assert.equal(created.length,2);
+ await page.locator('[data-stage="4"]').click();for(const r of created)await page.locator('[data-select-block="'+r.blockId+'"]').check();
+ await page.locator("#a3-merge").click();await page.locator("#a3-merge-save").click();await success();
+ const merged=data.records.find(r=>r.recordKind==="atelier3-bloc"&&r.block.sourceKind==="fusion");assert.deepEqual(merged.block.trip.first,["A","B","C"]);assert.ok(created.every(r=>data.records.find(x=>x.id===r.id).block.consumedBy===merged.blockId));
+ await page.locator('[data-stage="5"]').click();await page.locator("#a3-block-select").selectOption(merged.blockId);await page.locator("#a3-cancel").click();await success();assert.equal(data.records.find(r=>r.id===merged.id).block.cancelled,true);assert.ok(created.every(r=>data.records.find(x=>x.id===r.id).block.stage===4&&!data.records.find(x=>x.id===r.id).block.consumedBy));
+ await page.goto(origin+"/00984");await page.getByText("SERVICES FERROVIAIRES TEST",{exact:false}).first().waitFor();
+ 
  await page.locator("[data-edit]").click();await page.waitForURL("**/00983"+perim);await page.locator("#a3-add-slot").waitFor();
  assert.equal(data.records.find(r=>r.recordKind==="publication-90050").snapshot.name,"SERVICES FERROVIAIRES TEST");
  assert.deepEqual(errors,[]);await context.close();console.log("Importation, tri, examen, conservation, rassemblement, SF national, classement, finalisation, demande de publication et lecture publique : OK.");
