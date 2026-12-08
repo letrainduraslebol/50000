@@ -115,3 +115,19 @@ export function familyRows(p,pc,g,groups,blocks,stops){
  }
  return out;
 }
+
+export function makeSnapshot(p,pc,g,groups,blocks,stops,refs){
+ const rows=familyRows(p,pc,g,groups,blocks,stops),children=[];
+ for(const code of [g.founderCode,...[...new Set(g.slots.map(s=>s.code))].filter(c=>c!==g.founderCode).sort()])for(const family of families){
+  const slots=g.slots.filter(s=>s.code===code&&s.family===family);if(!slots.length)continue;
+  const call=slots.find(s=>s.category==="normal")?.call,base=letters[family][0];
+  const dessertes=slots.slice().sort((a,b)=>a.letter.localeCompare(b.letter)||categories.indexOf(a.category)-categories.indexOf(b.category)).map(s=>{
+   const t=blocks.get(s.blockId).trip,d=designations(t);
+   const seq=(list,sense)=>list.map((n,i)=>{const e=stops.get(normal(n));return {name:e.name,call:e.call,position:i+1,order:order(code,s.letter,sense,i+1)};});
+   return {id:s.blockId,...d,letter:s.letter,category:s.category,call:s.call,order1:order(code,s.letter,1),order2:order(code,s.letter,2),first:seq(t.first,1),second:seq(t.second,2)};
+  });
+  children.push({id:g.id+"-"+code+"-"+family,family,code,call,name:"SERVICE "+labels[family],parentId:g.id,order:base+code.slice(0,2)+"00",headerOrders:headerOrders(code,family).slice(1),dessertes});
+ }
+ children[0].rowsFormat="atelier3";children[0].nomenclatureRows=rows;
+ return {id:g.id,family:"SF",code:g.founderCode,call:g.call,name:g.name,dessertes:[],children,perimeter:pc,perimeterCode:p,variants:[...new Set(g.slots.map(s=>s.code))].sort(),publicRef:refs.publicRef,adminRef:refs.adminRef,published:true};
+}

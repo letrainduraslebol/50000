@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {blankRows,codesFor,order,pairImports,fusion,stopMap,familyRows} from "../50000-atelier-v3.mjs";
 const rows=[...blankRows("51100","PGLYN")];assert.equal(rows.length,168224);
+// Colonnes 1 à 5 du document Lyon corrigé, après normalisation de deux tabulations manquantes.
+assert.equal(createHash("sha256").update(rows.map(r=>r.slice(0,5).join("|")+"\n").join("")).digest("hex"),"8b5195586d212b46ad2642c12804b51fe745c5cd469286e29ef900336774c0b7");
 assert.deepEqual(rows[0],["51100","51101","D5100","PGLYN","SFXXX","SERVICES FERROVIAIRES NON ATTRIBUÉS"]);
 assert.equal(rows[104][4],"SWXXX");assert.equal(order("54121","D",2,49),"D5999");
 assert.deepEqual(codesFor("51135","SN"),["51191","51192","51193","51194"]);

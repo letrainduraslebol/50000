@@ -105,7 +105,7 @@
     "entity": ""
   },
   "00980": {
-    "title": "Les regroupements, les secteurs, les périmètres et leurs services",
+    "title": "Accueil du travail",
     "kind": "admin-index",
     "entity": ""
   },
@@ -2115,7 +2115,7 @@
     "entity": "PLEPL"
   },
   "00981": {
-    "title": "Construction des services ferroviaires",
+    "title": "Importation",
     "kind": "construction",
     "entity": ""
   },
@@ -2515,7 +2515,7 @@
     "entity": "PLEPL"
   },
   "00982": {
-    "title": "Codification des services ferroviaires",
+    "title": "Tri et répartition",
     "kind": "coding",
     "entity": ""
   },
@@ -2915,7 +2915,7 @@
     "entity": "PLEPL"
   },
   "00983": {
-    "title": "Classement des services ferroviaires",
+    "title": "Ateliers des périmètres",
     "kind": "classify",
     "entity": ""
   },
@@ -3315,7 +3315,7 @@
     "entity": "PLEPL"
   },
   "00984": {
-    "title": "Publication des services ferroviaires",
+    "title": "Nomenclatures finalisées",
     "kind": "publication",
     "entity": ""
   },

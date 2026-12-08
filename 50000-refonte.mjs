@@ -21,6 +21,11 @@ const workSteps={"00091":"RECHERCHE ET SÉLECTION","00092":"FUSION ET SCISSION",
 const stepChoice=p==="00981"&&!perim(current)?(page.stage||(Object.hasOwn(workSteps,location.search.slice(1))?location.search.slice(1):"")):"";
 const stageUrl=(e,step="")=>step&&perim(e)?url("00981-"+step,e):url(p,e)+(step?"?"+step:"");
 function adminHeader(step=page.stage||stepChoice){
+ if(/^0098[0-4]$/.test(p)&&!new URLSearchParams(location.search).has("atelier-local")){
+ const header=document.querySelector("main>header"),h=header?.querySelector("h1");
+ if(h)h.textContent=({"00980":"ACCUEIL DU TRAVAIL","00981":"IMPORTATION","00982":"TRI ET RÉPARTITION","00983":perim(current)?"ATELIER — "+current.v[4]:"ATELIERS","00984":"NOMENCLATURES FINALISÉES"})[p];
+ return;
+ }
  const header=document.querySelector("main>header"),h=header?.querySelector("h1");if(!h)return;
  header.querySelector(".context-perimeter")?.remove();header.querySelector(".context-navigation")?.remove();
  if(!workPhases[p])return;
@@ -57,4 +62,17 @@ function territoryMenu(){
  return '<section class="territory-picker"><h2>'+esc(heading)+'</h2><label for="quick-perimeter">ACCÈS DIRECT À UN PÉRIMÈTRE</label><select id="quick-perimeter"><option value="">Choisir parmi les '+search.length+' périmètres</option>'+search.map(e=>'<option value="'+esc(stageUrl(e,stepChoice))+'">'+esc(e.v[1]+" — "+e.v[4])+'</option>').join("")+'</select><div class="toolbar"><button type="button" id="quick-perimeter-open">OUVRIR LE PÉRIMÈTRE</button></div>'+grid(cards)+'</section>';
 }
 
-if(id.startsWith("005")){if(modes.includes(p))await publicTerritory();else if(page.kind==="visitor")root.innerHTML=list(["00510","00515","00550"]);else if(page.kind==="public-index")root.innerHTML=list(modes);else if(page.kind==="courses")root.innerHTML=list(["00511","00512","00513","00514"]);else if(page.kind==="news")root.innerHTML=list(["00516","00517","00518","00519"]);else if(page.kind==="edition")root.innerHTML=list(Object.keys(plan).filter(k=>k.startsWith(id+"-")&&plan[k].kind==="edition-sector"));else if(page.kind==="edition-sector"){const e=by.get(page.entity);root.innerHTML=list(Object.keys(plan).filter(k=>k.startsWith(p+"-")&&perim(by.get(plan[k].entity))&&(by.get(plan[k].entity).sector===e.id||by.get(plan[k].entity).parents.includes(e.id))));}else root.innerHTML="";}else{document.body.dataset.mode="admin";document.body.dataset.refonte="1";document.body.dataset.entity=page.entity;document.body.dataset.kind=({construction:perim(current)?"territory":"ref-navigation",coding:perim(current)?"codification":"ref-navigation",classify:perim(current)?"classify":"ref-navigation",publication:perim(current)?"publish":"ref-navigation","admin-index":"ref-navigation",guide:"guide"})[page.kind]||page.kind;document.querySelector("#auth").hidden=false;const style=document.querySelector('link[href^="/50000-admin.css"]');if(style)style.href="/50000-admin.css?v=20261207-35";adminHeader();window.REFONTE50000={plan,id,page,suffix,geo,by,current,perim,url,card,grid,esc,list,treeChildren,adminHeader,groupedAdminMenu,territoryMenu};await import("/50000-00002.js?v=20261207-35");}
+if(id.startsWith("005")){if(modes.includes(p))await publicTerritory();else if(page.kind==="visitor")root.innerHTML=list(["00510","00515","00550"]);else if(page.kind==="public-index")root.innerHTML=list(modes);else if(page.kind==="courses")root.innerHTML=list(["00511","00512","00513","00514"]);else if(page.kind==="news")root.innerHTML=list(["00516","00517","00518","00519"]);else if(page.kind==="edition")root.innerHTML=list(Object.keys(plan).filter(k=>k.startsWith(id+"-")&&plan[k].kind==="edition-sector"));else if(page.kind==="edition-sector"){const e=by.get(page.entity);root.innerHTML=list(Object.keys(plan).filter(k=>k.startsWith(p+"-")&&perim(by.get(plan[k].entity))&&(by.get(plan[k].entity).sector===e.id||by.get(plan[k].entity).parents.includes(e.id))));}else root.innerHTML="";}else{
+ if(!new URLSearchParams(location.search).has("atelier-local")){
+  let destination="";
+  if(p==="00973")destination="/00981";
+  if(p==="00974")destination="/00982";
+  if((p==="00981"||p==="00982")&&id!==p)destination=perim(current)?url("00983",current):"/00983";
+  if(p==="00983"&&id!==p&&!perim(current))destination="/00983";
+  if(destination){location.replace(destination);await new Promise(()=>{});}
+ }
+ if(/^0098[0-4]$/.test(p)){
+ const sheet=document.createElement("link");sheet.rel="stylesheet";sheet.href="/50000-atelier-v3.css?v=20261208-1";document.head.append(sheet);
+ const fonts=document.createElement("link");fonts.rel="stylesheet";fonts.href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap";document.head.append(fonts);
+ }
+ document.body.dataset.mode="admin";document.body.dataset.refonte="1";document.body.dataset.entity=page.entity;document.body.dataset.kind=({construction:perim(current)?"territory":"ref-navigation",coding:perim(current)?"codification":"ref-navigation",classify:perim(current)?"classify":"ref-navigation",publication:perim(current)?"publish":"ref-navigation","admin-index":"ref-navigation",guide:"guide"})[page.kind]||page.kind;document.querySelector("#auth").hidden=false;const style=document.querySelector('link[href^="/50000-admin.css"]');if(style)style.href="/50000-admin.css?v=20261207-35";adminHeader();window.REFONTE50000={plan,id,page,suffix,geo,by,current,perim,url,card,grid,esc,list,treeChildren,adminHeader,groupedAdminMenu,territoryMenu};await import("/50000-00002.js?v=20261208-1");}
