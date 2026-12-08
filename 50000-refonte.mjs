@@ -69,6 +69,7 @@ if(id.startsWith("005")){if(modes.includes(p))await publicTerritory();else if(pa
   if(p==="00974")destination="/00982";
   if((p==="00981"||p==="00982")&&id!==p)destination=perim(current)?url("00983",current):"/00983";
   if(p==="00983"&&id!==p&&!perim(current))destination="/00983";
+  if(p==="00984"&&id!==p&&!perim(current))destination="/00984";
   if(destination){location.replace(destination);await new Promise(()=>{});}
  }
  if(/^0098[0-4]$/.test(p)){

@@ -94,23 +94,25 @@ export function validateFamily(p,g,groups,blocks,stops){
  }
  return true;
 }
-export function familyRows(p,pc,g,groups,blocks,stops){
- validateFamily(p,g,groups,blocks,stops);
- const out=[],codes=[g.founderCode,...[...new Set(g.slots.map(s=>s.code))].filter(c=>c!==g.founderCode).sort()];
+export function familyRows(p,pc,g,groups,blocks,stops,strict=true){
+ if(strict)validateFamily(p,g,groups,blocks,stops);
+ if(!g.slots?.length)return [];
+ const founder=g.founderCode&&g.slots.some(s=>s.code===g.founderCode)?g.founderCode:g.slots[0].code;
+ const out=[],codes=[founder,...[...new Set(g.slots.map(s=>s.code))].filter(c=>c!==founder).sort()];
  for(const code of codes){
-  const root=code===g.founderCode?p:g.founderCode,ss=g.slots.filter(s=>s.code===code);
+  const root=code===founder?p:founder,ss=g.slots.filter(s=>s.code===code);
   const f=ss.slice().sort((a,b)=>families.indexOf(a.family)-families.indexOf(b.family))[0].family;
-  const slot=ss.find(s=>s.family===f&&s.letter===letters[f][0]&&s.category==="normal"),d=designations(blocks.get(slot.blockId).trip);
+  const slot=ss.find(s=>s.family===f&&s.letter===letters[f][0]&&s.category==="normal"),d=slot?designations(blocks.get(slot.blockId).trip):{title:"ORIGINE ↔ ÉTAPE ↔ TERMINUS",title1:"ORIGINE → ÉTAPE → TERMINUS",title2:"TERMINUS → ÉTAPE → ORIGINE"};
   const h=headerOrders(code,f);
-  if(code===g.founderCode)out.push([root,code,h[0],pc,g.call,g.name]);
+  if(code===founder)out.push([root,code,h[0],pc,g.call,g.name]);
   for(const [i,name] of [d.title,d.title1,d.title2].entries())out.push([root,code,h[i+1],pc,g.call,name]);
   for(const family of families)for(const l of letters[family])for(const sense of [1,2])for(const cat of categories){
    const s=ss.find(s=>s.family===family&&s.letter===l&&s.category===cat);if(!s)continue;
    const t=blocks.get(s.blockId).trip,ds=designations(t),normalSlot=ss.find(z=>z.family===family&&z.letter===l&&z.category==="normal");
-   const parent=cat==="normal"?g.call:normalSlot.call;
+   const parent=cat==="normal"?g.call:normalSlot?.call||family+"XXX";
    const tag=cat==="normal"?(l===letters[family][0]?"GLOBAL":"PARTIEL"):cat==="SE"?"EXCEPTIONNEL":"DÉVIÉ";
    out.push([root,code,order(code,l,sense),parent,s.call,"SERVICE "+labels[family]+" "+tag+" "+(sense===1?ds.title1:ds.title2)]);
-   for(const [i,n] of (sense===1?t.first:t.second).entries()){const e=stops.get(normal(n));out.push([root,code,order(code,l,sense,i+1),s.call,e.call,e.name]);}
+   for(const [i,n] of (sense===1?t.first:t.second).entries()){const e=stops.get(normal(n));out.push([root,code,order(code,l,sense,i+1),s.call,e?.call||"ARRET",e?.name||n]);}
   }
  }
  return out;

@@ -41,3 +41,15 @@
 .a3-table tr.a3-root,.a3-table tr.a3-territory{background:var(--a3-blue);color:var(--a3-yellow);font-weight:700}
 .a3-table tr.a3-head{font-weight:700}
 @media(max-width:700px){.a3-fields,.a3-directions{grid-template-columns:1fr}}
+
+body.admin-50000.atelier-v3{--jaune:#FFCD3C}
+body.admin-50000.atelier-v3 main>header{border-bottom-color:#FFCD3C}
+body.admin-50000.atelier-v3 main>header .reference{background:#FFCD3C}
+body.admin-50000.atelier-v3 .a3{background:#fff;border:1px solid #d6e0ea;border-radius:10px;padding:clamp(10px,2vw,22px)}
+.admin-50000 .a3-table th{background:#FFCD3C;color:#002B59}
+.admin-50000 .a3-stop button{min-height:34px;padding:0}
+.admin-50000 .a3-stop button.danger{background:#fff2f2;color:#b4232b;border-color:#b4232b}
+.a3-member[data-block-state="pending"]{background:white;border:1px solid #b9c9d8}
+.a3-member[data-block-state="cancelled"]{background:#fff2f2;color:#8e1620}
+.a3-table td:nth-child(-n+5){white-space:nowrap;overflow-wrap:normal}
+.a3-table td:last-child{min-width:220px}
