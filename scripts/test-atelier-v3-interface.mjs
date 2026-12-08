@@ -82,6 +82,11 @@ try{
  await page.locator('[data-stop-action="reverse-both"]').click();assert.deepEqual(await directionValues("first"),["A","B"]);assert.deepEqual(await directionValues("second"),["B","A"]);
  assert.equal(await page.locator("#a3-title").innerText(),titlesBefore);assert.equal(await page.locator("#a3-origin").inputValue(),originBefore);assert.equal(await page.locator("#a3-terminus").inputValue(),termBefore);
  assert.equal(await page.locator('[data-direction="first"] .a3-stop input').first().getAttribute("aria-label"),"Arrêt 1");
+ const stageBefore=await page.locator("#a3-trip-stage").inputValue();
+ await page.locator('[data-stop-action="swap-title"]').click();assert.equal(await page.locator("#a3-origin").inputValue(),termBefore);assert.equal(await page.locator("#a3-terminus").inputValue(),originBefore);assert.deepEqual(await directionValues("first"),["A","B"]);assert.deepEqual(await directionValues("second"),["B","A"]);assert.match(await page.locator("#a3-dir-first").innerText(),/B → A/);
+ await page.locator('[data-stop-action="swap-title"]').click();assert.equal(await page.locator("#a3-title").innerText(),titlesBefore);
+ await page.locator('[data-stop-action="swap-trip"]').click();assert.equal(await page.locator("#a3-origin").inputValue(),termBefore);assert.equal(await page.locator("#a3-terminus").inputValue(),originBefore);assert.equal(await page.locator("#a3-trip-stage").inputValue(),stageBefore);assert.deepEqual(await directionValues("first"),["B","A"]);assert.deepEqual(await directionValues("second"),["A","B"]);
+ await page.locator('[data-stop-action="swap-trip"]').click();assert.equal(await page.locator("#a3-title").innerText(),titlesBefore);assert.deepEqual(await directionValues("first"),["A","B"]);assert.deepEqual(await directionValues("second"),["B","A"]);
 
  await page.locator("#a3-validate").click();await success();assert.equal(data.records.find(r=>r.id===imported.id).block.stage,4);
  await page.locator('[data-stage="4"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();
