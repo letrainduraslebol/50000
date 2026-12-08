@@ -53,7 +53,7 @@ try{
  const {page,context}=await setup(true,true);page.setDefaultTimeout(20000);
  await context.route("https://50000-90050.twilight-rain-6b3d.workers.dev/90050-00001",mock);
  const success=()=>page.waitForFunction(()=>document.querySelector("#a3-status")?.textContent.includes("Enregistré et relu dans GitHub"));
- await page.goto(origin+"/00980");await page.locator(".a3-home a").first().waitFor();assert.equal(await page.locator(".a3-home a").count(),4);
+ await page.goto(origin+"/00980");await page.locator(".a3-home a").first().waitFor();assert.equal(await page.locator(".a3-home a").count(),4);await page.locator("#a3-github-check").click();await page.getByText("GITHUB CONNECTÉ",{exact:false}).waitFor();await page.locator("#github-mode-switch").click();await page.waitForURL("**/00983");assert.equal(data.records.length,0);
  await page.goto(origin+"/00983");await page.locator(".a3-perims a").first().waitFor();assert.equal(await page.locator(".a3-perims a").count(),57);
  await page.goto(origin+"/00981");await page.locator("#a3-import-analyze").waitFor();
  const hdr=["ID ROUTE","NOM ROUTE","ORIGINE","TERMINUS",...Array.from({length:48},(_,i)=>"ST"+String(i+1).padStart(3,"0"))].join(";");

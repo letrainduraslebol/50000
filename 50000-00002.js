@@ -820,13 +820,14 @@ async function lyonLocalStart(){
 }
 
 async function renderNewWork(phase){
- const [UI,C]=await Promise.all([import("/50000-atelier-interface-v3.mjs?v=20261208-1"),import("/50000-atelier-v3.mjs?v=20261208-1")]);
+ const [UI,C]=await Promise.all([import("/50000-atelier-interface-v3.mjs?v=20261208-2"),import("/50000-atelier-v3.mjs?v=20261208-1")]);
  guard();
  const load=async()=>{await loadWork();await loadWorkRecords();guard();};
  const api={
  root,geo,perims,url:(phase,e)=>refonte.url(phase,e),
  load,data:()=>({baseline:baseline?.blocks||[],assignments,queue,records:workRecords}),
  workBlock,readFile,parse:t=>E.parseFile(t),localPending:()=>localWork().size,
+ githubCheck:async()=>{if(!githubMode)throw Error("Mode partagé GitHub indisponible.");await load();return {blocks:baseline.blocks.length,stops:effectiveReferences(githubState.data,baseline.blocks,codes).arrets.entries.length};},
  compare:parsed=>E.compare(baseline.blocks,assignments,queue,parsed),
  stops:async()=>((await readSetting("arrets"))?.entries||[]),
  assignment:(id,p)=>{const item=referenceItem("affectations",id,{perimeterCode:p},"Réaffectation "+id);return {id:item.id,value:item.value};},
