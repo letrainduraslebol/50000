@@ -28,3 +28,15 @@
 .nomenclature-doc .doc-export{font-family:Poppins,Arial,sans-serif}
 
 .nomenclature-doc .doc-six .doc-short{width:10%}.nomenclature-doc .doc-six .doc-name{width:50%}.nomenclature-doc .doc-six tr.row-pl td:nth-child(4){font-weight:400}.nomenclature-doc .doc-six tr.row-pl td:nth-child(5){font-weight:700}
+
+/* Hiérarchie territoriale 00554 : regroupement > secteur gestionnaire > périmètre. */
+.nomenclature-doc .doc-table tr.row-rm{font-size:18px;line-height:1.35}
+.nomenclature-doc .doc-table tr.row-rm>td{height:54px;padding:10px 6px}
+.nomenclature-doc .doc-table tr.row-sg{font-size:15.5px;line-height:1.35}
+.nomenclature-doc .doc-table tr.row-sg>td{height:42px;padding:8px 6px}
+.nomenclature-doc .doc-table:has(>tbody>tr.row-rm:not([hidden])){margin-bottom:26px}
+@media(max-width:720px){
+ .nomenclature-doc .doc-table tr.row-rm{font-size:16px}
+ .nomenclature-doc .doc-table tr.row-sg{font-size:15px}
+ .nomenclature-doc .doc-table tr.row-rm>td,.nomenclature-doc .doc-table tr.row-sg>td{padding-left:3px;padding-right:3px}
+}
