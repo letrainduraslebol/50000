@@ -219,9 +219,33 @@ export async function renderWork(api,phase,current){
  function bindPick(fn){document.querySelectorAll("[data-select-block]").forEach(b=>b.onchange=()=>{if(b.checked)selected.add(b.dataset.selectBlock);else selected.delete(b.dataset.selectBlock);fn();});}
  function drawFusion(){
   const host=$("a3-stage"),list=eligible(4),chosen=list.filter(b=>selected.has(b.id));
-  host.innerHTML='<h3>FUSION DES BLOCS</h3><p>Sélectionnez les trajets qui empruntent réellement le même itinéraire. Le moteur ne connaît pas la géographie des lignes.</p><label>RECHERCHER<input id="a3-fusion-filter" type="search"></label><div id="a3-fusion-list">'+checkList(list)+'</div><div class="a3-actions">'+btn("a3-merge","PRÉPARER LA FUSION")+btn("a3-fusion-edit","MODIFIER UN BLOC","secondary")+btn("a3-keep","CONSERVER LES BLOCS INDÉPENDANTS","accent")+'</div><div id="a3-fusion-compare">'+chosen.map(b=>stageNotice(b)+readOnly(b.trip)).join("")+'</div><div id="a3-fusion-editor"></div>';
+  host.innerHTML='<h3>FUSION DES BLOCS</h3><p>Sélectionnez les trajets qui empruntent réellement le même itinéraire. Le moteur ne connaît pas la géographie des lignes.</p><label>RECHERCHER<input id="a3-fusion-filter" type="search"></label><div id="a3-fusion-list">'+checkList(list)+'</div><div class="a3-actions">'+btn("a3-merge","PRÉPARER LA FUSION")+btn("a3-fusion-edit","MODIFIER UN BLOC","secondary")+btn("a3-keep","CONSERVER LES BLOCS INDÉPENDANTS","accent")+'</div><div class="a3-fusion-return"><div class="a3-actions">'+btn("a3-fusion-back","← RENVOYER À L’EXAMEN (ÉTAPE 3)","secondary")+'<label>RÉAFFECTER À UN AUTRE PÉRIMÈTRE'+selectPerim("a3-fusion-target")+'</label>'+btn("a3-fusion-reassign","RÉAFFECTER LES BLOCS","danger")+'</div><p>Les blocs sélectionnés reviennent à l’étape 3. Leurs titres et leurs arrêts enregistrés sont conservés.</p></div><div id="a3-fusion-compare">'+chosen.map(b=>stageNotice(b)+readOnly(b.trip)).join("")+'</div><div id="a3-fusion-editor"></div>';
   function filtered(){const q=normal(value("a3-fusion-filter"));$("a3-fusion-list").innerHTML=checkList(list.filter(b=>normal(tripLabel(b)+" "+b.trip.first.join(" ")).includes(q)));bindPick(()=>{$("a3-fusion-compare").innerHTML=list.filter(b=>selected.has(b.id)).map(b=>stageNotice(b)+readOnly(b.trip)).join("");$("a3-fusion-editor").innerHTML="";});}
   $("a3-fusion-filter").oninput=filtered;filtered();
+  async function returnToExamination(target){
+   const picked=list.filter(b=>selected.has(b.id));
+   if(!picked.length)throw Error("Sélectionnez un ou plusieurs blocs.");
+   if(editorDirty)throw Error("Enregistrez d’abord les modifications en cours, ou quittez l’éditeur sans les conserver.");
+   const dest=api.perims.find(e=>e.v[1]===target);
+   if(!dest)throw Error("Choisissez un périmètre de destination.");
+   const moving=target!==p;
+   if(!confirm((moving?"Réaffecter vers "+dest.v[4]:"Renvoyer à l’examen dans ce périmètre")+" : "+picked.length+" bloc(s) ? Les trajets et arrêts enregistrés sont conservés."))return;
+   const items=[];
+   for(const b of picked){
+    items.push(blockItem({...b,perimeterCode:target,stage:3}));
+    if(moving&&b.sourceKind==="historique")items.push(api.assignment(b.id,target));
+   }
+   const msg=await save(items);
+   selected.clear();render();
+   status(msg+" — "+picked.length+" bloc(s) à examiner dans "+dest.v[4]+".");
+   if(moving)$("a3-status").insertAdjacentHTML("beforeend",' <a href="'+esc(api.url("00983",dest))+'">OUVRIR LE PÉRIMÈTRE DE DESTINATION</a>');
+  }
+  $("a3-fusion-back").onclick=()=>run(()=>returnToExamination(p));
+  $("a3-fusion-reassign").onclick=()=>run(async()=>{
+   const target=value("a3-fusion-target");
+   if(!target||target===p)throw Error("Choisissez un autre périmètre.");
+   await returnToExamination(target);
+  });
   $("a3-fusion-edit").onclick=()=>{
    const picked=list.filter(b=>selected.has(b.id));if(picked.length!==1){status("Sélectionnez un seul bloc à modifier.",true);return;}
    const b=picked[0];$("a3-fusion-editor").innerHTML='<div id="a3-editor-host">'+editor(b.trip,ref)+'</div>'+btn("a3-fusion-edit-save","ENREGISTRER LE BLOC","accent");

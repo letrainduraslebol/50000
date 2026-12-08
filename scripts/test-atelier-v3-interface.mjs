@@ -84,6 +84,18 @@ try{
  assert.equal(await page.locator('[data-direction="first"] .a3-stop input').first().getAttribute("aria-label"),"Arrêt 1");
 
  await page.locator("#a3-validate").click();await success();assert.equal(data.records.find(r=>r.id===imported.id).block.stage,4);
+ await page.locator('[data-stage="4"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();
+ const savedTrip=JSON.stringify(data.records.find(r=>r.id===imported.id).block.trip);
+ await page.locator("#a3-fusion-back").click();await success();
+ assert.equal(data.records.find(r=>r.id===imported.id).block.stage,3);
+ assert.equal(JSON.stringify(data.records.find(r=>r.id===imported.id).block.trip),savedTrip);
+ await page.locator('[data-stage="3"]').click();await page.locator("#a3-block-select").selectOption(imported.blockId);await page.locator("#a3-validate").click();await success();
+ await page.locator('[data-stage="4"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();await page.locator("#a3-fusion-target").selectOption("52120");await page.locator("#a3-fusion-reassign").click();await success();
+ assert.equal(data.records.find(r=>r.id===imported.id).block.perimeterCode,"52120");assert.equal(data.records.find(r=>r.id===imported.id).block.stage,3);assert.equal(JSON.stringify(data.records.find(r=>r.id===imported.id).block.trip),savedTrip);
+ assert.equal(await page.locator('[data-select-block="'+imported.blockId+'"]').count(),0);
+ await page.locator('#a3-status a[href="/00983-52100-52120-PLCHY"]').click();await page.waitForURL("**/00983-52100-52120-PLCHY");
+ await page.locator("#a3-block-select").selectOption(imported.blockId);await page.locator("#a3-target").selectOption("54135");await page.locator("#a3-reassign").click();await success();
+ await page.goto(origin+"/00983"+perim);await page.locator("#a3-block-select").selectOption(imported.blockId);await page.locator("#a3-validate").click();await success();
  await page.locator('[data-stage="4"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();await page.locator("#a3-keep").click();await success();
  await page.locator('[data-stage="5"]').click();await page.locator("#a3-validate").click();await success();
  await page.locator('[data-stage="6"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();await page.locator("#a3-group-new").click();await success();
