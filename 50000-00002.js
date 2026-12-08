@@ -320,24 +320,24 @@ async function mirrorGitHubSnapshot(snapshot){
  tx.set(marker,markerData(confirmed,refHash,checkpoint.revision+1));
  });assertSession(g);return rememberMirror(pending.length===batch.length?"Firebase : enregistrement synchronisé.":"Firebase : "+(pending.length-batch.length)+" modification(s) en attente ; copie GitHub conservée.");
 }
-async function tryGitHubMirror(snapshot){
+async function tryGitHubMirror(snapshot,wait=6500){
  if(mirrorBusy)return "Firebase : une synchronisation est déjà en cours. Copie GitHub confirmée.";
  const g=generation,task=mirrorGitHubSnapshot(snapshot).catch(e=>{const t="Firebase : synchronisation non confirmée — "+message(e);return g===generation?rememberMirror(t):t;});
  mirrorBusy=task;task.finally(()=>{if(mirrorBusy===task)mirrorBusy=null;});
- let timer;try{return await Promise.race([task,new Promise(resolve=>{timer=setTimeout(()=>resolve(rememberMirror("Firebase : synchronisation en attente de confirmation. Copie GitHub confirmée.")),6500);})]);}finally{clearTimeout(timer);}
+ let timer;try{return await Promise.race([task,new Promise(resolve=>{timer=setTimeout(()=>resolve(rememberMirror("Firebase : synchronisation en attente de confirmation. Copie GitHub confirmée.")),wait);})]);}finally{clearTimeout(timer);}
 }
 async function storeGitHubWork(id,value,expected){
  guard();const g=generation;if(!githubState||githubBlocked)throw Error("Rechargez la page avant tout nouvel enregistrement GitHub.");
  return storeGitHubBatch([{id,value,expected}]);
 }
-async function storeGitHubBatch(items){
+async function storeGitHubBatch(items,mirrorWait=6500){
  guard();const g=generation;if(!githubState||githubBlocked)throw Error("Rechargez la page avant tout nouvel enregistrement GitHub.");
  const changes=[];for(const {id,value,expected} of items){const old=workRecords.get(id);if((old?.revision||0)!==expected)throw Error("Révision de travail modifiée. Rechargez la page.");changes.push({...value,id,revision:expected+1});if(value.type!=="historique")changes.push({...historyEvent(expected?"modification":"création",id,value.title||value.type),id:"historique-"+crypto.randomUUID()});}
  if(!localRowsValid(changes)||changes.length>2000)throw Error("Modifications non conformes ou trop nombreuses.");
  if(new TextEncoder().encode(JSON.stringify({changes})).length>950000)throw Error("Lot trop volumineux pour GitHub. Fractionnez le fichier d’importation ; aucune écriture effectuée.");
  const future=new Map(workRecords);for(const r of changes)future.set(r.id,r);effectiveReferences({...githubState.data,records:[...future.values()]},baseline.blocks,codes);
  try{const token=await auth.currentUser.getIdToken();assertSession(g);githubBlocked=true;const version=await githubWrite(token,githubState.sha,changes);assertSession(g);const next=await githubRead(token);assertSession(g);checkSnapshot(next.data,baseline.blocks,codes,localRowsValid);if(next.sha!==version||changes.some(r=>!next.data.records.some(x=>x.id===r.id&&x.revision===r.revision)))throw Error("Enregistrement GitHub effectué mais une autre version est apparue. Rechargez la page.");
- githubState=next;workRecords=new Map(next.data.records.map(x=>[x.id,x]));const refs=effectiveReferences(next.data,baseline.blocks,codes);assignments=refs.assignments;queue=refs.queue;githubBlocked=false;const mirrored=await tryGitHubMirror(next.data);assertSession(g);return "Enregistré et relu dans GitHub — disponible sur les autres ordinateurs. "+mirrored;
+ githubState=next;workRecords=new Map(next.data.records.map(x=>[x.id,x]));const refs=effectiveReferences(next.data,baseline.blocks,codes);assignments=refs.assignments;queue=refs.queue;githubBlocked=false;const mirrored=await tryGitHubMirror(next.data,mirrorWait);assertSession(g);return "Enregistré et relu dans GitHub — disponible sur les autres ordinateurs. "+mirrored;
  }catch(e){githubBlocked=true;throw Error(message(e)+" Aucun nouvel enregistrement avant actualisation.");}
 }
 async function storeWork(id,value,expected){if(["bloc","desserte"].includes(value.type))value=canonicalTrip(value);guard();const g=generation;if(githubMode){if(workMode!=="github")throw Error("Stockage GitHub non initialisé.");return storeGitHubWork(id,value,expected);}if(workMode==="none")throw Error("Stockage non initialisé.");if(workMode==="cloud"){const ref=F.doc(db,"travail50000",id),eventId="historique-"+crypto.randomUUID();await F.runTransaction(db,async tx=>{assertSession(g);const snap=await tx.get(ref),rev=snap.exists()?snap.data().revision||0:0;if(rev!==expected)throw Error("Modification concurrente : rechargez la page.");tx.set(ref,{...value,revision:expected+1,updatedAt:F.serverTimestamp()});if(value.type!=="historique")tx.set(F.doc(db,"travail50000",eventId),{...historyEvent(expected?"modification":"création",id,value.title||value.type),updatedAt:F.serverTimestamp()});});assertSession(g);}else{const latest=localWork(),rev=latest.get(id)?.revision||0;if(rev!==expected)throw Error("Modification locale concurrente : rechargez la page.");latest.set(id,{...value,id,revision:expected+1,updatedAt:now()});if(value.type!=="historique"){const event=historyEvent(expected?"modification locale":"création locale",id,value.title||value.type),eventId=addHistoryLocal(latest,event);workRecords.set(eventId,latest.get(eventId));}localStorage.setItem(workKey,JSON.stringify([...latest.values()]));}
@@ -830,9 +830,9 @@ async function renderNewWork(phase){
  compare:parsed=>E.compare(baseline.blocks,assignments,queue,parsed),
  stops:async()=>((await readSetting("arrets"))?.entries||[]),
  assignment:(id,p)=>{const item=referenceItem("affectations",id,{perimeterCode:p},"Réaffectation "+id);return {id:item.id,value:item.value};},
- save:async items=>{guard();if(!githubMode)throw Error("Le nouvel atelier nécessite le stockage partagé GitHub.");return storeGitHubBatch(items.map(x=>({...x,expected:workRecords.get(x.id)?.revision||0})));},
+ save:async items=>{guard();if(!githubMode)throw Error("Le nouvel atelier nécessite le stockage partagé GitHub.");return storeGitHubBatch(items.map(x=>({...x,expected:workRecords.get(x.id)?.revision||0})),300);},
  backup:async()=>{try{await load();download("50000-90050-"+Date.now()+".json",githubState.data);const local=[...localWork().values()];if(local.length)download("50000-modifications-locales-"+Date.now()+".json",{format:"50000-travail-v2",createdAt:now(),records:[],localRecords:local});}catch(e){alert(message(e));}},
- sync:async()=>{await load();return tryGitHubMirror(githubState.data);},
+ sync:async()=>{await load();return tryGitHubMirror(githubState.data);},syncAudit:async()=>auditGitHubMirror(),syncInit:async audit=>initializeGitHubMirror(audit),
  pubLabel:async id=>githubPublicationLabel(workRecords.get(publicationIntentKey(id)),await publicationCheckpoint()),
  publish:async group=>{
   guard();if(!githubMode)throw Error("Publication réservée au stockage partagé.");

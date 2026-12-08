@@ -21,9 +21,13 @@ function editor(t,reference){
 }
 function stopRow(n,i){return '<div class="a3-stop"><span>'+Number(i+1)+'</span><input aria-label="Arrêt '+(i+1)+'" list="a3-stop-list" value="'+esc(n)+'"><button type="button" class="secondary" data-stop-action="up" aria-label="Monter">↑</button><button type="button" class="secondary" data-stop-action="down" aria-label="Descendre">↓</button><button type="button" class="danger" data-stop-action="delete" aria-label="Supprimer">×</button></div>';}
 function readTrip(){return C.cleanTrip({origin:value("a3-origin"),stage:value("a3-stage"),terminus:value("a3-terminus"),...Object.fromEntries(["first","second"].map(k=>[k,[...document.querySelectorAll('[data-direction="'+k+'"] .a3-stop input')].map(e=>e.value.trim())]))});}
+let editorDirty=false;
+const discardOk=()=>!editorDirty||confirm("Des modifications ne sont pas enregistrées. Les abandonner ?");
+window.addEventListener("beforeunload",e=>{if(editorDirty){e.preventDefault();e.returnValue="";}});
 function wireEditor(host){
- host.oninput=()=>{const t=readTrip();$("a3-title").textContent=t.title;$("a3-dir-first").textContent=t.title1;$("a3-dir-second").textContent=t.title2;};
- host.onclick=e=>{const b=e.target.closest("[data-stop-action]");if(!b)return;const d=b.closest("[data-direction]"),list=d.querySelector(".a3-stops"),r=b.closest(".a3-stop"),action=b.dataset.stopAction;
+ editorDirty=false;
+ host.oninput=()=>{editorDirty=true;const t=readTrip();$("a3-title").textContent=t.title;$("a3-dir-first").textContent=t.title1;$("a3-dir-second").textContent=t.title2;};
+ host.onclick=e=>{const b=e.target.closest("[data-stop-action]");if(!b)return;editorDirty=true;const d=b.closest("[data-direction]"),list=d.querySelector(".a3-stops"),r=b.closest(".a3-stop"),action=b.dataset.stopAction;
  if(action==="add"){list.insertAdjacentHTML("beforeend",stopRow("",list.children.length));list.lastElementChild.querySelector("input").focus();}
  if(action==="delete")r.remove();if(action==="up"&&r.previousElementSibling)list.insertBefore(r,r.previousElementSibling);if(action==="down"&&r.nextElementSibling)list.insertBefore(r.nextElementSibling,r);
  [...list.children].forEach((el,i)=>{el.firstElementChild.textContent=i+1;el.querySelector("input").setAttribute("aria-label","Arrêt "+(i+1));});};
@@ -46,7 +50,7 @@ export async function collectBlocks(api){
  return map;
 }
 export function collectGroups(api){return [...api.data().records.values()].filter(r=>r.recordKind==="atelier3-groupe").map(r=>({...r.group,id:r.groupId}));}
-function shell(api,title,body){document.body.classList.add("atelier-v3");api.root.classList.add("a3");api.root.innerHTML='<nav class="a3-nav" aria-label="Travail"><a href="/00980">ACCUEIL DU TRAVAIL</a><a href="/00981">IMPORTATION</a><a href="/00982">TRI</a><a href="/00983">ATELIERS</a><a href="/00984">RÉSULTATS</a></nav><h2>'+esc(title)+'</h2><p id="a3-status" role="status" aria-live="polite"></p>'+body;}
+function shell(api,title,body){editorDirty=false;document.body.classList.add("atelier-v3");api.root.classList.add("a3");api.root.innerHTML='<nav class="a3-nav" aria-label="Travail"><a href="/00980">ACCUEIL DU TRAVAIL</a><a href="/00981">IMPORTATION</a><a href="/00982">TRI</a><a href="/00983">ATELIERS</a><a href="/00984">RÉSULTATS</a></nav><h2>'+esc(title)+'</h2><p id="a3-status" role="status" aria-live="polite"></p>'+body;}
 function perimLinks(api,phase){return '<label>RECHERCHER UN PÉRIMÈTRE<input id="a3-perim-search" type="search" placeholder="Nom, code ou APPEL"></label><div class="a3-perims">'+api.perims.slice().sort((a,b)=>a.v[1].localeCompare(b.v[1])).map(e=>'<a data-perim href="'+api.url(phase,e)+'">'+esc(e.v[1]+" — "+e.id+" — "+e.v[4])+'</a>').join("")+'</div>';}
 function bindPerims(){if($("a3-perim-search"))$("a3-perim-search").oninput=()=>{const q=normal(value("a3-perim-search"));document.querySelectorAll("[data-perim]").forEach(a=>a.hidden=!normal(a.textContent).includes(q));};}
 function status(text,error=false){const e=$("a3-status");if(e){e.textContent=text;e.className=error?"a3-error":"a3-ok";}}
@@ -58,7 +62,10 @@ function csv(rows,name){const t="\ufeff"+[["RACINE","CODE","ORDRE","RATTACHEMENT
 export async function renderWork(api,phase,current){
  if(phase==="00980"){
   shell(api,"ACCUEIL DU TRAVAIL",'<div class="a3-home">'+[["00981","1 — IMPORTATION","Charger les nouveaux trajets."],["00982","2 — TRI","Affecter chaque bloc à un périmètre."],["00983","3 À 9 — ATELIERS","Poursuivre les travaux de constitution."],["00984","RÉSULTATS","Consulter les nomenclatures finalisées."]].map(([id,t,d])=>'<a href="/'+id+'"><strong>'+t+'</strong><span>'+d+'</span></a>').join("")+'</div><div class="a3-actions"><a href="/00954">RÉFÉRENTIEL DES ARRÊTS</a>'+btn("a3-backup","EXPORTER UNE SAUVEGARDE","secondary")+btn("a3-sync","RELANCER LA SYNCHRONISATION","secondary")+'</div>');
-  if(api.localPending?.())api.root.insertAdjacentHTML("beforeend",'<p class="a3-warning">Des modifications locales existent encore sur cet appareil. Elles ne sont ni effacées ni écrasées. Exportez-les avec la sauvegarde.</p>');$("a3-backup").onclick=()=>api.backup();$("a3-sync").onclick=()=>run(async()=>status(await api.sync()));return;
+  if(api.localPending?.())api.root.insertAdjacentHTML("beforeend",'<p class="a3-warning">Des modifications locales existent encore sur cet appareil. Elles ne sont ni effacées ni écrasées. Exportez-les avec la sauvegarde.</p>');$("a3-backup").onclick=()=>api.backup();$("a3-sync").onclick=()=>run(async()=>status(await api.sync()));
+  api.root.insertAdjacentHTML("beforeend",'<details><summary>STOCKAGE ET SYNCHRONISATION — SI NÉCESSAIRE</summary><p>Le travail est enregistré dans GitHub. Firebase est utilisé pour diffuser les nomenclatures publiées. La première synchronisation nécessite une comparaison en lecture seule.</p><div class="a3-actions">'+btn("a3-audit","COMPARER FIREBASE ET GITHUB","secondary")+'<button type="button" class="accent" id="a3-init" hidden>ACTIVER LA SYNCHRONISATION</button><a href="/50000-00984">OUTIL DE SAUVEGARDE HISTORIQUE</a></div></details>');
+  let audit=null;$("a3-audit").onclick=()=>run(async()=>{audit=await api.syncAudit();$("a3-init").hidden=true;if(audit.existing){status("Synchronisation déjà initialisée. Relancez la synchronisation.");return;}if(audit.issues.length){status("Rapprochement nécessaire : "+audit.issues.join(" | "),true);return;}$("a3-init").hidden=false;status("Comparaison réussie. "+audit.plan.pending.length+" modifications à recopier.");});
+  $("a3-init").onclick=()=>run(async()=>{if(!audit||audit.issues?.length||!confirm("Initialiser la réplique Firebase après comparaison ? Aucun conflit ne sera écrasé."))return;status(await api.syncInit(audit));$("a3-init").hidden=true;});return;
  }
  if(phase==="00983"&&!current){shell(api,"CHOISIR UN PÉRIMÈTRE",perimLinks(api,"00983"));bindPerims();return;}
  await api.load();
@@ -93,9 +100,9 @@ export async function renderWork(api,phase,current){
    if(!b){host.innerHTML="<p>Aucun bloc à trier.</p>";return;}
    host.innerHTML='<p class="a3-state">'+esc(blockState(b))+'</p>'+editor(b.trip,ref)+'<label>PÉRIMÈTRE DE DESTINATION</label>'+selectPerim("a3-target",b.perimeterCode)+btn("a3-assign","AFFECTER ET PASSER AU SUIVANT","accent");
    wireEditor(host);
-   $("a3-assign").onclick=()=>run(async()=>{const p=value("a3-target"),t=readTrip();if(!p)throw Error("Choisissez le périmètre.");if(b.groupId||b.stage>3)throw Error("Ce bloc est déjà engagé dans l’atelier. Reprenez-le à son étape.");C.checkTrip(t);const next={...b,perimeterCode:p,stage:3,trip:t};const items=[blockItem(next)];if(b.sourceKind==="historique")items.push(api.assignment(b.id,p));const msg=await save(items);chosen="";draw();status(msg);});
+   $("a3-assign").onclick=()=>run(async()=>{const p=value("a3-target"),t=readTrip();if(!p)throw Error("Choisissez le périmètre.");if(b.groupId||b.stage>3)throw Error("Ce bloc est déjà engagé dans l’atelier. Reprenez-le à son étape.");C.checkTrip(t);const next={...b,perimeterCode:p,stage:3,trip:t};const items=[blockItem(next)];if(b.sourceKind==="historique")items.push(api.assignment(b.id,p));const msg=await save(items);editorDirty=false;chosen="";draw();status(msg);});
   }
-  $("a3-filter").oninput=draw;$("a3-show-assigned").onchange=e=>{showAssigned=e.target.checked;draw();};$("a3-tri-list").onclick=e=>{const b=e.target.closest("[data-tri-id]");if(b){chosen=b.dataset.triId;draw();}};draw();return;
+  $("a3-filter").oninput=draw;$("a3-show-assigned").onchange=e=>{showAssigned=e.target.checked;draw();};$("a3-tri-list").onclick=e=>{const b=e.target.closest("[data-tri-id]");if(b&&discardOk()){chosen=b.dataset.triId;draw();}};draw();return;
  }
  if(phase==="00984"){
   const p=current?.v[1]||"",list=groups.filter(g=>g.final&&(!p||g.perimeterCode===p));
@@ -122,7 +129,7 @@ export async function renderWork(api,phase,current){
  const groupOf=id=>mine().find(g=>g.id===id);
  const eligible=s=>local().filter(b=>active(b)&&b.stage===s&&!b.groupId);
  const newTrip=()=>({origin:"",stage:"",terminus:"",first:["",""],second:["",""]});
- function setStage(s){stage=s;examQuery="";selected.clear();draft=null;selectedId="";render();}
+ function setStage(s){if(!discardOk())return;stage=s;examQuery="";selected.clear();draft=null;selectedId="";render();}
  function counts(s){return s===6?eligible(6).length:s===7?mine().filter(g=>!g.call).length:s===8?mine().filter(g=>g.call&&g.status!=="final").length:s===9?mine().filter(g=>g.status==="ready"||g.status==="final").length:eligible(s).length;}
  function render(){
   shell(api,current.v[1]+" — "+current.v[4],'<nav class="a3-step-nav" aria-label="Étapes de l’atelier">'+Object.entries(stageTitles).map(([s,title])=>'<button type="button" data-stage="'+s+'" class="'+(Number(s)===stage?"accent":"secondary")+'"><strong>'+s+' — '+title+'</strong><small>'+counts(Number(s))+'</small></button>').join("")+'</nav><div id="a3-stage"></div><details class="a3-progress"><summary>ÉTAT DE TOUS LES BLOCS DU PÉRIMÈTRE</summary><label>RECHERCHER UN BLOC<input id="a3-progress-filter" type="search"></label><div id="a3-progress-list"></div></details>');
@@ -136,11 +143,11 @@ export async function renderWork(api,phase,current){
   if(!draft&&!list.some(b=>b.id===selectedId))selectedId=list[0]?.id||"";
   const b=draft||blocks.get(selectedId);
   host.innerHTML='<h3>'+stageTitles[stage]+'</h3><div class="a3-actions">'+(stage===3?btn("a3-new","CRÉER UN BLOC","secondary"):"")+'<label>RECHERCHER UN BLOC<input id="a3-exam-filter" type="search" value="'+esc(examQuery)+'"></label><label>BLOC À EXAMINER<select id="a3-block-select"><option value="">Choisir</option>'+opts(list.map(x=>[x.id,tripLabel(x)]),selectedId)+'</select></label></div>'+(b?'<p class="a3-state">'+esc(draft?"NOUVEAU BLOC":blockState(b))+' — '+(list.findIndex(x=>x.id===b.id)+1)+' / '+list.length+'</p>'+(b.reverseProposed?'<p class="a3-warning">Le sens 2 est proposé par inversion : contrôlez-le avant validation.</p>':'')+'<div id="a3-editor-host">'+editor(b.trip,ref)+'</div><div class="a3-actions">'+btn("a3-prev","PRÉCÉDENT","secondary")+btn("a3-save","ENREGISTRER SANS VALIDER","secondary")+btn("a3-next","SUIVANT SANS VALIDER","secondary")+btn("a3-validate","VALIDER ET PASSER AU SUIVANT","accent")+'</div>'+(stage===3?'<div class="a3-actions"><label>RÉAFFECTER À UN AUTRE PÉRIMÈTRE'+selectPerim("a3-target",p)+'</label>'+btn("a3-reassign","RÉAFFECTER","danger")+'</div>':b.sourceKind==="fusion"?btn("a3-cancel","ANNULER LA FUSION","danger"):""):'<p>Aucun bloc restant à examiner à cette étape.</p>'+btn("a3-go-next","OUVRIR L’ÉTAPE SUIVANTE","accent"));
-  $("a3-exam-filter").onchange=e=>{examQuery=e.target.value;draft=null;drawExamine();};$("a3-block-select").onchange=e=>{draft=null;selectedId=e.target.value;drawExamine();};
-  if($("a3-new"))$("a3-new").onclick=()=>{draft={id:"manuel-"+uuid(),sourceKind:"manuel",perimeterCode:p,stage:3,trip:newTrip(),sourceIds:[]};selectedId="";drawExamine();};
+  $("a3-exam-filter").onchange=e=>{if(!discardOk()){e.target.value=examQuery;return;}examQuery=e.target.value;draft=null;drawExamine();};$("a3-block-select").onchange=e=>{if(!discardOk()){e.target.value=selectedId;return;}draft=null;selectedId=e.target.value;drawExamine();};
+  if($("a3-new"))$("a3-new").onclick=()=>{if(!discardOk())return;draft={id:"manuel-"+uuid(),sourceKind:"manuel",perimeterCode:p,stage:3,trip:newTrip(),sourceIds:[]};selectedId="";drawExamine();};
   if(!b){$("a3-go-next").onclick=()=>setStage(stage+1);return;}
   wireEditor($("a3-editor-host"));
-  const go=dir=>{draft=null;selectedId=list[(Math.max(0,list.findIndex(x=>x.id===b.id))+dir+list.length)%list.length]?.id||"";drawExamine();};
+  const go=dir=>{if(!discardOk())return;draft=null;selectedId=list[(Math.max(0,list.findIndex(x=>x.id===b.id))+dir+list.length)%list.length]?.id||"";drawExamine();};
   $("a3-prev").onclick=()=>go(-1);$("a3-next").onclick=()=>go(1);
   async function write(validate){
    const t=readTrip();C.checkTrip(t,validate&&stage===5?stopMap:null);
@@ -176,7 +183,7 @@ export async function renderWork(api,phase,current){
   document.querySelectorAll("[data-ungroup]").forEach(b=>b.onclick=()=>run(async()=>{const g=groupOf(b.dataset.group),x=blocks.get(b.dataset.ungroup),members=g.members.filter(id=>id!==x.id);const msg=await save([groupItem({...g,members,slots:g.slots.filter(s=>s.blockId!==x.id),status:"draft",cancelled:!members.length&&!g.final}),blockItem({...x,groupId:""})]);render();status(msg);}));
  }
  function chooseGroup(list){return '<label>FAMILLE / RASSEMBLEMENT<select id="a3-group-select"><option value="">Choisir</option>'+opts(list.map((g,i)=>[g.id,g.call?g.call+" — "+g.name:"Rassemblement "+(i+1)+" — "+g.members.length+" trajets"]),selectedGroup)+'</select></label>';}
- function bindGroup(fn){$("a3-group-select").onchange=e=>{selectedGroup=e.target.value;slotDraft=null;fn();};}
+ function bindGroup(fn){$("a3-group-select").onchange=e=>{if(!discardOk()){e.target.value=selectedGroup;return;}selectedGroup=e.target.value;slotDraft=null;fn();};}
  function pickGroup(list){if(!list.some(g=>g.id===selectedGroup))selectedGroup=list[0]?.id||"";return groupOf(selectedGroup);}
  function drawNaming(){
   const list=mine(),g=pickGroup(list),host=$("a3-stage");host.innerHTML='<h3>CONSTITUTION DES SERVICES FERROVIAIRES</h3>'+chooseGroup(list)+(g?'<div class="a3-members">'+g.members.map(id=>'<p>'+esc(tripLabel(blocks.get(id)))+'</p>').join("")+'</div><label>APPEL SF<input id="a3-sf-call" maxlength="5" value="'+esc(g.call||"SF")+'"></label><label>DÉSIGNATION<input id="a3-sf-name" value="'+esc(g.name||"SERVICES FERROVIAIRES ")+'"></label>'+btn("a3-sf-save","ENREGISTRER LA FAMILLE","accent"):"<p>Aucun rassemblement.</p>");bindGroup(drawNaming);
