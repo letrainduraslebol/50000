@@ -39,3 +39,12 @@ const originalJSON=JSON.stringify(original),copy=duplicateBlock(original,"copie-
 assert.equal(copy.id,"copie-test");assert.equal(copy.stage,3);assert.equal(copy.copiedFrom,original.id);assert.equal(copy.perimeterCode,"51100");assert.deepEqual(copy.trip,noted);assert.equal(copy.reverseProposed,true);assert.deepEqual(copy.sourceIds,[]);assert.equal(copy.groupId,undefined);assert.equal(copy.consumedBy,undefined);assert.equal(copy.signatures,undefined);
 copy.trip.first.push("C");copy.trip.comment="Autre";assert.equal(JSON.stringify(original),originalJSON);
 assert.throws(()=>duplicateBlock(original,original.id,"51100"));
+
+const {trashBlock,restoreBlock}=await import("../50000-atelier-v3.mjs");
+const independent={id:"test-trash",perimeterCode:"51100",stage:4,trip:noted,sourceIds:[]};
+const deleted=trashBlock(independent,[],"2026-12-08T16:00:00.000Z");
+assert.equal(deleted.trashedAt,"2026-12-08T16:00:00.000Z");assert.equal(independent.trashedAt,undefined);assert.deepEqual(restoreBlock(deleted),independent);
+assert.throws(()=>trashBlock(deleted,[],"date"));assert.throws(()=>restoreBlock(independent));
+assert.throws(()=>trashBlock({...independent,consumedBy:"fusion"},[],"date"));
+assert.throws(()=>trashBlock({...independent,groupId:"g"},[],"date"));
+assert.throws(()=>trashBlock(independent,[{members:[independent.id]}],"date"));

@@ -97,7 +97,7 @@ export function validateFamily(p,g,groups,blocks,stops){
   if(calls.has(callKey)&&calls.get(callKey)!==s.call)throw Error("Un même service ou une même déclinaison doit conserver son APPEL.");
   calls.set(callKey,s.call);
   if(s.category!=="normal"&&!normalSlots.has([s.code,s.family,s.letter].join(":")))throw Error("Affectez le parcours normal du niveau avant sa déclinaison.");
-  const b=blocks.get(s.blockId);if(!b||!g.members.includes(s.blockId)||b.stage!==6)throw Error("Trajet non rassemblé ou non validé.");
+  const b=blocks.get(s.blockId);if(!b||b.trashedAt||!g.members.includes(s.blockId)||b.stage!==6)throw Error("Trajet non rassemblé ou non validé.");
   checkTrip(b.trip,stops);
  }
  if(g.members.some(id=>!g.slots.some(s=>s.blockId===id)))throw Error("Il reste des trajets du rassemblement non affectés.");
@@ -155,4 +155,17 @@ export function makeSnapshot(p,pc,g,groups,blocks,stops,refs){
 export function duplicateBlock(source,id,perimeterCode,trip=source.trip){
  if(!source?.id||!id||id===source.id||!perimeterCode||!trip)throw Error("Bloc à dupliquer non valide.");
  return {id,sourceKind:"duplication",copiedFrom:source.id,perimeterCode,stage:3,trip:cleanTrip(trip),sourceIds:[],reverseProposed:!!source.reverseProposed,stageProposal:!!source.stageProposal};
+}
+
+// Reversible deletion. Preserve the full original record and workflow stage.
+export function trashBlock(b,groups,at){
+ if(!b||b.trashedAt||b.cancelled)throw Error("Bloc indisponible ou déjà dans la corbeille.");
+ if(b.consumedBy)throw Error("Ce bloc est une source de fusion. Annulez d’abord la fusion si vous souhaitez le supprimer.");
+ if(b.groupId||groups.some(g=>!g.cancelled&&((g.members||[]).includes(b.id)||(g.slots||[]).some(s=>s.blockId===b.id))))throw Error("Ce bloc est rattaché à un service. Retirez-le d’abord du rassemblement.");
+ if(!at)throw Error("Date de mise à la corbeille manquante.");
+ return {...b,trashedAt:at};
+}
+export function restoreBlock(b){
+ if(!b?.trashedAt)throw Error("Bloc absent de la corbeille.");
+ const {trashedAt,...rest}=b;return rest;
 }

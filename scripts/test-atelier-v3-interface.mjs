@@ -122,6 +122,17 @@ try{
  assert.ok(copy);assert.equal(copy.block.stage,3);assert.equal(copy.block.perimeterCode,"54135");assert.equal(JSON.stringify(copy.block.trip),savedTrip);assert.equal(JSON.stringify(data.records.find(r=>r.id===imported.id)),savedOriginal);
  assert.equal(await page.locator("#a3-block-select").inputValue(),copy.blockId);assert.equal(await page.locator("#a3-comment").inputValue(),"Omnibus privé");
  await page.locator("#a3-comment").fill("Copie modifiée");await page.locator("#a3-save").click();await success();assert.equal(data.records.find(r=>r.id===copy.id).block.trip.comment,"Copie modifiée");assert.equal(JSON.stringify(data.records.find(r=>r.id===imported.id)),savedOriginal);
+ const savedCopy=JSON.stringify(data.records.find(r=>r.id===copy.id).block);
+ await page.locator("#a3-trash").click();await success();
+ assert.ok(data.records.find(r=>r.id===copy.id).block.trashedAt);
+ assert.equal(await page.locator('#a3-block-select option[value="'+copy.blockId+'"]').count(),0);
+ await page.reload();await page.locator("#a3-trash-open").waitFor();await page.locator("#a3-trash-open").click();
+ const trashItem=page.locator(".a3-trash-item").filter({hasText:"Copie modifiée"});await trashItem.locator("summary").click();
+ await trashItem.locator("[data-restore-block]").click();await success();
+ assert.equal(JSON.stringify(data.records.find(r=>r.id===copy.id).block),savedCopy);
+ await page.locator('[data-stage="4"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();
+ await page.locator("#a3-fusion-trash").click();await success();assert.ok(data.records.find(r=>r.id===imported.id).block.trashedAt);assert.equal(await page.locator('[data-select-block="'+imported.blockId+'"]').count(),0);
+ await page.locator("#a3-trash-open").click();const trashOriginal=page.locator(".a3-trash-item").filter({hasText:"Omnibus privé"});await trashOriginal.locator("summary").click();await trashOriginal.locator("[data-restore-block]").click();await success();assert.equal(JSON.stringify(data.records.find(r=>r.id===imported.id).block.trip),savedTrip);assert.equal(data.records.find(r=>r.id===imported.id).block.stage,4);
  await page.locator('[data-stage="4"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();
  await page.locator("#a3-fusion-back").click();await success();
  assert.equal(data.records.find(r=>r.id===imported.id).block.stage,3);

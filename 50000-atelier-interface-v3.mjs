@@ -1,4 +1,4 @@
-import * as C from "./50000-atelier-v3.mjs?v=20261208-11";
+import * as C from "./50000-atelier-v3.mjs?v=20261208-13";
 import {normal,designations} from "./50000-atelier.mjs?v=20261208-10";
 const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const $=id=>document.getElementById(id);
@@ -8,8 +8,8 @@ const blockKey=id=>"registre-atelier3-bloc-"+id;
 const groupKey=id=>"registre-atelier3-groupe-"+id;
 const names={2:"À TRIER",3:"À EXAMINER",4:"EXAMINÉ — À FUSIONNER OU CONSERVER",5:"À CONTRÔLER",6:"PRÊT À RASSEMBLER"};
 const stageTitles={3:"EXAMEN DES BLOCS",4:"FUSION DES BLOCS",5:"EXAMEN DES TRAJETS",6:"RASSEMBLEMENT",7:"SERVICES FERROVIAIRES",8:"CLASSEMENT FINAL",9:"VÉRIFICATION ET PUBLICATION"};
-const blockState=b=>b.consumedBy?"FUSIONNÉ":b.groupId?"RASSEMBLÉ":b.cancelled?"ANNULÉ":names[b.stage]||"À EXAMINER";
-const active=b=>!b.cancelled&&!b.consumedBy;
+const blockState=b=>b.trashedAt?"CORBEILLE":b.consumedBy?"FUSIONNÉ":b.groupId?"RASSEMBLÉ":b.cancelled?"ANNULÉ":names[b.stage]||"À EXAMINER";
+const active=b=>!b.cancelled&&!b.consumedBy&&!b.trashedAt;
 const value=(id)=>$(id)?.value||"";
 const uuid=()=>crypto.randomUUID();
 const visibleDesignations=t=>designations(C.needsStage(t)&&!t.stage?{...t,stage:"ÉTAPE À RENSEIGNER"}:t);
@@ -213,7 +213,7 @@ export async function renderWork(api,phase,current){
  const newTrip=()=>({origin:"",stage:"",terminus:"",via:"",comment:"",first:["",""],second:["",""]});
  async function duplicateBlocks(sources,editedTrip){
   if(!sources.length)throw Error("Sélectionnez au moins un bloc à dupliquer.");
-  if(sources.some(b=>!b||b.cancelled||!b.trip||b.perimeterCode!==p))throw Error("Un bloc sélectionné ne peut pas être dupliqué.");
+  if(sources.some(b=>!b||b.cancelled||b.trashedAt||!b.trip||b.perimeterCode!==p))throw Error("Un bloc sélectionné ne peut pas être dupliqué.");
   if(editorDirty&&editedTrip===undefined)throw Error("Enregistrez d’abord les modifications en cours, puis dupliquez le bloc.");
   if(editedTrip!==undefined&&sources.length!==1)throw Error("Sélectionnez un seul bloc à modifier.");
   if(editedTrip!==undefined)C.checkTrip(editedTrip,null,false);
@@ -223,23 +223,55 @@ export async function renderWork(api,phase,current){
   stage=3;examQuery="";selected.clear();draft=null;selectedId=copies[0].id;render();
   status(msg+" — "+copies.length+" copie(s) créée(s). La première est ouverte pour modification.");
  }
+ const trash=()=>local().filter(b=>b.trashedAt).sort((a,b)=>b.trashedAt.localeCompare(a.trashedAt));
+ const canTrash=b=>!!b&&active(b)&&!b.groupId&&!groups.some(g=>!g.cancelled&&((g.members||[]).includes(b.id)||(g.slots||[]).some(s=>s.blockId===b.id)));
+ const dangerZone=(content,note="")=>'<div class="a3-danger-zone"><h4>ZONE ROUGE — ACTIONS SENSIBLES</h4>'+(note?'<p>'+esc(note)+'</p>':"")+content+'</div>';
+ async function trashBlocks(sources){
+  if(!sources.length)throw Error("Sélectionnez au moins un bloc.");
+  if(editorDirty)throw Error("Enregistrez d’abord les modifications en cours avant la mise à la corbeille.");
+  if(sources.some(b=>!b||b.perimeterCode!==p))throw Error("Bloc hors du périmètre.");
+  const at=new Date().toISOString(),items=sources.map(b=>blockItem(C.trashBlock(b,groups,at)));
+  const fusion=sources.some(b=>b.sourceKind==="fusion");
+  if(!confirm("Mettre "+items.length+" bloc(s) à la corbeille ? Vous pourrez les restaurer à leur étape actuelle."+(fusion?" Les sources de fusion resteront archivées ; annulez la fusion si vous souhaitez les réactiver.":"")))return;
+  const msg=await save(items);selected.clear();draft=null;selectedId="";render();
+  status(msg+" — "+items.length+" bloc(s) dans la corbeille.");
+ }
+ async function restoreFromTrash(ids){
+  if(!ids.length)throw Error("Sélectionnez un bloc à restaurer.");
+  if(editorDirty)throw Error("Enregistrez d’abord les modifications en cours.");
+  const sources=ids.map(id=>blocks.get(id));
+  if(sources.some(b=>!b||b.perimeterCode!==p||!b.trashedAt))throw Error("Bloc absent de cette corbeille.");
+  if(!confirm("Restaurer "+sources.length+" bloc(s) à leur étape d’origine ?"))return;
+  const msg=await save(sources.map(b=>blockItem(C.restoreBlock(b))));render();status(msg+" — "+sources.length+" bloc(s) restauré(s).");
+ }
+ function drawTrash(){
+  const host=$("a3-stage");host.innerHTML='<h3>CORBEILLE DU PÉRIMÈTRE</h3><p>Les blocs sont conservés avec leurs arrêts, commentaire, VIA et étape. Aucun effacement définitif.</p><label>RECHERCHER DANS LA CORBEILLE<input id="a3-trash-filter" type="search"></label><div id="a3-trash-list"></div>';
+  function draw(){
+   const list=trash().filter(b=>blockSearch(b).includes(normal(value("a3-trash-filter"))));
+   $("a3-trash-list").innerHTML=list.length?list.map(b=>'<details class="a3-trash-item"><summary>'+esc(tripLabel(b))+' <small>Étape '+esc(b.stage)+' — '+esc(new Date(b.trashedAt).toLocaleString("fr-FR"))+'</small></summary>'+readOnly(b.trip)+'<button type="button" class="secondary" data-restore-block="'+esc(b.id)+'">RESTAURER LE BLOC</button></details>').join(""):"<p>Corbeille vide ou aucun résultat.</p>";
+   $("a3-trash-list").querySelectorAll("[data-restore-block]").forEach(b=>b.onclick=()=>run(()=>restoreFromTrash([b.dataset.restoreBlock])));
+  }
+  $("a3-trash-filter").oninput=draw;draw();
+ }
+ const trashButton=id=>'<button type="button" class="danger" data-trash-block="'+esc(id)+'">METTRE À LA CORBEILLE</button>';
+ function bindTrashButtons(host){host.querySelectorAll("[data-trash-block]").forEach(b=>b.onclick=()=>run(()=>trashBlocks([blocks.get(b.dataset.trashBlock)])));}
  const duplicateButton=id=>'<button type="button" class="secondary a3-duplicate-member" data-duplicate-block="'+esc(id)+'">DUPLIQUER LE BLOC</button>';
  function bindDuplicateButtons(host){host.querySelectorAll("[data-duplicate-block]").forEach(b=>b.onclick=()=>run(()=>duplicateBlocks([blocks.get(b.dataset.duplicateBlock)])));}
 
  function setStage(s){if(!discardOk())return;stage=s;examQuery="";selected.clear();draft=null;selectedId="";render();}
  function counts(s){return s===6?eligible(6).length:s===7?mine().filter(g=>!g.call).length:s===8?mine().filter(g=>g.call&&g.status!=="final").length:s===9?mine().filter(g=>g.status==="ready"||g.status==="final").length:eligible(s).length;}
  function render(){
-  shell(api,current.v[1]+" — "+current.v[4],'<nav class="a3-step-nav" aria-label="Étapes de l’atelier">'+Object.entries(stageTitles).map(([s,title])=>'<button type="button" data-stage="'+s+'" class="'+(Number(s)===stage?"accent":"secondary")+'"><strong>'+s+' — '+title+'</strong><small>'+counts(Number(s))+'</small></button>').join("")+'</nav><div id="a3-stage"></div><details class="a3-progress"><summary>ÉTAT DE TOUS LES BLOCS DU PÉRIMÈTRE</summary><label>RECHERCHER UN BLOC<input id="a3-progress-filter" type="search"></label><div id="a3-progress-list"></div></details>');
-  document.querySelectorAll("[data-stage]").forEach(b=>b.onclick=()=>setStage(Number(b.dataset.stage)));
-  const progress=()=>{$("a3-progress-list").innerHTML=local().filter(b=>blockSearch(b).includes(normal(value("a3-progress-filter")))).map(b=>'<p class="a3-member" data-block-state="'+esc(b.consumedBy?"treated":b.groupId?"treated":b.cancelled?"cancelled":b.stage===3?"pending":"treated")+'">'+esc(tripLabel(b))+' — '+esc(blockState(b))+commentLine(b.trip)+(b.cancelled?"":' '+duplicateButton(b.id))+'</p>').join("");bindDuplicateButtons($("a3-progress-list"));};
+  shell(api,current.v[1]+" — "+current.v[4],'<nav class="a3-step-nav" aria-label="Étapes de l’atelier">'+Object.entries(stageTitles).map(([s,title])=>'<button type="button" data-stage="'+s+'" class="'+(Number(s)===stage?"accent":"secondary")+'"><strong>'+s+' — '+title+'</strong><small>'+counts(Number(s))+'</small></button>').join("")+'</nav><div class="a3-trash-nav"><button type="button" id="a3-trash-open" class="'+(stage===0?"danger":"secondary")+'">CORBEILLE ('+trash().length+')</button></div><div id="a3-stage"></div><details class="a3-progress"><summary>ÉTAT DE TOUS LES BLOCS DU PÉRIMÈTRE</summary><label>RECHERCHER UN BLOC<input id="a3-progress-filter" type="search"></label><div id="a3-progress-list"></div></details>');
+  document.querySelectorAll("[data-stage]").forEach(b=>b.onclick=()=>setStage(Number(b.dataset.stage)));$("a3-trash-open").onclick=()=>setStage(0);
+  const progress=()=>{$("a3-progress-list").innerHTML=local().filter(b=>!b.trashedAt&&blockSearch(b).includes(normal(value("a3-progress-filter")))).map(b=>'<p class="a3-member" data-block-state="'+esc(b.consumedBy?"treated":b.groupId?"treated":b.cancelled?"cancelled":b.stage===3?"pending":"treated")+'">'+esc(tripLabel(b))+' — '+esc(blockState(b))+commentLine(b.trip)+(b.cancelled?"":' '+duplicateButton(b.id))+(canTrash(b)?'<span class="a3-danger-inline">'+trashButton(b.id)+'</span>':"")+'</p>').join("");bindDuplicateButtons($("a3-progress-list"));bindTrashButtons($("a3-progress-list"));};
   $("a3-progress-filter").oninput=progress;document.querySelector(".a3-progress").ontoggle=e=>{if(e.target.open)progress();};
-  if(stage===3||stage===5)drawExamine();else if(stage===4)drawFusion();else if(stage===6)drawGroups();else if(stage===7)drawNaming();else if(stage===8)drawClassify();else drawReview();
+  if(stage===0)drawTrash();else if(stage===3||stage===5)drawExamine();else if(stage===4)drawFusion();else if(stage===6)drawGroups();else if(stage===7)drawNaming();else if(stage===8)drawClassify();else drawReview();
  }
  function drawExamine(){
   const host=$("a3-stage"),list=eligible(stage).filter(b=>blockSearch(b).includes(normal(examQuery)));
   if(!draft&&!list.some(b=>b.id===selectedId))selectedId=list[0]?.id||"";
   const b=draft||blocks.get(selectedId);
-  host.innerHTML='<h3>'+stageTitles[stage]+'</h3><div class="a3-actions">'+(stage===3?btn("a3-new","CRÉER UN BLOC","secondary"):"")+'<label>RECHERCHER UN BLOC<input id="a3-exam-filter" type="search" value="'+esc(examQuery)+'"></label><label>BLOC À EXAMINER<select id="a3-block-select"><option value="">Choisir</option>'+opts(list.map(x=>[x.id,(x.copiedFrom?"[COPIE] ":"")+tripLabel(x)]),selectedId)+'</select></label></div>'+(b?'<p class="a3-state">'+esc(draft?"NOUVEAU BLOC":(b.copiedFrom?"COPIE — ":"")+blockState(b))+' — '+(list.findIndex(x=>x.id===b.id)+1)+' / '+list.length+'</p>'+(b.reverseProposed?'<p class="a3-warning">Le sens 2 est proposé par inversion : contrôlez-le avant validation.</p>':'')+stageNotice(b)+'<div id="a3-editor-host">'+editor(b.trip,ref)+'</div><div class="a3-actions">'+btn("a3-prev","PRÉCÉDENT","secondary")+btn("a3-save","ENREGISTRER SANS VALIDER","secondary")+(draft?"":btn("a3-duplicate","DUPLIQUER LE BLOC","secondary"))+btn("a3-next","SUIVANT SANS VALIDER","secondary")+btn("a3-validate","VALIDER ET PASSER AU SUIVANT","accent")+'</div>'+(stage===3?'<div class="a3-actions"><label>RÉAFFECTER À UN AUTRE PÉRIMÈTRE'+selectPerim("a3-target",p)+'</label>'+btn("a3-reassign","RÉAFFECTER","danger")+'</div>':b.sourceKind==="fusion"?btn("a3-cancel","ANNULER LA FUSION","danger"):""):'<p>Aucun bloc restant à examiner à cette étape.</p>'+btn("a3-go-next","OUVRIR L’ÉTAPE SUIVANTE","accent"));
+  host.innerHTML='<h3>'+stageTitles[stage]+'</h3><div class="a3-actions">'+(stage===3?btn("a3-new","CRÉER UN BLOC","secondary"):"")+'<label>RECHERCHER UN BLOC<input id="a3-exam-filter" type="search" value="'+esc(examQuery)+'"></label><label>BLOC À EXAMINER<select id="a3-block-select"><option value="">Choisir</option>'+opts(list.map(x=>[x.id,(x.copiedFrom?"[COPIE] ":"")+tripLabel(x)]),selectedId)+'</select></label></div>'+(b?'<p class="a3-state">'+esc(draft?"NOUVEAU BLOC":(b.copiedFrom?"COPIE — ":"")+blockState(b))+' — '+(list.findIndex(x=>x.id===b.id)+1)+' / '+list.length+'</p>'+(b.reverseProposed?'<p class="a3-warning">Le sens 2 est proposé par inversion : contrôlez-le avant validation.</p>':'')+stageNotice(b)+'<div id="a3-editor-host">'+editor(b.trip,ref)+'</div><div class="a3-actions">'+btn("a3-prev","PRÉCÉDENT","secondary")+btn("a3-save","ENREGISTRER SANS VALIDER","secondary")+(draft?"":btn("a3-duplicate","DUPLIQUER LE BLOC","secondary"))+btn("a3-next","SUIVANT SANS VALIDER","secondary")+btn("a3-validate","VALIDER ET PASSER AU SUIVANT","accent")+'</div>'+dangerZone((stage===3?'<div class="a3-actions"><label>RÉAFFECTER À UN AUTRE PÉRIMÈTRE'+selectPerim("a3-target",p)+'</label>'+btn("a3-reassign","RÉAFFECTER","danger")+'</div>':b.sourceKind==="fusion"?btn("a3-cancel","ANNULER LA FUSION","danger"):"")+(!draft?btn("a3-trash","METTRE À LA CORBEILLE","danger"):""),"Les blocs mis à la corbeille restent restaurables."):'<p>Aucun bloc restant à examiner à cette étape.</p>'+btn("a3-go-next","OUVRIR L’ÉTAPE SUIVANTE","accent"));
   $("a3-exam-filter").onchange=e=>{if(!discardOk()){e.target.value=examQuery;return;}examQuery=e.target.value;draft=null;drawExamine();};$("a3-block-select").onchange=e=>{if(!discardOk()){e.target.value=selectedId;return;}draft=null;selectedId=e.target.value;drawExamine();};
   if($("a3-new"))$("a3-new").onclick=()=>{if(!discardOk())return;draft={id:"manuel-"+uuid(),sourceKind:"manuel",perimeterCode:p,stage:3,trip:newTrip(),sourceIds:[]};selectedId="";drawExamine();};
   if(!b){$("a3-go-next").onclick=()=>setStage(stage+1);return;}
@@ -253,6 +285,7 @@ export async function renderWork(api,phase,current){
   }
   $("a3-save").onclick=()=>run(()=>write(false));$("a3-validate").onclick=()=>run(()=>write(true));
   if($("a3-duplicate"))$("a3-duplicate").onclick=()=>run(()=>duplicateBlocks([b],readTrip()));
+  if($("a3-trash"))$("a3-trash").onclick=()=>run(()=>trashBlocks([b]));
   if($("a3-reassign"))$("a3-reassign").onclick=()=>run(async()=>{const target=value("a3-target"),t=readTrip();if(!target||target===p)throw Error("Choisissez un autre périmètre.");C.checkTrip(t,null,false);if(!confirm("Réaffecter ce bloc ?"))return;const next={...b,trip:t,stageProposal:false,stage:3,perimeterCode:target};const items=[blockItem(next)];if(b.sourceKind==="historique")items.push(api.assignment(b.id,target));const msg=await save(items);draft=null;selectedId="";render();status(msg);});
   if($("a3-cancel"))$("a3-cancel").onclick=()=>run(async()=>{if(!confirm("Annuler cette fusion et rendre ses sources disponibles à l’étape 4 ?"))return;const src=b.sourceIds.map(id=>blocks.get(id));if(src.some(s=>!s||s.consumedBy!==b.id))throw Error("Sources modifiées ou introuvables.");const msg=await save([blockItem({...b,cancelled:true}),...src.map(s=>blockItem({...s,consumedBy:"",stage:4}))]);selectedId="";render();status(msg);});
  }
@@ -260,10 +293,11 @@ export async function renderWork(api,phase,current){
  function bindPick(fn){document.querySelectorAll("[data-select-block]").forEach(b=>b.onchange=()=>{if(b.checked)selected.add(b.dataset.selectBlock);else selected.delete(b.dataset.selectBlock);fn();});}
  function drawFusion(){
   const host=$("a3-stage"),list=eligible(4),chosen=list.filter(b=>selected.has(b.id));
-  host.innerHTML='<h3>FUSION DES BLOCS</h3><p>Sélectionnez les trajets qui empruntent réellement le même itinéraire. Le moteur ne connaît pas la géographie des lignes.</p><label>RECHERCHER UN TRAJET OU UN COMMENTAIRE<input id="a3-fusion-filter" type="search"></label><div id="a3-fusion-list">'+checkList(list)+'</div><div class="a3-actions">'+btn("a3-merge","PRÉPARER LA FUSION")+btn("a3-fusion-edit","MODIFIER UN BLOC","secondary")+btn("a3-fusion-duplicate","DUPLIQUER LES BLOCS SÉLECTIONNÉS","secondary")+btn("a3-keep","CONSERVER LES BLOCS INDÉPENDANTS","accent")+'</div><div class="a3-fusion-return"><div class="a3-actions">'+btn("a3-fusion-back","← RENVOYER À L’EXAMEN (ÉTAPE 3)","secondary")+'<label>RÉAFFECTER À UN AUTRE PÉRIMÈTRE'+selectPerim("a3-fusion-target")+'</label>'+btn("a3-fusion-reassign","RÉAFFECTER LES BLOCS","danger")+'</div><p>Les blocs sélectionnés reviennent à l’étape 3. Leurs titres et leurs arrêts enregistrés sont conservés.</p></div><div id="a3-fusion-compare">'+chosen.map(b=>stageNotice(b)+readOnly(b.trip)).join("")+'</div><div id="a3-fusion-editor"></div>';
+  host.innerHTML='<h3>FUSION DES BLOCS</h3><p>Sélectionnez les trajets qui empruntent réellement le même itinéraire. Le moteur ne connaît pas la géographie des lignes.</p><label>RECHERCHER UN TRAJET OU UN COMMENTAIRE<input id="a3-fusion-filter" type="search"></label><div id="a3-fusion-list">'+checkList(list)+'</div><div class="a3-actions">'+btn("a3-merge","PRÉPARER LA FUSION")+btn("a3-fusion-edit","MODIFIER UN BLOC","secondary")+btn("a3-fusion-duplicate","DUPLIQUER LES BLOCS SÉLECTIONNÉS","secondary")+btn("a3-keep","CONSERVER LES BLOCS INDÉPENDANTS","accent")+'</div><div class="a3-fusion-return"><div class="a3-actions">'+btn("a3-fusion-back","← RENVOYER À L’EXAMEN (ÉTAPE 3)","secondary")+'<label>RÉAFFECTER À UN AUTRE PÉRIMÈTRE'+selectPerim("a3-fusion-target")+'</label>'+'</div><p>Les blocs sélectionnés reviennent à l’étape 3. Leurs titres et leurs arrêts enregistrés sont conservés.</p></div>'+dangerZone(btn("a3-fusion-reassign","RÉAFFECTER LES BLOCS","danger")+btn("a3-fusion-trash","METTRE LES BLOCS SÉLECTIONNÉS À LA CORBEILLE","danger"),"Vérifiez votre sélection avant de réaffecter ou supprimer.")+'<div id="a3-fusion-compare">'+chosen.map(b=>stageNotice(b)+readOnly(b.trip)).join("")+'</div><div id="a3-fusion-editor"></div>';
   function filtered(){const q=normal(value("a3-fusion-filter"));$("a3-fusion-list").innerHTML=checkList(list.filter(b=>blockSearch(b).includes(q)));bindPick(()=>{$("a3-fusion-compare").innerHTML=list.filter(b=>selected.has(b.id)).map(b=>stageNotice(b)+readOnly(b.trip)).join("");$("a3-fusion-editor").innerHTML="";});}
   $("a3-fusion-filter").oninput=filtered;filtered();
   $("a3-fusion-duplicate").onclick=()=>run(()=>duplicateBlocks(list.filter(b=>selected.has(b.id))));
+  $("a3-fusion-trash").onclick=()=>run(()=>trashBlocks(list.filter(b=>selected.has(b.id))));
   async function returnToExamination(target){
    const picked=list.filter(b=>selected.has(b.id));
    if(!picked.length)throw Error("Sélectionnez un ou plusieurs blocs.");
@@ -298,9 +332,10 @@ export async function renderWork(api,phase,current){
  }
  function drawGroups(){
   const host=$("a3-stage"),list=eligible(6),gg=mine();
-  host.innerHTML='<h3>RASSEMBLEMENT DES BLOCS</h3><p>Les trajets conservent leurs identités et leurs deux sens. Aucun nom ni code n’est attribué.</p>'+checkList(list)+'<div class="a3-actions">'+btn("a3-group-new","CRÉER UN RASSEMBLEMENT","accent")+btn("a3-return-exam","REPRENDRE L’EXAMEN","secondary")+btn("a3-group-duplicate","DUPLIQUER LES BLOCS SÉLECTIONNÉS","secondary")+'<label>AJOUTER À UN RASSEMBLEMENT<select id="a3-group-target"><option value="">Choisir</option>'+opts(gg.map((g,i)=>[g.id,(g.call?g.call:"Rassemblement "+(i+1))+" — "+g.members.length+" trajets"]))+'</select></label>'+btn("a3-group-add","AJOUTER","secondary")+'</div><div class="a3-group-list">'+gg.map((g,i)=>'<section class="a3-panel"><h4>'+esc(g.call||"RASSEMBLEMENT "+(i+1))+'</h4>'+g.members.map(id=>'<p class="a3-member">'+esc(tripLabel(blocks.get(id)))+commentLine(blocks.get(id)?.trip)+' '+duplicateButton(id)+' <button type="button" class="danger" data-ungroup="'+esc(id)+'" data-group="'+esc(g.id)+'">RETIRER</button></p>').join("")+'</section>').join("")+'</div>';
+  host.innerHTML='<h3>RASSEMBLEMENT DES BLOCS</h3><p>Les trajets conservent leurs identités et leurs deux sens. Aucun nom ni code n’est attribué.</p>'+checkList(list)+'<div class="a3-actions">'+btn("a3-group-new","CRÉER UN RASSEMBLEMENT","accent")+btn("a3-return-exam","REPRENDRE L’EXAMEN","secondary")+btn("a3-group-duplicate","DUPLIQUER LES BLOCS SÉLECTIONNÉS","secondary")+'<label>AJOUTER À UN RASSEMBLEMENT<select id="a3-group-target"><option value="">Choisir</option>'+opts(gg.map((g,i)=>[g.id,(g.call?g.call:"Rassemblement "+(i+1))+" — "+g.members.length+" trajets"]))+'</select></label>'+btn("a3-group-add","AJOUTER","secondary")+'</div>'+dangerZone(btn("a3-group-trash","METTRE LES BLOCS SÉLECTIONNÉS À LA CORBEILLE","danger"),"Seuls les blocs indépendants peuvent être supprimés.")+'<div class="a3-group-list">'+gg.map((g,i)=>'<section class="a3-panel"><h4>'+esc(g.call||"RASSEMBLEMENT "+(i+1))+'</h4>'+g.members.map(id=>'<p class="a3-member">'+esc(tripLabel(blocks.get(id)))+commentLine(blocks.get(id)?.trip)+' '+duplicateButton(id)+' <button type="button" class="danger" data-ungroup="'+esc(id)+'" data-group="'+esc(g.id)+'">RETIRER</button></p>').join("")+'</section>').join("")+'</div>';
   bindPick(()=>{});bindDuplicateButtons(host);
   $("a3-group-duplicate").onclick=()=>run(()=>duplicateBlocks(list.filter(b=>selected.has(b.id))));
+  $("a3-group-trash").onclick=()=>run(()=>trashBlocks(list.filter(b=>selected.has(b.id))));
   $("a3-return-exam").onclick=()=>run(async()=>{const picked=list.filter(b=>selected.has(b.id));if(!picked.length)throw Error("Sélectionnez les blocs à reprendre.");const msg=await save(picked.map(b=>blockItem({...b,stage:5})));selected.clear();render();status(msg);});
   async function group(existing){const members=list.filter(b=>selected.has(b.id));if(!members.length)throw Error("Sélectionnez les trajets.");const g=existing||{id:uuid(),perimeterCode:p,members:[],slots:[],status:"draft"};const next={...g,status:"draft",members:[...new Set([...g.members,...members.map(x=>x.id)])]};const msg=await save([groupItem(next),...members.map(b=>blockItem({...b,groupId:g.id}))]);selected.clear();render();status(msg);}
   $("a3-group-new").onclick=()=>run(()=>group(null));$("a3-group-add").onclick=()=>run(()=>{const g=groupOf(value("a3-group-target"));if(!g)throw Error("Choisissez un rassemblement.");return group(g);});

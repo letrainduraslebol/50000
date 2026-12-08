@@ -820,7 +820,7 @@ async function lyonLocalStart(){
 }
 
 async function renderNewWork(phase){
- const [UI,C]=await Promise.all([import("/50000-atelier-interface-v3.mjs?v=20261208-11"),import("/50000-atelier-v3.mjs?v=20261208-11")]);
+ const [UI,C]=await Promise.all([import("/50000-atelier-interface-v3.mjs?v=20261208-13"),import("/50000-atelier-v3.mjs?v=20261208-13")]);
  guard();
  const load=async()=>{await loadWork();await loadWorkRecords();guard();};
  const api={
