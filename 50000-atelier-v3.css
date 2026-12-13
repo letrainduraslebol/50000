@@ -143,3 +143,19 @@ body.admin-50000.atelier-v3 main>header .context-link:focus-visible{background:#
 .a3 .a3-table tr.a3-root td,.a3 .a3-table tr.a3-territory td{border-bottom-color:#ffffff30}
 .a3 .a3-table tr.a3-head{background:#f3f6f9}
 @media(max-width:540px){.a3 .a3-member-card{padding:11px}.a3 .a3-member-heading{gap:6px}.a3 .a3-member-title{flex-basis:100%}}
+
+/* Accent jaune plus présent, toujours à l'intérieur d'une surface bleue.
+   Un bandeau de titre compact, le reste de chaque carte reste blanc. */
+.a3 .a3-members>p.a3-member-card,.a3 .a3-member.a3-member-card{padding:0;gap:0;overflow:hidden;border-color:#c5d2df}
+.a3 .a3-member-card .a3-member-heading{background:#002B59;color:#FFCD3C;align-items:center;padding:9px 14px;gap:8px 14px}
+.a3 .a3-member-card .a3-member-title{color:#FFCD3C;font-size:14px;font-weight:600;line-height:1.45}
+.a3 .a3-member-card .a3-member-status{background:#002B59;color:#FFCD3C;border:1px solid #FFCD3C;font-size:10px;padding:3px 7px}
+.a3 .a3-member-card .a3-comment{margin:10px 14px 0;background:#f3f6f9;color:#002B59;border-left:2px solid #002B59}
+.a3 .a3-member-card .a3-member-actions{padding:10px 14px;gap:8px}
+.a3 .a3-member-actions button[data-edit-member]{background:#002B59;color:#FFCD3C;border-color:#002B59}
+.a3 .a3-member-actions button[data-edit-member]:hover{filter:brightness(1.12)}
+.a3 .a3-step-nav button.accent{box-shadow:inset 0 -3px 0 #FFCD3C}
+.a3 .a3-step-nav button.accent strong{color:#FFCD3C}
+.a3 .a3-picklist .picked .a3-block-title{background:#002B59;color:#FFCD3C;padding:6px 8px;border-radius:3px}
+.a3 .a3-table thead th{box-shadow:inset 0 -2px 0 #FFCD3C}
+@media(max-width:540px){.a3 .a3-member-card .a3-member-heading,.a3 .a3-member-card .a3-member-actions{padding:9px 10px}.a3 .a3-member-card .a3-comment{margin:9px 10px 0}}
