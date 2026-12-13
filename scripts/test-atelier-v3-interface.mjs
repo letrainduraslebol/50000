@@ -67,6 +67,11 @@ try{
   assert.ok(sizes.gap>=22);assert.equal(sizes.margin,22);assert.equal(sizes.color,"rgb(0, 43, 89)");assert.equal(sizes.background,"rgb(255, 255, 255)");
  }
  await page.goto(origin+"/00554");await page.locator("#ref-search").fill("PLSET");assert.equal(await page.locator("[data-notion]:visible").count(),1);assert.equal(await page.locator(".doc-region:visible .doc-table").first().evaluate(n=>getComputedStyle(n).marginBottom),"14px");
+
+ // Contraste des cadres communs : ne pas se limiter au classement final.
+ await page.goto(origin+"/00980");await page.locator(".a3-home a").first().waitFor();
+ const frame=await page.locator("#app").evaluate(n=>({width:parseFloat(getComputedStyle(n).borderTopWidth),color:getComputedStyle(n).borderTopColor}));
+ assert.ok(frame.width>=2);assert.equal(frame.color,"rgb(0, 43, 89)");
  await page.goto(origin+"/00980");await page.locator(".a3-home a").first().waitFor();assert.equal(await page.locator(".a3-home a").count(),4);await page.locator("#a3-github-check").click();await page.getByText("GITHUB CONNECTÉ",{exact:false}).waitFor();await page.locator("#github-mode-switch").click();await page.waitForURL("**/00983");assert.equal(data.records.length,0);
  await page.goto(origin+"/00983");await page.locator(".a3-perims a").first().waitFor();assert.equal(await page.locator(".a3-perims a").count(),57);
  assert.equal(await page.locator(".a3-sector").count(),19);
@@ -149,8 +154,8 @@ try{
  await page.locator('[data-stage="6"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();await page.locator("#a3-group-new").click();await success();
  await page.locator('[data-stage="7"]').click();await page.locator("#a3-sf-call").fill("SFABC");await page.locator("#a3-sf-name").fill("SERVICES FERROVIAIRES TEST");await page.locator("#a3-sf-save").click();await success();
  await page.locator('[data-stage="8"]').click();
- const memberStyle=await page.locator(".a3-member-card").first().evaluate(n=>{const b=n.querySelector(".a3-member-status"),a=n.querySelector(".a3-member-actions [data-edit-member]");return {card:getComputedStyle(n).backgroundColor,text:getComputedStyle(n).color,status:getComputedStyle(b).backgroundColor,statusText:getComputedStyle(b).color,edit:getComputedStyle(a).backgroundColor,editText:getComputedStyle(a).color,heading:getComputedStyle(n.querySelector(".a3-member-heading")).backgroundColor,title:getComputedStyle(n.querySelector(".a3-member-title")).color};});
- assert.deepEqual(memberStyle,{card:"rgb(255, 255, 255)",text:"rgb(0, 43, 89)",status:"rgb(0, 43, 89)",statusText:"rgb(255, 205, 60)",edit:"rgb(0, 43, 89)",editText:"rgb(255, 205, 60)",heading:"rgb(0, 43, 89)",title:"rgb(255, 205, 60)"});
+ const memberStyle=await page.locator(".a3-member-card").first().evaluate(n=>{const b=n.querySelector(".a3-member-status"),a=n.querySelector(".a3-member-actions [data-edit-member]");return {card:getComputedStyle(n).backgroundColor,text:getComputedStyle(n).color,status:getComputedStyle(b).backgroundColor,statusText:getComputedStyle(b).color,edit:getComputedStyle(a).backgroundColor,editText:getComputedStyle(a).color,borderWidth:getComputedStyle(n).borderTopWidth,borderColor:getComputedStyle(n).borderTopColor,heading:getComputedStyle(n.querySelector(".a3-member-heading")).backgroundColor,title:getComputedStyle(n.querySelector(".a3-member-title")).color};});
+ assert.deepEqual(memberStyle,{card:"rgb(255, 255, 255)",text:"rgb(0, 43, 89)",status:"rgb(0, 43, 89)",statusText:"rgb(255, 205, 60)",edit:"rgb(0, 43, 89)",editText:"rgb(255, 205, 60)",borderWidth:"2px",borderColor:"rgb(0, 43, 89)",heading:"rgb(0, 43, 89)",title:"rgb(255, 205, 60)"});
  await page.locator("#a3-add-slot").click();await page.locator("#a3-family").selectOption("SN");await page.locator("#a3-code").selectOption("54191");await page.locator("#a3-call").fill("SNABC");await page.locator("#a3-slot-save").click();await success();
  await page.locator("#a3-classify").click();await success();assert.match(await page.locator("#a3-final-table").innerText(),/D5901/);
  await page.locator("#a3-finalize").click();await success();

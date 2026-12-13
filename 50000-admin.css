@@ -127,3 +127,46 @@ body.admin-50000{--bleu:#002b59;--jaune:#ffce3e;--rouge:#b4232b;--surface:#fff;-
 @media(max-width:720px){.admin-50000 .coding-level-row{grid-template-columns:1fr}}
 
 .direct-perimeters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:7px}.direct-perimeter{display:flex;align-items:center;gap:10px;padding:12px 10px;background:#ffce3e;color:#002b59;border:1px solid #002b59;border-radius:5px;text-decoration:none}.direct-perimeter small{font-weight:800;flex-shrink:0}.direct-perimeter strong{font-size:12px;flex:1}.direct-perimeter:hover,.direct-perimeter:focus-visible{background:#002b59;color:#ffce3e}.direct-perimeter span{font-weight:800}
+
+
+/* Contraste et délimitation — espace administrateur uniquement.
+   Les panneaux structurants sont en bleu franc ; les séparateurs secondaires
+   restent sobres mais visibles, jamais gris presque blanc. */
+body.admin-50000{--bleu:#002B59;--jaune:#FFCD3C;--line:#8298ae;--admin-frame:#002B59;--admin-divider:#8298ae;background:#e8eef5}
+.admin-50000 main>header{border:2px solid #002B59;box-shadow:inset 0 -4px 0 #FFCD3C;margin-bottom:22px}
+.admin-50000 main>header .reference,.admin-50000 main>header .context-perimeter,.admin-50000 main>header .context-accent,.admin-50000 main>header .context-link:hover,.admin-50000 main>header .context-link:focus-visible{background:#002B59;color:#FFCD3C;border:1px solid #FFCD3C}
+.admin-50000 main>section,.admin-50000 main>#app:not(.a3){border:2px solid var(--admin-frame);border-radius:8px;background:#fff;padding:clamp(14px,2.4vw,24px);margin-bottom:20px;box-shadow:0 3px 8px #002B5910}
+.admin-50000 section,.admin-50000 .panel,.admin-50000 .admin-identity,.admin-50000 .stop-editor,.admin-50000 .admin-actions,.admin-50000 .ref-modes,.admin-50000 .scroll,.admin-50000 .ref-table,.admin-50000 .ref-footer{border:1px solid var(--admin-divider)}
+.admin-50000 main>section,.admin-50000 .admin-menu-group{border:2px solid var(--admin-frame)}
+.admin-50000 section>h2,.admin-50000 [data-atelier-screen]>h2,.admin-50000 .admin-identity h4,.admin-50000 .stop-editor h3{border-left:4px solid #002B59;border-bottom:1px solid var(--admin-divider);padding:7px 10px;color:#002B59}
+.admin-50000 .admin-menu-group>h2{background:#002B59;color:#FFCD3C;border:0;box-shadow:inset 0 -3px 0 #FFCD3C;padding:12px 16px}
+.admin-50000 .admin-menu-group>h2 span,.admin-50000 .admin-menu-group .ref-card small,.admin-50000 .territory-picker .ref-card small{background:#002B59;color:#FFCD3C;border:1px solid #002B59}
+.admin-50000 .admin-menu-group>h2 span{border-color:#FFCD3C}
+.admin-50000 .ref-card,.admin-50000 .tile,.admin-50000 .ref-tree a,.admin-50000 .direct-perimeter{background:#fff;color:#002B59;border:1.5px solid #002B59;box-shadow:none}
+.admin-50000 .ref-card,.admin-50000 .tile{border-top:3px solid #002B59}
+.admin-50000 .ref-card:hover,.admin-50000 .tile:hover,.admin-50000 .admin-menu-group .ref-card:hover,.admin-50000 .territory-picker .ref-card:hover,.admin-50000 .admin-menu-group .ref-card:focus-visible,.admin-50000 .territory-picker .ref-card:focus-visible,.admin-50000 .direct-perimeter:hover,.admin-50000 .direct-perimeter:focus-visible{background:#e8eff6;border-color:#002B59;color:#002B59;transform:none;box-shadow:inset 0 0 0 1px #002B59}
+.admin-50000 .ref-modes a{border:1px solid #8298ae}
+.admin-50000 .ref-modes a[aria-current="page"],.admin-50000 .ref-modes a:hover,.admin-50000 .perim-choice[aria-pressed="true"],.admin-50000 .tag,.admin-50000 .is-pending{background:#002B59;color:#FFCD3C;border-color:#002B59}
+.admin-50000 details{border:1.5px solid #002B59;border-radius:6px;margin:12px 0;overflow-wrap:anywhere}
+.admin-50000 details>summary{color:#002B59;background:#edf3f8;border-radius:5px}
+.admin-50000 details[open]>summary{border-bottom:1px solid #8298ae;border-radius:5px 5px 0 0}
+.admin-50000 details[data-treated="true"]>summary{background:#002B59!important;color:#FFCD3C!important}
+.admin-50000 .admin-trip-card,.admin-50000 .coding-trip{border:1.5px solid #002B59;border-left:4px solid #002B59}
+.admin-50000 .admin-metrics>div,.admin-50000 .perim-stats>div{border:1.5px solid #002B59;border-top:3px solid #002B59;background:#fff}
+.admin-50000 .notice,.admin-50000 .ref-note,.admin-50000 .admin-sources{background:#edf3f8;border:1px solid #8298ae;border-left:4px solid #002B59}
+.admin-50000 .warning{background:#fff2f2;border:1px solid #b4232b;border-left:4px solid #b4232b;color:#8e1620}
+.admin-50000 input:not([type="checkbox"]):not([type="radio"]),.admin-50000 select,.admin-50000 textarea{border:1px solid #657f98}
+.admin-50000 button.secondary,.admin-50000 .button.secondary{border:1.5px solid #002B59;background:#fff;color:#002B59}
+.admin-50000 button.accent,.admin-50000 .button.accent,.admin-50000 .coding-trip button,.admin-50000 .coding-matrix button[aria-pressed=true],.admin-50000 .coding-matrix button:not(:disabled):hover,.admin-50000 .coding-trip button[aria-pressed=true]{background:#002B59;color:#FFCD3C;border-color:#002B59}
+.admin-50000 .coding-selection,.admin-50000 .coding-sf-group{background:#f3f6f9;color:#002B59;border:1.5px solid #002B59}
+.admin-50000 .coding-level-row{border:1px solid #8298ae}
+.admin-50000 .coding-matrix button.code-reserved{background:#edf3f8;color:#002B59;border-style:dashed}
+.admin-50000 .work-edit{border-top-color:#002B59}
+.admin-50000 :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid #002B59;outline-offset:3px}
+.admin-50000 main>header a:focus-visible{outline-color:#FFCD3C}
+.admin-50000 table:not(.a3-table){border:1px solid #8298ae}
+.admin-50000 th{background:#002B59;color:#FFCD3C}
+.admin-50000 td{border-bottom:1px solid #8298ae}
+.admin-50000 .ref-table td,.admin-50000 .ref-table th{border-bottom-color:#8298ae}
+.admin-50000 .ref-footer{border-color:#8298ae}
+@media print{body.admin-50000{background:#fff}.admin-50000 main>section,.admin-50000 main>#app{box-shadow:none}}
