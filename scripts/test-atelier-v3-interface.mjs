@@ -76,8 +76,8 @@ try{
  assert.equal(await grenoble.locator(".a3-perim-city").innerText(),"GRENOBLE");
  const sizes=await page.locator(".a3-perim-card").evaluateAll(nodes=>nodes.map(n=>[n.getBoundingClientRect().width,n.getBoundingClientRect().height]));assert.ok(sizes.every(s=>Math.abs(s[0]-sizes[0][0])<1&&s[1]===sizes[0][1]));assert.equal(sizes[0][1],42);
  const pickerStyle=await page.locator(".a3-perim-card").first().evaluate(n=>({background:getComputedStyle(n).backgroundColor,color:getComputedStyle(n.querySelector(".a3-perim-city")).color,border:getComputedStyle(n).borderTopWidth,columns:getComputedStyle(n.parentElement).gridTemplateColumns.split(" ").length}));assert.deepEqual(pickerStyle,{background:"rgb(255, 255, 255)",color:"rgb(0, 43, 89)",border:"0px",columns:1});
- await page.locator(".a3-perim-card").first().hover();assert.equal(await page.locator(".a3-perim-card").first().evaluate(n=>getComputedStyle(n).backgroundColor),"rgb(255, 249, 231)");
- assert.equal(await grenoble.locator(".a3-perim-code").evaluate(n=>getComputedStyle(n).backgroundColor),"rgb(255, 205, 60)");
+ await page.locator(".a3-perim-card").first().hover();assert.equal(await page.locator(".a3-perim-card").first().evaluate(n=>getComputedStyle(n).backgroundColor),"rgb(237, 243, 248)");
+ assert.equal(await grenoble.locator(".a3-perim-code").evaluate(n=>getComputedStyle(n).backgroundColor),"rgba(0, 0, 0, 0)");
  await page.locator("#a3-perim-search").fill("51100 51120 PLGBL");assert.equal(await page.locator(".a3-perim-card:visible").count(),1);assert.equal(await page.locator(".a3-sector:visible").count(),1);
  await page.locator("#a3-perim-search").fill("SCTSL");assert.equal(await page.locator(".a3-perim-card:visible").count(),3);
  await page.locator("#a3-perim-search").fill("");assert.equal(await page.locator(".a3-perim-card:visible").count(),57);
@@ -148,7 +148,10 @@ try{
  await page.locator('[data-stage="5"]').click();await page.locator("#a3-validate").click();await success();
  await page.locator('[data-stage="6"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();await page.locator("#a3-group-new").click();await success();
  await page.locator('[data-stage="7"]').click();await page.locator("#a3-sf-call").fill("SFABC");await page.locator("#a3-sf-name").fill("SERVICES FERROVIAIRES TEST");await page.locator("#a3-sf-save").click();await success();
- await page.locator('[data-stage="8"]').click();await page.locator("#a3-add-slot").click();await page.locator("#a3-family").selectOption("SN");await page.locator("#a3-code").selectOption("54191");await page.locator("#a3-call").fill("SNABC");await page.locator("#a3-slot-save").click();await success();
+ await page.locator('[data-stage="8"]').click();
+ const memberStyle=await page.locator(".a3-member-card").first().evaluate(n=>{const b=n.querySelector(".a3-member-status"),a=n.querySelector(".a3-member-actions [data-edit-member]");return {card:getComputedStyle(n).backgroundColor,text:getComputedStyle(n).color,status:getComputedStyle(b).backgroundColor,statusText:getComputedStyle(b).color,edit:getComputedStyle(a).backgroundColor};});
+ assert.deepEqual(memberStyle,{card:"rgb(255, 255, 255)",text:"rgb(0, 43, 89)",status:"rgb(0, 43, 89)",statusText:"rgb(255, 205, 60)",edit:"rgb(0, 43, 89)"});
+ await page.locator("#a3-add-slot").click();await page.locator("#a3-family").selectOption("SN");await page.locator("#a3-code").selectOption("54191");await page.locator("#a3-call").fill("SNABC");await page.locator("#a3-slot-save").click();await success();
  await page.locator("#a3-classify").click();await success();assert.match(await page.locator("#a3-final-table").innerText(),/D5901/);
  await page.locator("#a3-finalize").click();await success();
  const g=data.records.find(r=>r.recordKind==="atelier3-groupe");assert.equal(g.group.status,"final");assert.equal(g.group.final.rows[0][2],"A5000");assert.ok(g.group.final.rows.some(r=>r.join("|")==="54135|54191|D5901|SNABC|AAAAA|A"));
