@@ -65,7 +65,7 @@ try{
   });
   assert.ok(sizes.rm.size>sizes.sg.size&&sizes.sg.size>sizes.pl.size);
   assert.ok(sizes.rm.height>=46&&sizes.sg.height>=38&&sizes.sg.height>sizes.pl.height);
-  assert.ok(sizes.gap>=22);assert.equal(sizes.margin,22);assert.equal(sizes.color,"rgb(0, 43, 89)");assert.equal(sizes.background,"rgb(255, 255, 255)");
+  assert.ok(sizes.gap>=22);assert.equal(sizes.margin,22);assert.equal(sizes.color,"rgb(255, 205, 60)");assert.equal(sizes.background,"rgb(0, 43, 89)");
  }
  await page.goto(origin+"/00554");await page.locator("#ref-search").fill("PLSET");assert.equal(await page.locator("[data-notion]:visible").count(),1);assert.equal(await page.locator(".doc-region:visible .doc-table").first().evaluate(n=>getComputedStyle(n).marginBottom),"14px");
 
@@ -75,7 +75,7 @@ try{
  assert.ok(frame.width>=2);assert.equal(frame.color,"rgb(0, 43, 89)");
  await page.goto(origin+"/00980");await page.locator(".a3-home a").first().waitFor();assert.equal(await page.locator(".a3-home a").count(),4);await page.locator("#a3-github-check").click();await page.getByText("GITHUB CONNECTÉ",{exact:false}).waitFor();await page.locator("#github-mode-switch").click();await page.waitForURL("**/00983");assert.equal(data.records.length,0);
  await page.goto(origin+"/00983");await page.locator(".a3-perims a").first().waitFor();assert.equal(await page.locator(".a3-perims a").count(),57);
- assert.equal(await page.locator(".a3-sector").count(),19);
+ assert.equal(await page.locator(".a3-sector").count(),19);assert.equal(await page.locator(".a3-region").count(),3);assert.deepEqual(await page.locator(".a3-region").evaluateAll(nodes=>nodes.map(n=>n.querySelectorAll("[data-perim]").length)),[21,21,15]);assert.match(await page.locator("#a3-region-53000 .a3-region-heading").innerText(),/RMNGE/);
  assert.ok((await page.locator(".a3-sector").evaluateAll(nodes=>nodes.map(n=>n.querySelectorAll("[data-perim]").length))).every(n=>n===3));
  const grenoble=page.locator('a[href="/00983-51100-51120-PLGBL"]');
  assert.equal(await grenoble.locator(".a3-perim-code").innerText(),"51100 | 51120 | PLGBL");
@@ -85,7 +85,7 @@ try{
  await page.locator(".a3-perim-card").first().hover();assert.equal(await page.locator(".a3-perim-card").first().evaluate(n=>getComputedStyle(n).backgroundColor),"rgb(237, 243, 248)");
  assert.equal(await grenoble.locator(".a3-perim-code").evaluate(n=>getComputedStyle(n).backgroundColor),"rgba(0, 0, 0, 0)");
  await page.locator("#a3-perim-search").fill("51100 51120 PLGBL");assert.equal(await page.locator(".a3-perim-card:visible").count(),1);assert.equal(await page.locator(".a3-sector:visible").count(),1);
- await page.locator("#a3-perim-search").fill("SCTSL");assert.equal(await page.locator(".a3-perim-card:visible").count(),3);
+ await page.locator("#a3-perim-search").fill("SCTSL");assert.equal(await page.locator(".a3-perim-card:visible").count(),3);assert.equal(await page.locator(".a3-region:visible").count(),1);await page.locator("#a3-perim-search").fill("RMNGE");assert.equal(await page.locator(".a3-perim-card:visible").count(),15);
  await page.locator("#a3-perim-search").fill("");assert.equal(await page.locator(".a3-perim-card:visible").count(),57);
  await page.goto(origin+"/00981");await page.locator("#a3-import-analyze").waitFor();
  const hdr=["ID ROUTE","NOM ROUTE","ORIGINE","TERMINUS",...Array.from({length:48},(_,i)=>"ST"+String(i+1).padStart(3,"0"))].join(";");

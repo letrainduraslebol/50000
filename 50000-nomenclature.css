@@ -51,3 +51,38 @@
  .nomenclature-doc .doc-table tr.row-sg{font-size:14px}
  .nomenclature-doc .doc-table th,.nomenclature-doc .doc-table td{padding-left:4px;padding-right:4px}
 }
+
+
+/* Charte territoriale commune au 00983 et au 00554 :
+   regroupements et secteurs en jaune sur bleu, périmètres en bleu sur blanc.
+   Aucune modification des données, liens ou colonnes. */
+#app.nomenclature-doc{--doc-rule:#8298ae;--doc-frame:#002B59}
+.nomenclature-doc .doc-search{border:1.5px solid var(--doc-frame);border-radius:5px;background:#fff;padding:12px 15px;margin:0 0 18px}
+.nomenclature-doc .doc-search input{border-color:#657f98}
+.nomenclature-doc .doc-region{border:2px solid var(--doc-frame);border-radius:6px;background:#fff;padding:12px;margin:0 0 24px}
+.nomenclature-doc .doc-table{border:1.5px solid var(--doc-frame);border-collapse:separate;border-spacing:0;border-radius:4px;overflow:hidden;margin:0 0 14px}
+.nomenclature-doc .doc-table:last-child{margin-bottom:0}
+.nomenclature-doc .doc-table:has(>tbody>tr.row-rm:not([hidden])){margin-bottom:22px}
+.nomenclature-doc .doc-table th,.nomenclature-doc .doc-table td{border-bottom:1px solid var(--doc-rule);border-right:1px solid var(--doc-rule)}
+.nomenclature-doc .doc-table th:last-child,.nomenclature-doc .doc-table td:last-child{border-right:0}
+.nomenclature-doc .doc-table tbody tr:last-child>td{border-bottom:0}
+.nomenclature-doc .doc-table thead,.nomenclature-doc .doc-table thead th{background:var(--doc-blue);color:var(--doc-yellow)}
+.nomenclature-doc .doc-table thead th{height:30px;border-right-color:#ffffff55;border-bottom:1px solid #ffffff70}
+.nomenclature-doc .doc-table tr.row-rm,.nomenclature-doc .doc-table tr.row-sg,.nomenclature-doc .doc-table tr.row-sc,.nomenclature-doc .doc-table tr.row-service-root{background:var(--doc-blue);color:var(--doc-yellow)}
+.nomenclature-doc .doc-table tr.row-rm{font-size:17px}
+.nomenclature-doc .doc-table tr.row-rm>td{height:46px;padding:9px 7px}
+.nomenclature-doc .doc-table tr.row-sg{font-size:14.5px}
+.nomenclature-doc .doc-table tr.row-sg>td{height:38px;padding:7px}
+.nomenclature-doc .doc-table tr.row-sc{font-size:13.5px}
+.nomenclature-doc .doc-table tr.row-sc>td{height:34px;border-top:0}
+.nomenclature-doc .doc-table tr.row-rm>td,.nomenclature-doc .doc-table tr.row-sg>td,.nomenclature-doc .doc-table tr.row-sc>td,.nomenclature-doc .doc-table tr.row-service-root>td{border-color:#ffffff55}
+.nomenclature-doc .doc-table tr.row-rm>td:first-child,.nomenclature-doc .doc-table tr.row-sg>td:first-child,.nomenclature-doc .doc-table tr.row-sc>td:first-child,.nomenclature-doc .doc-table tr.row-service-root>td:first-child{box-shadow:none}
+.nomenclature-doc .doc-table tr.row-rm>td{box-shadow:inset 0 -2px 0 #FFCD3C}
+.nomenclature-doc .doc-table tr.row-rm>td:first-child{box-shadow:inset 0 -2px 0 #FFCD3C}
+.nomenclature-doc .doc-table tr.row-sc>td:first-child{box-shadow:inset 3px 0 #FFCD3C}
+.nomenclature-doc .doc-table tr.row-service-head{background:#edf3f8;color:var(--doc-blue)}
+.nomenclature-doc .doc-table tbody tr:hover{background:#edf3f8}
+.nomenclature-doc .doc-table tbody tr:is(.row-rm,.row-sg,.row-sc,.row-service-root):hover{background:var(--doc-blue);color:var(--doc-yellow)}
+.nomenclature-doc .doc-table a:focus-visible{outline:2px solid var(--doc-blue);outline-offset:2px}
+.nomenclature-doc .doc-table tr:is(.row-rm,.row-sg,.row-sc,.row-service-root) a:focus-visible{outline-color:var(--doc-yellow)}
+@media(max-width:720px){.nomenclature-doc .doc-region{padding:8px}.nomenclature-doc .doc-table tr.row-rm{font-size:16px}.nomenclature-doc .doc-table tr.row-sg{font-size:14px}}
