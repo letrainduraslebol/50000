@@ -377,3 +377,39 @@ body.admin-50000.atelier-v3 #app.a3{border:2px solid #002B59;border-radius:8px;b
 .a3 #a3-final-table button.a3-review-trip-toggle{min-height:32px;margin:0;padding:6px 10px;font-size:11px;line-height:1.35;white-space:nowrap;border:1px solid #002B59;border-radius:4px;background:#fff;color:#002B59;font-weight:600}
 .a3 #a3-final-table button.a3-review-trip-toggle[aria-expanded="true"]{background:#002B59;color:#FFCD3C}
 .a3 #a3-final-table button.a3-review-trip-toggle:focus-visible{outline:2px solid #002B59;outline-offset:3px}
+
+
+/* Modèle fourni : 50000 – Secteurs et périmètres(2).docm.
+   10 pt, 425 twips, bordure extérieure 1,5 pt, sans grille intérieure.
+   Six colonnes : adaptation de la largeur pour RATTACHEMENT. */
+.a3 .a3-nomenclature-wrap{border:2px solid #002B59;border-radius:0;background:#fff;margin:18px 0 28px;overflow-x:auto}
+.a3 .a3-table.a3-nomenclature{width:100%;min-width:880px;table-layout:fixed;border-collapse:separate;border-spacing:0;border:0;margin:0;background:#fff;color:#002B59;font:400 13.3333px/1.35 Poppins,Arial,sans-serif;box-shadow:none}
+.a3 .a3-nomenclature .a3-doc-short{width:8.75%}
+.a3 .a3-nomenclature .a3-doc-parent{width:14%}
+.a3 .a3-nomenclature .a3-doc-name{width:51%}
+.a3 .a3-table.a3-nomenclature :is(th,td){height:28.3333px;box-sizing:border-box;padding:5px 8px;border:0!important;vertical-align:middle;text-align:center;white-space:normal;color:inherit;background:transparent;box-shadow:none;font-variant-numeric:tabular-nums}
+.a3 .a3-table.a3-nomenclature :is(th,td):last-child{text-align:left;overflow-wrap:anywhere;min-width:0}
+.a3 .a3-table.a3-nomenclature thead th{height:36px;background:#FFCD3C;color:#002B59;font-weight:700;font-size:inherit;letter-spacing:normal}
+.a3 .a3-table.a3-nomenclature tr:is(.a3-doc-rm,.a3-doc-sg,.a3-doc-sf){background:#002B59;color:#FFCD3C;font-weight:700}
+.a3 .a3-table.a3-nomenclature tr.a3-doc-sc{background:#002B59;color:#fff;font-weight:700}
+.a3 .a3-table.a3-nomenclature tr:is(.a3-doc-rm,.a3-doc-sg,.a3-doc-sc,.a3-doc-sf)>td{height:38px;padding-top:9px;padding-bottom:9px}
+.a3 .a3-table.a3-nomenclature tr.a3-doc-p{background:#fff;color:#002B59;font-weight:700}
+.a3 .a3-table.a3-nomenclature tr.a3-doc-pl{background:#fff;color:#002B59;font-weight:400}
+.a3 .a3-table.a3-nomenclature tr.a3-doc-pl td:nth-child(5){font-weight:700}
+.a3 .a3-table.a3-nomenclature tr.a3-doc-code{background:#002B59;color:#fff;font-weight:700}
+.a3 .a3-table.a3-nomenclature tr.a3-doc-code>td{height:42px;padding-top:10px;padding-bottom:10px;border-top:3px solid #fff!important}
+.a3 .a3-table.a3-nomenclature tr.a3-doc-direction{background:#fff;color:#002B59;font-weight:700}
+.a3 .a3-table.a3-nomenclature tr.a3-doc-direction>td{padding-top:7px;padding-bottom:7px}
+.a3 .a3-table.a3-nomenclature tr.a3-doc-trip{background:#fff;color:#002B59;font-weight:400}
+.a3 .a3-table.a3-nomenclature tr.a3-doc-trip>td{height:44px;padding-top:9px;padding-bottom:9px;border-top:1px solid #002B59!important}
+.a3 .a3-table.a3-nomenclature tr.a3-doc-trip>td:nth-child(3),.a3 .a3-table.a3-nomenclature tr.a3-doc-trip>td:last-child{font-weight:700}
+.a3 .a3-table.a3-nomenclature tr.a3-doc-stop{background:#fff;color:#002B59;font-weight:400}
+.a3 .a3-table.a3-nomenclature tr.a3-doc-stop>td{height:29px;padding-top:4px;padding-bottom:4px}
+.a3 .a3-table.a3-nomenclature tr.a3-doc-stop>td:last-child{padding-left:22px}
+.a3 #a3-final-table .a3-table.a3-nomenclature tr.a3-doc-code{background:#002B59;color:#fff;font-weight:700}
+.a3 #a3-final-table .a3-table.a3-nomenclature tr.a3-doc-direction{background:#fff;color:#002B59;font-weight:700}
+.a3 #a3-final-table .a3-table.a3-nomenclature tr.a3-doc-trip{background:#fff;color:#002B59;font-weight:400}
+.a3 #a3-final-table .a3-review-trip-cell{gap:8px;align-items:center}
+.a3 #a3-final-table .a3-review-trip-cell>span{flex:1 1 270px}
+.a3 #a3-final-table button.a3-review-trip-toggle{font-size:10px;min-height:28px;padding:4px 8px;border-radius:0}
+.a3 #a3-final-table .a3-review-stop[hidden]{display:none!important}
