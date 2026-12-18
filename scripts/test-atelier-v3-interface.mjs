@@ -162,7 +162,23 @@ try{
  await page.locator('[data-assign-member="'+imported.blockId+'"]').click();
  await page.locator("#a3-family").selectOption("SN");await page.locator("#a3-code").selectOption("54191");await page.locator("#a3-call").fill("SNABC");await page.locator("#a3-slot-save").click();await success();
 
- await page.locator("#a3-classify").click();await success();assert.match(await page.locator("#a3-final-table").innerText(),/D5901/);
+ await page.locator("#a3-classify").click();await success();
+ const review=page.locator("#a3-final-table"),toggles=review.locator("[data-review-trip]");
+ assert.equal(await toggles.count(),2);
+ assert.equal(await review.locator(".a3-review-stop:visible").count(),0);
+ await toggles.first().click();
+ assert.equal(await toggles.first().getAttribute("aria-expanded"),"true");
+ assert.equal(await toggles.nth(1).getAttribute("aria-expanded"),"false");
+ assert.match(await review.innerText(),/D5901/);
+ await toggles.nth(1).click();
+ assert.equal(await review.locator(".a3-review-stop:visible").count(),4);
+ await toggles.first().click();
+ assert.doesNotMatch(await review.innerText(),/D5901/);
+ assert.equal(await review.locator(".a3-review-stop:visible").count(),2);
+ assert.equal(await review.locator(".a3-review-trip-heading").count(),5);
+ assert.equal(await review.locator(".a3-review-trip-heading").first().evaluate(n=>getComputedStyle(n).fontWeight),"700");
+ await toggles.nth(1).click();
+ assert.equal(await review.locator(".a3-review-stop:visible").count(),0);
  await page.locator("#a3-finalize").click();await success();
  const g=data.records.find(r=>r.recordKind==="atelier3-groupe");assert.equal(g.group.status,"final");assert.equal(g.group.final.rows[0][2],"A5000");assert.ok(g.group.final.rows.some(r=>r.join("|")==="54135|54191|D5901|SNABC|AAAAA|A"));
  assert.equal(page.url(),origin+"/00983"+perim);
