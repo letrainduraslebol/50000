@@ -1,7 +1,7 @@
 /* Modèle : 50000 – Secteurs et périmètres(1).docm.
    10 pt, hauteur 425 twips, bordure extérieure 1,5 pt, sans grille intérieure.
    4 colonnes de 992 twips et une de 6803 twips (total 10771). */
-.nomenclature-doc{--doc-blue:#002B59;--doc-yellow:#FFCD3C;--doc-rule:#8298ae;color:var(--doc-blue);background:#fff;font-family:"Aptos Narrow","Arial Narrow",Poppins,Arial,sans-serif}
+.nomenclature-doc{--doc-blue:#002B59;--doc-yellow:#FFCD3C;--doc-rule:#8298ae;color:var(--doc-blue);background:#fff;font-family:Poppins,Arial,sans-serif}
 #app.nomenclature-doc{padding:0;max-width:none}
 .nomenclature-doc .doc-search{margin:0 0 18px;font-family:Poppins,Arial,sans-serif}
 .nomenclature-doc .doc-search label{display:block;font-size:12px;font-weight:600;color:var(--doc-blue);margin-bottom:6px}
@@ -11,7 +11,7 @@
 .nomenclature-doc #ref-services,.nomenclature-doc .doc-tables{overflow-x:auto}
 .nomenclature-doc .doc-region,.a3 .nomenclature-doc .doc-region{margin:0 0 64px;min-width:660px;border:0;border-radius:0;background:#fff;padding:0;box-shadow:none}
 .nomenclature-doc .doc-region:last-child{margin-bottom:0}
-.nomenclature-doc .doc-table,.admin-50000 .nomenclature-doc .doc-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border:2px solid var(--doc-blue);border-radius:0;margin:0 0 14px;color:var(--doc-blue);font-size:13.3333px;line-height:1.2;background:#fff;box-shadow:none}
+.nomenclature-doc .doc-table,.admin-50000 .nomenclature-doc .doc-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;border:2px solid var(--doc-blue);border-radius:0;margin:0 0 14px;color:var(--doc-blue);font-family:Poppins,Arial,sans-serif;font-size:13.3333px;line-height:1.2;background:#fff;box-shadow:none}
 .nomenclature-doc .doc-table:last-child{margin-bottom:0}
 .nomenclature-doc .doc-short{width:9.21%}
 .nomenclature-doc .doc-name{width:63.16%}
