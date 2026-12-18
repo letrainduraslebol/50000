@@ -147,6 +147,21 @@ try{
  const memberStyle=await page.locator(".a3-member-card").first().evaluate(n=>{const b=n.querySelector(".a3-member-status"),a=n.querySelector(".a3-member-actions [data-edit-member]");return {card:getComputedStyle(n).backgroundColor,text:getComputedStyle(n).color,status:getComputedStyle(b).backgroundColor,statusText:getComputedStyle(b).color,edit:getComputedStyle(a).backgroundColor,editText:getComputedStyle(a).color,borderWidth:getComputedStyle(n).borderTopWidth,borderColor:getComputedStyle(n).borderTopColor,heading:getComputedStyle(n.querySelector(".a3-member-heading")).backgroundColor,title:getComputedStyle(n.querySelector(".a3-member-title")).color};});
  assert.deepEqual(memberStyle,{card:"rgb(255, 255, 255)",text:"rgb(0, 43, 89)",status:"rgb(0, 43, 89)",statusText:"rgb(255, 205, 60)",edit:"rgb(0, 43, 89)",editText:"rgb(255, 205, 60)",borderWidth:"2px",borderColor:"rgb(0, 43, 89)",heading:"rgb(0, 43, 89)",title:"rgb(255, 205, 60)"});
  await page.locator('[data-assign-member="'+imported.blockId+'"]').click();assert.equal(await page.locator("#a3-trip").inputValue(),imported.blockId);await page.locator("#a3-family").selectOption("SN");await page.locator("#a3-code").selectOption("54191");await page.locator("#a3-call").fill("SNABC");await page.locator("#a3-slot-save").click();await success();
+ // Un trajet affecté quitte immédiatement la liste des travaux restants.
+ assert.equal(await page.locator('#a3-pending-members [data-member-id]').count(),0);
+ assert.equal(await page.locator('#a3-assigned-members [data-member-id]').count(),1);
+ assert.equal(await page.locator('#a3-assigned-members [data-member-id]:visible').count(),0);
+ await page.locator('#a3-assigned-members summary').click();
+ assert.equal(await page.locator('#a3-assigned-members [data-member-id]:visible').count(),1);
+ await page.locator('#a3-assigned-members summary').click();
+ await page.locator('[data-slot-edit="0"]').click();
+ assert.equal(await page.locator('#a3-slot-editor:visible').count(),1);
+ await page.locator('#a3-close-slot').click();
+ await page.locator('[data-slot-remove="0"]').click();await success();
+ assert.equal(await page.locator('#a3-pending-members [data-member-id]:visible').count(),1);
+ await page.locator('[data-assign-member="'+imported.blockId+'"]').click();
+ await page.locator("#a3-family").selectOption("SN");await page.locator("#a3-code").selectOption("54191");await page.locator("#a3-call").fill("SNABC");await page.locator("#a3-slot-save").click();await success();
+
  await page.locator("#a3-classify").click();await success();assert.match(await page.locator("#a3-final-table").innerText(),/D5901/);
  await page.locator("#a3-finalize").click();await success();
  const g=data.records.find(r=>r.recordKind==="atelier3-groupe");assert.equal(g.group.status,"final");assert.equal(g.group.final.rows[0][2],"A5000");assert.ok(g.group.final.rows.some(r=>r.join("|")==="54135|54191|D5901|SNABC|AAAAA|A"));
