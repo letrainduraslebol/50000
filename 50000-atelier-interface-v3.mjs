@@ -217,7 +217,7 @@ export async function renderWork(api,phase,current){
  if(phase!=="00983"||!current)throw Error("Atelier introuvable.");
  const p=current.v[1],pc=current.id;
  let stage=3,selectedId="",selected=new Set(),draft=null,selectedGroup="",slotDraft=null,examQuery="";
- let showReviewStops=true;
+ const expandedReviewTrips=new Set();
  const editGroup=sessionStorage.getItem("50000-a3-edit-"+p);if(editGroup){sessionStorage.removeItem("50000-a3-edit-"+p);selectedGroup=editGroup;stage=8;}
  const local=()=>[...blocks.values()].filter(b=>b.perimeterCode===p);
  const mine=()=>groups.filter(g=>g.perimeterCode===p&&!g.cancelled);
@@ -435,23 +435,50 @@ export async function renderWork(api,phase,current){
   $("a3-founder").onchange=()=>run(async()=>{if(editorDirty){$("a3-founder").value=g.founderCode||"";throw Error("Enregistrez ou fermez le formulaire en cours.");}const msg=await save([groupItem({...g,founderCode:value("a3-founder"),status:"draft"})]);render();status(msg);});
  }
  function drawReview(){
-  const list=mine().filter(g=>g.status==="ready"||g.status==="final"),g=pickGroup(list),host=$("a3-stage");host.innerHTML='<h3>VÉRIFICATION AVANT PUBLICATION</h3>'+chooseGroup(list)+(g?'<h4 class="a3-section-label">TRAJETS DU SERVICE</h4><div class="a3-members">'+g.members.map(id=>'<p class="a3-member-card"><span class="a3-member-heading"><strong class="a3-member-title">'+esc(tripLabel(blocks.get(id)))+'</strong></span>'+commentLine(blocks.get(id)?.trip)+'<span class="a3-member-actions">'+duplicateButton(id)+returnControls(id,9)+'</span></p>').join("")+'</div><div class="a3-primary-actions"><button type="button" class="secondary" id="a3-review-stops" aria-controls="a3-final-table" hidden>MASQUER LES ARRÊTS</button><span id="a3-review-stops-count" role="status"></span></div><div id="a3-final-table"></div><div class="a3-actions">'+btn("a3-review-back","REVENIR AU CLASSEMENT (8)","secondary")+btn("a3-finalize","VALIDER LA NOMENCLATURE","accent")+btn("a3-publish","PUBLIER")+'</div>':"<p>Aucune famille transmise à la vérification.</p>");bindGroup(drawReview);if(!g)return;bindDuplicateButtons(host);bindReturnButtons(host);$("a3-review-back").onclick=()=>run(async()=>{if(!confirm("Revenir au classement de cette famille ? Les affectations et la version finalisée ou publiée sont conservées."))return;const msg=await save([groupItem({...g,status:"draft"})]);stage=8;render();revealEditor($("a3-stage"));status(msg);});
+  const list=mine().filter(g=>g.status==="ready"||g.status==="final"),g=pickGroup(list),host=$("a3-stage");host.innerHTML='<h3>VÉRIFICATION AVANT PUBLICATION</h3>'+chooseGroup(list)+(g?'<h4 class="a3-section-label">TRAJETS DU SERVICE</h4><div class="a3-members">'+g.members.map(id=>'<p class="a3-member-card"><span class="a3-member-heading"><strong class="a3-member-title">'+esc(tripLabel(blocks.get(id)))+'</strong></span>'+commentLine(blocks.get(id)?.trip)+'<span class="a3-member-actions">'+duplicateButton(id)+returnControls(id,9)+'</span></p>').join("")+'</div><p class="a3-review-hint">Ouvrez uniquement les arrêts du trajet que vous souhaitez vérifier.</p><div id="a3-final-table"></div><div class="a3-actions">'+btn("a3-review-back","REVENIR AU CLASSEMENT (8)","secondary")+btn("a3-finalize","VALIDER LA NOMENCLATURE","accent")+btn("a3-publish","PUBLIER")+'</div>':"<p>Aucune famille transmise à la vérification.</p>");bindGroup(drawReview);if(!g)return;bindDuplicateButtons(host);bindReturnButtons(host);$("a3-review-back").onclick=()=>run(async()=>{if(!confirm("Revenir au classement de cette famille ? Les affectations et la version finalisée ou publiée sont conservées."))return;const msg=await save([groupItem({...g,status:"draft"})]);stage=8;render();revealEditor($("a3-stage"));status(msg);});
   try{
    const rows=C.familyRows(p,pc,g,mine(),blocks,stopMap);
    const ancestry=(current.parents||[]).map(id=>api.geo.find(e=>e.id===id)).filter(Boolean).concat(current).map(e=>[...e.v.slice(0,3),api.geo.find(x=>x.id===e.parents.at(-1))?.id||e.id,e.v[3],e.v[4]]);
-   // Seules les lignes d'arrêts sont filtrées à l'affichage. Les lignes
-   // complètes restent utilisées pour la validation, la signature et la publication.
+   // Affichage seul : toutes les lignes originales restent utilisées pour
+   // valider, signer et publier. Chaque trajet directionnel possède son bouton.
    const isStopRow=r=>/^[D-HL-PQ-U](?:56|57|58|59)(?:0[1-9]|[1-4][0-9]|5[1-9]|[6-9][0-9])$/.test(r[2]);
-   const withoutStops=rows.filter(r=>!isStopRow(r)),stopCount=rows.length-withoutStops.length,toggle=$("a3-review-stops");
-   // En lecture condensée, seule la désignation du trajet est affichée.
-   const compactRows=withoutStops.map(r=>/^[D-HL-PQ-U](?:56|57|58|59)(?:00|50)$/.test(r[2])?[...r.slice(0,5),r[5].replace(/^SERVICE (?:RÉGIONAL|TRANSFRONTALIER|SAISONNIER|DIAMÉTRAL|NATIONAL) (?:GLOBAL|PARTIEL|EXCEPTIONNEL|DÉVIÉ) /,"")]:r);
-
-   const drawReviewTable=()=>{
-    $("a3-final-table").innerHTML=table([...ancestry,...(showReviewStops?rows:compactRows)]);
-    toggle.textContent=showReviewStops?"MASQUER LES ARRÊTS":"AFFICHER LES ARRÊTS";
-    $("a3-review-stops-count").textContent=showReviewStops?stopCount+" ligne(s) d’arrêts affichée(s)":stopCount+" ligne(s) d’arrêts masquée(s)";
-   };
-   toggle.hidden=false;toggle.onclick=()=>{showReviewStops=!showReviewStops;drawReviewTable();};drawReviewTable();$("a3-publish").disabled=g.status!=="final";
+   const isTripRow=r=>/^[D-HL-PQ-U](?:56|57|58|59)(?:00|50)$/.test(r[2]);
+   const isTitleRow=r=>/^[D-HL-PQ-U]55(?:50|60|65)$/.test(r[2]);
+   const prefix=/^SERVICE (?:RÉGIONAL|TRANSFRONTALIER|SAISONNIER|DIAMÉTRAL|NATIONAL) (?:GLOBAL|PARTIEL|EXCEPTIONNEL|DÉVIÉ) /;
+   const displayRows=rows.map(r=>isTripRow(r)?[...r.slice(0,5),r[5].replace(prefix,"")]:r);
+   const target=$("a3-final-table");
+   target.innerHTML=table([...ancestry,...displayRows]);
+   const rendered=[...target.querySelectorAll("tbody tr")].slice(ancestry.length);
+   for(let i=0;i<rows.length;i++){
+    const r=rows[i],tr=rendered[i];
+    if(isTitleRow(r))tr.classList.add("a3-head","a3-review-trip-heading");
+    if(!isTripRow(r))continue;
+    tr.classList.add("a3-head","a3-review-trip-heading");
+    const stopRows=[];
+    // Le moteur produit les arrêts immédiatement après leur trajet. Ne jamais
+    // regrouper seulement par ORDRE : les variantes peuvent avoir le même ORDRE.
+    for(let j=i+1;j<rows.length&&isStopRow(rows[j]);j++){
+     const stop=rendered[j];stop.id="a3-review-stop-"+j;stop.classList.add("a3-review-stop");
+     stopRows.push(stop);
+    }
+    if(!stopRows.length)continue;
+    const key=JSON.stringify([g.id,i,...r]);
+    const cell=tr.cells[5],label=document.createElement("span"),wrap=document.createElement("div"),toggle=document.createElement("button");
+    label.textContent=displayRows[i][5];wrap.className="a3-review-trip-cell";
+    toggle.type="button";toggle.className="secondary a3-review-trip-toggle";
+    toggle.setAttribute("aria-controls",stopRows.map(el=>el.id).join(" "));
+    toggle.dataset.reviewTrip=String(i);
+    const update=()=>{
+     const open=expandedReviewTrips.has(key);
+     for(const stop of stopRows)stop.hidden=!open;
+     toggle.setAttribute("aria-expanded",String(open));
+     toggle.textContent=(open?"▾ MASQUER":"▸ AFFICHER")+" LES ARRÊTS ("+stopRows.length+")";
+     toggle.setAttribute("aria-label",(open?"Masquer":"Afficher")+" les "+stopRows.length+" arrêts de "+displayRows[i][5]);
+    };
+    toggle.onclick=()=>{if(expandedReviewTrips.has(key))expandedReviewTrips.delete(key);else expandedReviewTrips.add(key);update();};
+    wrap.append(label,toggle);cell.replaceChildren(wrap);update();
+   }
+   $("a3-publish").disabled=g.status!=="final";
    $("a3-finalize").onclick=()=>run(async()=>{if(!confirm("Valider cette nomenclature ?"))return;const final={rows:[...ancestry,...rows],serviceRows:rows,code:g.founderCode,call:g.call,name:g.name,signature:await hash(JSON.stringify(rows))};const msg=await save([groupItem({...g,status:"final",final})]);render();status(msg);});
    $("a3-publish").onclick=()=>run(async()=>{if(g.status!=="final"||g.final.signature!==await hash(JSON.stringify(rows)))throw Error("La nomenclature a changé. Validez de nouveau.");if(!confirm("Publier "+g.call+" ?"))return;status(await api.publish(g));});
   }catch(e){$("a3-final-table").innerHTML='<p class="a3-error">'+esc(e.message)+'</p>';$("a3-finalize").disabled=true;$("a3-publish").disabled=true;}
