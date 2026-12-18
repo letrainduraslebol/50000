@@ -73,7 +73,7 @@ if(id.startsWith("005")){if(modes.includes(p))await publicTerritory();else if(pa
   if(destination){location.replace(destination);await new Promise(()=>{});}
  }
  if(/^0098[0-4]$/.test(p)){
- const sheet=document.createElement("link");sheet.rel="stylesheet";sheet.href="/50000-atelier-v3.css?v=20261218-2";document.head.append(sheet);
+ const sheet=document.createElement("link");sheet.rel="stylesheet";sheet.href="/50000-atelier-v3.css?v=20261218-3";document.head.append(sheet);
  if(p==="00983"&&!current){const doc=document.createElement("link");doc.rel="stylesheet";doc.href="/50000-nomenclature.css?v=20261218-4";document.head.append(doc);}
  const fonts=document.createElement("link");fonts.rel="stylesheet";fonts.href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap";document.head.append(fonts);
  }
