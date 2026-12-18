@@ -74,7 +74,7 @@ if(app.dataset.publications==="1"){
  const href=base+"?service="+encodeURIComponent(s.id);
  const rows=s.children?.[0]?.rowsFormat==="atelier3"?s.children[0].nomenclatureRows:snapshotRows(s).map(v=>v3?[...v.slice(0,3),"",...v.slice(3)]:v);
  for(const [i,v] of rows.entries()){
- const order=String(v[2]),kind=i===0?"root":/(?:00|50|60|65)$/.test(order)?"head":"stop";
+ const order=String(v[2]),kind=i===0?"root":/^[D-HL-PQ-U]5550$/.test(order)?"code":/^[D-HL-PQ-U]55(?:60|65)$/.test(order)?"direction":/^[D-HL-PQ-U](?:56|57|58|59)(?:00|50)$/.test(order)?"trip":"stop";
  const row=serviceRow(v,href,kind);tail.after(row);tail=row;
  }
  found++;
