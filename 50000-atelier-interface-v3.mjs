@@ -443,8 +443,11 @@ export async function renderWork(api,phase,current){
    // complètes restent utilisées pour la validation, la signature et la publication.
    const isStopRow=r=>/^[D-HL-PQ-U](?:56|57|58|59)(?:0[1-9]|[1-4][0-9]|5[1-9]|[6-9][0-9])$/.test(r[2]);
    const withoutStops=rows.filter(r=>!isStopRow(r)),stopCount=rows.length-withoutStops.length,toggle=$("a3-review-stops");
+   // En lecture condensée, seule la désignation du trajet est affichée.
+   const compactRows=withoutStops.map(r=>/^[D-HL-PQ-U](?:56|57|58|59)(?:00|50)$/.test(r[2])?[...r.slice(0,5),r[5].replace(/^SERVICE (?:RÉGIONAL|TRANSFRONTALIER|SAISONNIER|DIAMÉTRAL|NATIONAL) (?:GLOBAL|PARTIEL|EXCEPTIONNEL|DÉVIÉ) /,"")]:r);
+
    const drawReviewTable=()=>{
-    $("a3-final-table").innerHTML=table([...ancestry,...(showReviewStops?rows:withoutStops)]);
+    $("a3-final-table").innerHTML=table([...ancestry,...(showReviewStops?rows:compactRows)]);
     toggle.textContent=showReviewStops?"MASQUER LES ARRÊTS":"AFFICHER LES ARRÊTS";
     $("a3-review-stops-count").textContent=showReviewStops?stopCount+" ligne(s) d’arrêts affichée(s)":stopCount+" ligne(s) d’arrêts masquée(s)";
    };
