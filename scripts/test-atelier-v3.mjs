@@ -48,3 +48,16 @@ assert.throws(()=>trashBlock(deleted,[],"date"));assert.throws(()=>restoreBlock(
 assert.throws(()=>trashBlock({...independent,consumedBy:"fusion"},[],"date"));
 assert.throws(()=>trashBlock({...independent,groupId:"g"},[],"date"));
 assert.throws(()=>trashBlock(independent,[{members:[independent.id]}],"date"));
+
+
+ // Les deux directions du service normal précèdent ses déclinaisons, puis
+ // la lettre suivante. Le document vierge de référence reste inchangé.
+for(const family of ["SR","SD","ST","SS","SN"]){
+ const code=codesFor("51100",family)[0],first=family==="ST"?"L":family==="SS"?"Q":"D",next=family==="ST"?"M":family==="SS"?"R":"E";
+ const categories=["normal","SE","SW","SX","SY","SZ"];
+ const assignments=categories.map(category=>({code,family,letter:first,category,call:(category==="normal"?family:category)+"ABC",blockId:"a"})).concat({code,family,letter:next,category:"normal",call:family+"ABC",blockId:"b"});
+ const group={...g,founderCode:code,slots:assignments};
+ const result=familyRows("51100","PGLYN",group,[group],blocks,stops,false);
+ const expected=assignments.flatMap(s=>[1,2].flatMap(direction=>[[order(code,s.letter,direction),s.call],[order(code,s.letter,direction,1),direction===1?"AAAAA":"BBBBB"],[order(code,s.letter,direction,2),direction===1?"BBBBB":"AAAAA"]]));
+ assert.deepEqual(result.slice(4).map(r=>[r[2],r[4]]),expected,family+" : ordre et arrêts des déclinaisons");
+}
