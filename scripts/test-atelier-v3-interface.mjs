@@ -53,6 +53,7 @@ try{
  const {page,context}=await setup(true,true);page.setDefaultTimeout(20000);
  await context.route("https://50000-90050.twilight-rain-6b3d.workers.dev/90050-00001",mock);
  const success=()=>page.waitForFunction(()=>document.querySelector("#a3-status")?.textContent.includes("Enregistré et relu dans GitHub"));
+ const reveal=async selector=>{await page.locator(selector).evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==="DETAILS")p.open=true;});};
 
  // Hiérarchie graphique publique : les mêmes styles sur chaque niveau territorial.
  for(const url of ["/00554","/00554-51000","/00554-51100","/00554-51100-51135-PLSET"]){
@@ -91,9 +92,9 @@ try{
  const csv=hdr+"\nroute-test;NOUVEAU;A;B;A;B\nroute-test;NOUVEAU;B;A;B;A\n";
  await page.locator("#csv").setInputFiles({name:"test.csv",mimeType:"text/csv",buffer:Buffer.from(csv)});
  await page.locator("#a3-import-analyze").click();await page.locator("#a3-import-save").click();await page.waitForURL("**/00982");
- await page.locator("#a3-target").selectOption("54135");await page.locator("#a3-assign").click();await success();
+ await reveal("#a3-target");await page.locator("#a3-target").selectOption("54135");await page.locator("#a3-assign").click();await success();
  const imported=data.records.find(r=>r.recordKind==="atelier3-bloc");assert.equal(imported.block.stage,3);assert.equal(imported.block.perimeterCode,"54135");assert.deepEqual(imported.block.trip.second,["B","A"]);
- await page.goto(origin+"/00983"+perim);await page.locator("#a3-block-select").selectOption(imported.blockId);
+ await page.goto(origin+"/00983"+perim);await page.locator("#a3-block-select").selectOption(imported.blockId);assert.equal(await page.locator(".a3-phase-group").count(),3);assert.equal(await page.locator('[data-stage="3"]').getAttribute("aria-current"),"step");
  assert.equal(await page.locator('[data-direction="first"] .a3-stop input').count(),2);assert.equal(await page.locator('[data-direction="second"] .a3-stop input').count(),2);
  const directionValues=k=>page.locator('[data-direction="'+k+'"] .a3-stop input').evaluateAll(nodes=>nodes.map(n=>n.value));
  const firstDirection=page.locator('[data-direction="first"]'),position=firstDirection.locator(".a3-insert-position");
@@ -122,13 +123,13 @@ try{
  await page.locator("#a3-fusion-filter").fill("Omnibus privé");assert.equal(await page.locator("[data-select-block]").count(),1);await page.locator("#a3-fusion-filter").fill("");
  const savedTrip=JSON.stringify(data.records.find(r=>r.id===imported.id).block.trip);
  const savedOriginal=JSON.stringify(data.records.find(r=>r.id===imported.id));
- await page.locator("#a3-fusion-duplicate").click();await success();
+ await reveal("#a3-fusion-duplicate");await page.locator("#a3-fusion-duplicate").click();await success();
  const copy=data.records.find(r=>r.recordKind==="atelier3-bloc"&&r.block.copiedFrom===imported.blockId);
  assert.ok(copy);assert.equal(copy.block.stage,3);assert.equal(copy.block.perimeterCode,"54135");assert.equal(JSON.stringify(copy.block.trip),savedTrip);assert.equal(JSON.stringify(data.records.find(r=>r.id===imported.id)),savedOriginal);
  assert.equal(await page.locator("#a3-block-select").inputValue(),copy.blockId);assert.equal(await page.locator("#a3-comment").inputValue(),"Omnibus privé");
  await page.locator("#a3-comment").fill("Copie modifiée");await page.locator("#a3-save").click();await success();assert.equal(data.records.find(r=>r.id===copy.id).block.trip.comment,"Copie modifiée");assert.equal(JSON.stringify(data.records.find(r=>r.id===imported.id)),savedOriginal);
  const savedCopy=JSON.stringify(data.records.find(r=>r.id===copy.id).block);
- await page.locator("#a3-trash").click();await success();
+ await reveal("#a3-trash");await page.locator("#a3-trash").click();await success();
  assert.ok(data.records.find(r=>r.id===copy.id).block.trashedAt);
  assert.equal(await page.locator('#a3-block-select option[value="'+copy.blockId+'"]').count(),0);
  await page.reload();await page.locator("#a3-trash-open").waitFor();await page.locator("#a3-trash-open").click();
@@ -136,18 +137,18 @@ try{
  await trashItem.locator("[data-restore-block]").click();await success();
  assert.equal(JSON.stringify(data.records.find(r=>r.id===copy.id).block),savedCopy);
  await page.locator('[data-stage="4"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();
- await page.locator("#a3-fusion-trash").click();await success();assert.ok(data.records.find(r=>r.id===imported.id).block.trashedAt);assert.equal(await page.locator('[data-select-block="'+imported.blockId+'"]').count(),0);
+ await reveal("#a3-fusion-trash");await page.locator("#a3-fusion-trash").click();await success();assert.ok(data.records.find(r=>r.id===imported.id).block.trashedAt);assert.equal(await page.locator('[data-select-block="'+imported.blockId+'"]').count(),0);
  await page.locator("#a3-trash-open").click();const trashOriginal=page.locator(".a3-trash-item").filter({hasText:"Omnibus privé"});await trashOriginal.locator("summary").click();await trashOriginal.locator("[data-restore-block]").click();await success();assert.equal(JSON.stringify(data.records.find(r=>r.id===imported.id).block.trip),savedTrip);assert.equal(data.records.find(r=>r.id===imported.id).block.stage,4);
  await page.locator('[data-stage="4"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();
- await page.locator("#a3-fusion-back").click();await success();
+ await reveal("#a3-fusion-back");await page.locator("#a3-fusion-back").click();await success();
  assert.equal(data.records.find(r=>r.id===imported.id).block.stage,3);
  assert.equal(JSON.stringify(data.records.find(r=>r.id===imported.id).block.trip),savedTrip);
  await page.locator('[data-stage="3"]').click();await page.locator("#a3-block-select").selectOption(imported.blockId);await page.locator("#a3-validate").click();await success();
- await page.locator('[data-stage="4"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();await page.locator("#a3-fusion-target").selectOption("52120");await page.locator("#a3-fusion-reassign").click();await success();
+ await page.locator('[data-stage="4"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();await reveal("#a3-fusion-target");await page.locator("#a3-fusion-target").selectOption("52120");await reveal("#a3-fusion-reassign");await page.locator("#a3-fusion-reassign").click();await success();
  assert.equal(data.records.find(r=>r.id===imported.id).block.perimeterCode,"52120");assert.equal(data.records.find(r=>r.id===imported.id).block.stage,3);assert.equal(JSON.stringify(data.records.find(r=>r.id===imported.id).block.trip),savedTrip);
  assert.equal(await page.locator('[data-select-block="'+imported.blockId+'"]').count(),0);
  await page.locator('#a3-status a[href="/00983-52100-52120-PLCHY"]').click();await page.waitForURL("**/00983-52100-52120-PLCHY");
- await page.locator("#a3-block-select").selectOption(imported.blockId);await page.locator("#a3-target").selectOption("54135");await page.locator("#a3-reassign").click();await success();
+ await page.locator("#a3-block-select").selectOption(imported.blockId);await reveal("#a3-target");await page.locator("#a3-target").selectOption("54135");await reveal("#a3-reassign");await page.locator("#a3-reassign").click();await success();
  await page.goto(origin+"/00983"+perim);await page.locator("#a3-block-select").selectOption(imported.blockId);await page.locator("#a3-validate").click();await success();
  await page.locator('[data-stage="4"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();await page.locator("#a3-keep").click();await success();
  await page.locator('[data-stage="5"]').click();await page.locator("#a3-validate").click();await success();
@@ -156,7 +157,7 @@ try{
  await page.locator('[data-stage="8"]').click();
  const memberStyle=await page.locator(".a3-member-card").first().evaluate(n=>{const b=n.querySelector(".a3-member-status"),a=n.querySelector(".a3-member-actions [data-edit-member]");return {card:getComputedStyle(n).backgroundColor,text:getComputedStyle(n).color,status:getComputedStyle(b).backgroundColor,statusText:getComputedStyle(b).color,edit:getComputedStyle(a).backgroundColor,editText:getComputedStyle(a).color,borderWidth:getComputedStyle(n).borderTopWidth,borderColor:getComputedStyle(n).borderTopColor,heading:getComputedStyle(n.querySelector(".a3-member-heading")).backgroundColor,title:getComputedStyle(n.querySelector(".a3-member-title")).color};});
  assert.deepEqual(memberStyle,{card:"rgb(255, 255, 255)",text:"rgb(0, 43, 89)",status:"rgb(0, 43, 89)",statusText:"rgb(255, 205, 60)",edit:"rgb(0, 43, 89)",editText:"rgb(255, 205, 60)",borderWidth:"2px",borderColor:"rgb(0, 43, 89)",heading:"rgb(0, 43, 89)",title:"rgb(255, 205, 60)"});
- await page.locator("#a3-add-slot").click();await page.locator("#a3-family").selectOption("SN");await page.locator("#a3-code").selectOption("54191");await page.locator("#a3-call").fill("SNABC");await page.locator("#a3-slot-save").click();await success();
+ await page.locator('[data-assign-member="'+imported.blockId+'"]').click();assert.equal(await page.locator("#a3-trip").inputValue(),imported.blockId);await page.locator("#a3-family").selectOption("SN");await page.locator("#a3-code").selectOption("54191");await page.locator("#a3-call").fill("SNABC");await page.locator("#a3-slot-save").click();await success();
  await page.locator("#a3-classify").click();await success();assert.match(await page.locator("#a3-final-table").innerText(),/D5901/);
  await page.locator("#a3-finalize").click();await success();
  const g=data.records.find(r=>r.recordKind==="atelier3-groupe");assert.equal(g.group.status,"final");assert.equal(g.group.final.rows[0][2],"A5000");assert.ok(g.group.final.rows.some(r=>r.join("|")==="54135|54191|D5901|SNABC|AAAAA|A"));
@@ -175,7 +176,7 @@ try{
  await page.locator('[data-stage="4"]').click();for(const r of created)await page.locator('[data-select-block="'+r.blockId+'"]').check();
  await page.locator("#a3-merge").click();await page.locator("#a3-trip-stage").fill("B");await page.locator("#a3-merge-save").click();await success();
  const merged=data.records.find(r=>r.recordKind==="atelier3-bloc"&&r.block.sourceKind==="fusion");assert.deepEqual(merged.block.trip.first,["A","B","C"]);assert.ok(merged.block.trip.comment.includes("Direct")&&merged.block.trip.comment.includes("Omnibus"));assert.ok(created.every(r=>data.records.find(x=>x.id===r.id).block.consumedBy===merged.blockId));
- await page.locator('[data-stage="5"]').click();await page.locator("#a3-block-select").selectOption(merged.blockId);await page.locator("#a3-cancel").click();await success();assert.equal(data.records.find(r=>r.id===merged.id).block.cancelled,true);assert.ok(created.every(r=>data.records.find(x=>x.id===r.id).block.stage===4&&!data.records.find(x=>x.id===r.id).block.consumedBy));
+ await page.locator('[data-stage="5"]').click();await page.locator("#a3-block-select").selectOption(merged.blockId);await reveal("#a3-cancel");await page.locator("#a3-cancel").click();await success();assert.equal(data.records.find(r=>r.id===merged.id).block.cancelled,true);assert.ok(created.every(r=>data.records.find(x=>x.id===r.id).block.stage===4&&!data.records.find(x=>x.id===r.id).block.consumedBy));
  await page.goto(origin+"/00984");await page.getByText("SERVICES FERROVIAIRES TEST",{exact:false}).first().waitFor();
  
  await page.locator("[data-edit]").click();await page.waitForURL("**/00983"+perim);await page.locator("#a3-add-slot").waitFor();

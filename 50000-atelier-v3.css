@@ -200,3 +200,63 @@ body.admin-50000.atelier-v3 #app.a3{border:2px solid #002B59;border-radius:8px;b
 .a3 .a3-danger-inline{border:1px solid #b4232b;border-left:3px solid #b4232b}
 .a3 .a3-trash-nav button.secondary{border:1.5px solid #b4232b;color:#8e1620}
 @media(max-width:540px){.a3 .a3-editor{padding:10px}.a3 .a3-step-nav{gap:6px}}
+
+
+/* Atelier 2026-12-18 : un parcours latéral, un espace de travail, des commandes contextualisées. */
+.a3 .a3-workspace{display:grid;grid-template-columns:224px minmax(0,1fr);gap:22px;align-items:start}
+.a3 .a3-work-sidebar{position:sticky;top:12px;min-width:0;background:#edf2f7;border:1.5px solid #002B59;border-radius:6px;padding:10px;max-height:calc(100vh - 24px);overflow:auto}
+.a3 .a3-work-sidebar .a3-step-nav{display:flex;flex-direction:column;gap:12px;margin:0;padding:0}
+.a3 .a3-phase-group{display:flex;flex-direction:column;gap:5px;border-bottom:1px solid #8298ae;padding-bottom:10px}
+.a3 .a3-phase-group h3{margin:0 0 3px;padding:6px 5px;color:#002B59;font-size:12px;letter-spacing:.04em}
+.a3 .a3-work-sidebar .a3-step-nav button{width:100%;font-size:11px;line-height:1.4;padding:9px 7px;min-height:44px;text-align:left;gap:5px}
+.a3 .a3-work-sidebar .a3-step-nav button small{min-width:20px;font-variant-numeric:tabular-nums}
+.a3 .a3-work-sidebar .a3-trash-nav{margin:12px 0 0}.a3 .a3-work-sidebar .a3-trash-nav button{width:100%}
+.a3 .a3-work-main{min-width:0}
+.a3 .a3-work-context{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px 12px;border:1px solid #002B59;background:#002B59;color:#FFCD3C;padding:10px 13px;border-radius:5px;margin-bottom:16px}
+.a3 .a3-work-context span,.a3 .a3-work-context strong{font-size:12px;font-weight:700}
+.a3 .a3-work-context p{flex-basis:100%;font-size:13px;color:#fff;margin:3px 0 0;line-height:1.45}
+.a3 .a3-work-main #a3-stage>h3{font-size:17px}
+.a3 .a3-exam-queue{border:1.5px solid #002B59;border-radius:5px;background:#fff;padding:12px;margin:0 0 14px}
+.a3 .a3-queue-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.a3 .a3-exam-queue label{margin:9px 0 4px}
+.a3 .a3-exam-queue select{width:100%;min-height:118px;height:auto;padding:3px;font-size:12px}
+.a3 .a3-exam-queue option{padding:5px 6px;white-space:normal}
+.a3 .a3-primary-actions,.a3 .a3-queue-navigation{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.a3 .a3-primary-actions button,.a3 .a3-queue-navigation button{margin:0}
+.a3 .a3-queue-navigation{justify-content:space-between}
+.a3 .a3-secondary-menu,.a3 .a3-comparison,.a3 .a3-existing-groups,.a3 .a3-preview-details{border:1px solid #8298ae;border-radius:5px;background:#fff;margin:10px 0}
+.a3 .a3-secondary-menu>summary,.a3 .a3-comparison>summary,.a3 .a3-existing-groups>summary,.a3 .a3-preview-details>summary{min-height:36px;font-size:12px;padding:9px 12px;background:#edf3f8;color:#002B59;cursor:pointer}
+.a3 .a3-secondary-body,.a3 .a3-sensitive-body{display:flex;flex-wrap:wrap;align-items:end;gap:8px;padding:10px;margin:0}
+.a3 .a3-sensitive-body p,.a3 .a3-sensitive-body label{flex:1 1 100%;margin:0}
+.a3 .a3-danger-zone>summary{background:#fff2f2;color:#8e1620;min-height:36px;padding:8px;font-size:12px}
+.a3 .a3-selection-toolbar{border:1.5px solid #002B59;border-radius:5px;padding:12px;background:#f3f6f9;margin:0 0 12px}
+.a3 .a3-selection-status{font-size:13px;font-weight:700;color:#002B59}
+.a3 .a3-selection-toolbar .a3-primary-actions{margin:8px 0}
+.a3 .a3-selection-toolbar .a3-secondary-menu{margin:8px 0 0}
+.a3 .a3-scroll-list{max-height:420px;overflow:auto;overscroll-behavior:contain;border:1px solid #8298ae;border-radius:5px;padding:8px}
+.a3 .a3-scroll-list .a3-picklist{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.a3 .a3-scroll-list .a3-check{margin:0;min-height:104px;padding:10px}
+.a3 .a3-scroll-list .a3-block-title{font-size:12px}
+.a3 #a3-fusion-editor,.a3 #a3-slot-editor,.a3 #a3-member-editor{scroll-margin-top:16px}
+.a3 #a3-fusion-editor:empty,.a3 #a3-slot-editor:empty,.a3 #a3-member-editor:empty,.a3 #a3-classify-editors:empty{display:none}
+.a3 .a3-classify-summary{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:9px 12px;border:1px solid #002B59;border-radius:4px;background:#edf3f8;font-size:13px;margin:12px 0}
+.a3 .a3-section-label{font-size:13px;margin:15px 0 9px}
+.a3 .a3-classify-members>article.a3-member-card{display:flex;flex-direction:column;gap:0;border:2px solid #002B59;border-radius:5px;overflow:hidden;background:#fff;color:#002B59;margin:0 0 10px;padding:0}
+.a3 .a3-classify-members .a3-member-heading{padding:8px 12px}
+.a3 .a3-classify-members .a3-member-title{font-size:13px}
+.a3 .a3-classify-members .a3-member-actions{padding:8px 12px}
+.a3 .a3-classify-members .a3-member-actions .a3-secondary-menu{margin:0;flex:0 1 auto}
+.a3 .a3-classify-members .a3-member-actions .a3-secondary-menu[open]{flex:1 1 100%}
+.a3 .a3-classify-panel{margin:12px 0;padding:12px;border:1.5px solid #002B59;border-radius:5px}
+.a3 .a3-classify-panel h4{margin:0 0 8px;font-size:13px}
+.a3 #a3-slot-editor .a3-panel{background:#f3f6f9;border:2px solid #002B59}
+.a3 #a3-slot-editor .a3-panel h4{margin:0 0 10px;background:#002B59;color:#FFCD3C;padding:10px;border-radius:3px}
+.a3 #a3-slot-editor .a3-panel label{margin:8px 0}
+.a3 #a3-slot-editor .a3-panel button{margin:10px 8px 0 0}
+.a3 #a3-position{font-size:13px;font-weight:600;background:#fff;border:1px solid #8298ae;padding:8px;margin:8px 0}
+@media(min-width:1000px){.a3 #a3-slot-editor .a3-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}.a3 #a3-slot-editor .a3-panel h4,.a3 #a3-slot-editor .a3-panel label:first-of-type,.a3 #a3-slot-editor .a3-panel label:last-of-type,.a3 #a3-position{grid-column:1/-1}}
+@media(max-width:1050px){.a3 .a3-workspace{grid-template-columns:190px minmax(0,1fr);gap:14px}.a3 .a3-work-sidebar{padding:8px}}@media(max-width:940px){.a3 .a3-work-main .a3-directions{grid-template-columns:1fr}}
+@media(max-width:760px){.a3 .a3-workspace{display:block}.a3 .a3-work-sidebar{position:static;max-height:none;margin-bottom:14px}.a3 .a3-work-sidebar .a3-step-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.a3 .a3-phase-group{border-bottom:0;padding:0}.a3 .a3-work-sidebar .a3-step-nav button{font-size:10px}.a3 .a3-work-sidebar .a3-trash-nav button{width:auto}.a3 .a3-scroll-list .a3-picklist{grid-template-columns:1fr}}
+@media(max-width:430px){.a3 .a3-work-sidebar .a3-step-nav{grid-template-columns:1fr}.a3 .a3-phase-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.a3 .a3-phase-group h3{grid-column:1/-1}}
+
+.a3 .a3-work-main>#a3-status:not(:empty){position:sticky;top:8px;z-index:5;box-shadow:0 2px 6px #002B5920;margin:0 0 12px;border:1px solid #8298ae;border-left:3px solid #002B59;border-radius:4px}.a3 .a3-work-main>#a3-status.a3-error{border-color:#b4232b}.a3 #a3-stage{scroll-margin-top:12px}
