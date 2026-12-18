@@ -18,7 +18,22 @@ const commentLine=t=>t?.comment?.trim()?'<span class="a3-comment"><strong>COMMEN
 const blockSearch=b=>normal([tripLabel(b),b.trip.comment||"",...b.trip.first,...b.trip.second].join(" "));
 const blockCard=(b,state)=>'<span class="a3-block-info"><strong class="a3-block-title">'+esc(tripLabel(b))+'</strong><span class="a3-block-state">'+esc((b.copiedFrom?"COPIE — ":"")+state)+'</span>'+commentLine(b.trip)+'<span class="a3-stop-count">'+b.trip.first.length+' arrêts — sens 1 · '+b.trip.second.length+' arrêts — sens 2</span></span>';
 const stageNotice=b=>b.stageProposal?'<p class="a3-warning">ÉTAPE PROPOSÉE : '+esc(b.trip.stage)+' — vérifiez ou corrigez cette étape avant de poursuivre.</p>':C.needsStage(b.trip)&&!b.trip.stage?'<p class="a3-warning">ÉTAPE À RENSEIGNER — ce trajet comporte des arrêts intermédiaires.</p>':"";
-function table(rows){return '<div class="a3-table-wrap"><table class="a3-table"><thead><tr>'+["RACINE","CODE","ORDRE","RATTACHEMENT","APPEL","DÉSIGNATION"].map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(/^[DHLQ]\d{2}00$/.test(r[2])&&r[4].startsWith("SF")?"a3-root":/^(?:A|B|C)/.test(r[2])?"a3-territory":r[2].endsWith("00")||r[2].endsWith("50")?"a3-head":"")+'">'+r.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';}
+// Déclinaison du document territorial : la classe dépend de l'entité,
+ // jamais uniquement des deux derniers chiffres de l'ORDRE.
+function nomenclatureRowClass(r){
+ const order=String(r[2]),call=String(r[4]);
+ if(/^A/.test(order))return "a3-doc-rm";
+ if(/^B/.test(order))return call.startsWith("SC")?"a3-doc-sc":"a3-doc-sg";
+ if(/^C/.test(order))return call.startsWith("PL")?"a3-doc-pl":"a3-doc-p";
+ if(call.startsWith("SF")&&/^[D-HL-PQ-U]5[1-4]00$/.test(order))return "a3-doc-sf";
+ if(/^[D-HL-PQ-U]5550$/.test(order))return "a3-doc-code";
+ if(/^[D-HL-PQ-U]55(?:60|65)$/.test(order))return "a3-doc-direction";
+ if(/^[D-HL-PQ-U](?:56|57|58|59)(?:00|50)$/.test(order))return "a3-doc-trip";
+ return "a3-doc-stop";
+}
+function table(rows){
+ return '<div class="a3-table-wrap a3-nomenclature-wrap"><table class="a3-table a3-nomenclature"><colgroup><col class="a3-doc-short"><col class="a3-doc-short"><col class="a3-doc-short"><col class="a3-doc-parent"><col class="a3-doc-short"><col class="a3-doc-name"></colgroup><thead><tr>'+["RACINE","CODE","ORDRE","RATTACHEMENT","APPEL","DÉSIGNATION"].map(x=>'<th scope="col">'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+nomenclatureRowClass(r)+'">'+r.map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+}
 function readOnly(t){const d=visibleDesignations(t);return '<h3>'+esc(d.title)+'</h3>'+commentLine(t)+'<div class="a3-directions">'+[["SENS 1",d.title1,t.first],["SENS 2",d.title2,t.second]].map(([l,name,seq])=>'<div><h4>'+l+' — '+esc(name)+'</h4><ol>'+seq.map(n=>'<li>'+esc(n)+'</li>').join("")+'</ol></div>').join("")+'</div>';}
 function editor(t,reference){
  const d=visibleDesignations(t);
@@ -451,9 +466,9 @@ export async function renderWork(api,phase,current){
    const rendered=[...target.querySelectorAll("tbody tr")].slice(ancestry.length);
    for(let i=0;i<rows.length;i++){
     const r=rows[i],tr=rendered[i];
-    if(isTitleRow(r))tr.classList.add("a3-head","a3-review-trip-heading");
+    if(isTitleRow(r))tr.classList.add("a3-review-trip-heading");
     if(!isTripRow(r))continue;
-    tr.classList.add("a3-head","a3-review-trip-heading");
+    tr.classList.add("a3-review-trip-heading");
     const stopRows=[];
     // Le moteur produit les arrêts immédiatement après leur trajet. Ne jamais
     // regrouper seulement par ORDRE : les variantes peuvent avoir le même ORDRE.
