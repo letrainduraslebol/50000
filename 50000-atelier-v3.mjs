@@ -122,7 +122,7 @@ export function familyRows(p,pc,g,groups,blocks,stops,strict=true){
   const h=headerOrders(code,f);
   if(code===founder)out.push([root,code,h[0],pc,g.call,g.name]);
   for(const [i,name] of [d.title,d.title1,d.title2].entries())out.push([root,code,h[i+1],pc,g.call,name]);
-  for(const family of families)for(const l of letters[family])for(const sense of [1,2])for(const cat of categories){
+  for(const family of families)for(const l of letters[family])for(const cat of categories)for(const sense of [1,2]){
    const s=ss.find(s=>s.family===family&&s.letter===l&&s.category===cat);if(!s)continue;
    const t=blocks.get(s.blockId).trip,ds=designations(t),normalSlot=ss.find(z=>z.family===family&&z.letter===l&&z.category==="normal");
    const parent=cat==="normal"?g.call:normalSlot?.call||family+"XXX";
