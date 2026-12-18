@@ -41,3 +41,18 @@
 .nomenclature-doc .doc-six tr.row-pl td:nth-child(4){font-weight:400}
 .nomenclature-doc .doc-six tr.row-pl td:nth-child(5){font-weight:700}
 @media(max-width:720px){.nomenclature-doc .doc-table th,.nomenclature-doc .doc-table td{padding-left:4px;padding-right:4px}}
+
+
+/* Déclinaison ferroviaire du même document Word, sans modifier les lignes. */
+.nomenclature-doc .doc-table tr.row-service-root>td{height:38px;padding-top:9px;padding-bottom:9px}
+.nomenclature-doc .doc-table tr.row-service-code{background:#002B59;color:#fff;font-weight:700}
+.nomenclature-doc .doc-table tr.row-service-code>td{height:42px;padding-top:10px;padding-bottom:10px;border-top:3px solid #fff}
+.nomenclature-doc .doc-table tr.row-service-direction{background:#fff;color:#002B59;font-weight:700}
+.nomenclature-doc .doc-table tr.row-service-direction>td{padding-top:7px;padding-bottom:7px}
+.nomenclature-doc .doc-table tr.row-service-trip{background:#fff;color:#002B59;font-weight:400}
+.nomenclature-doc .doc-table tr.row-service-trip>td{height:44px;padding-top:9px;padding-bottom:9px;border-top:1px solid #002B59}
+.nomenclature-doc .doc-table tr.row-service-trip>td:nth-child(3),.nomenclature-doc .doc-table tr.row-service-trip>td:last-child{font-weight:700}
+.nomenclature-doc .doc-table tr.row-service-stop>td:last-child{padding-left:22px}
+.nomenclature-doc .doc-six .doc-short{width:9.8%}
+.nomenclature-doc .doc-six .doc-name{width:51%}
+.nomenclature-doc .doc-six{min-width:880px}
