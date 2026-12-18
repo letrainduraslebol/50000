@@ -104,22 +104,22 @@ function perimeterCity(e){
  return e.v[4].replace(/^PÉRIMÈTRE (?:GESTIONNAIRE|COORDINATEUR|LOCAL)\s+/u,"").replace(/^DU\s+/u,"LE ").replace(/^DES\s+/u,"LES ").replace(/^(?:DE\s+|D[’'])/u,"");
 }
 function perimLinks(api,phase){
- const regions=api.geo.filter(e=>e.cls==="regroupement");
- const sectors=api.geo.filter(e=>e.cls==="gestionnaire"||e.cls==="coordinateur");
- // Display the reference document's current name; retain the historic internal ID.
- const regionInfo=r=>r.v[1]==="53000"?["RMNGE","REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST"]:[r.id,r.v[4]];
+ const regions=api.geo.filter(e=>e.cls==="regroupement"),sectors=api.geo.filter(e=>e.cls==="gestionnaire"||e.cls==="coordinateur");
+ const values=e=>e.v[1]==="53000"?[...e.v.slice(0,3),"RMNGE","REGROUPEMENT DES MOBILITÉS DU NORD ET DU GRAND-EST"]:e.id==="PLAYA"?[...e.v.slice(0,4),"PÉRIMÈTRE LOCAL DE AULNOYE-AYMERIES"]:e.v;
+ const cols='<colgroup><col span="4" class="doc-short"><col class="doc-name"></colgroup>';
+ const headers='<thead><tr>'+["ORIGINE","CODE","ORDRE","APPEL","DÉSIGNATION"].map(x=>'<th scope="col">'+x+'</th>').join("")+'</tr></thead>';
+ const row=(e,region,sector)=>{
+  const v=values(e),kind=v[3].slice(0,2).toLowerCase(),isPerim=api.perims.some(p=>p.id===e.id);
+  const search=[...v,...values(region),...(sector?values(sector):[])].join(" ");
+  return '<tr class="row-'+kind+'"'+(isPerim?' data-perim data-search="'+esc(search)+'"':'')+'>'+v.map((x,i)=>'<td>'+(isPerim&&i===4?'<a href="'+esc(api.url(phase,e))+'" aria-label="'+esc(v.join(" — "))+'">'+esc(x)+'</a>':esc(x))+'</td>').join("")+'</tr>';
+ };
  const groups=regions.map(r=>{
-  const [call,name]=regionInfo(r),own=sectors.filter(e=>e.group===r.id),count=api.perims.filter(e=>e.group===r.id).length;
-  return '<div class="a3-region" data-region id="a3-region-'+esc(r.v[1])+'"><div class="a3-region-heading"><span class="a3-region-code">'+esc(r.v[1]+" | "+call)+'</span><h3>'+esc(name)+'</h3><span class="a3-region-total">'+count+' périmètres</span></div><div class="a3-sector-list">'+own.map(s=>{
-   const members=api.perims.filter(e=>e.sector===s.id).sort((a,b)=>a.v[1].localeCompare(b.v[1]));
-   if(!members.length)return "";
-   return '<div class="a3-sector" data-sector="'+esc(s.id)+'" data-sector-kind="'+esc(s.cls)+'"><h4 class="a3-sector-heading"><span class="a3-sector-code">'+esc(s.v[1]+" | "+s.id)+'</span><span>'+esc(s.v[4])+'</span></h4><div class="a3-perims">'+members.map(e=>{
-    const codes=[e.v[0],e.v[1],e.id].join(" | "),city=perimeterCity(e);
-    return '<a class="a3-perim-card" data-perim data-search="'+esc([codes,city,e.v[4],s.v[1],s.id,s.v[4],r.v[1],r.id,call,name].join(" "))+'" href="'+esc(api.url(phase,e))+'" aria-label="'+esc(codes+" — "+city)+'"><span class="a3-perim-code">'+esc(codes)+'</span><strong class="a3-perim-city">'+esc(city)+'</strong></a>';
-   }).join("")+'</div></div>';
-  }).join("")+'</div></div>';
+  const v=values(r),own=sectors.filter(e=>e.group===r.id);
+  const sectorBody=sec=>'<tbody data-sector="'+esc(sec.id)+'">'+row(sec,r,sec)+api.perims.filter(e=>e.sector===sec.id).map(e=>row(e,r,sec)).join("")+'</tbody>';
+  const tables=own.filter(sec=>sec.cls==="gestionnaire").map(sec=>'<table class="doc-table" aria-label="'+esc(sec.v[4])+'">'+cols+sectorBody(sec)+own.filter(e=>e.cls==="coordinateur"&&e.v[0]===sec.v[1]).map(sectorBody).join("")+'</table>').join("");
+  return '<section class="doc-region" data-region id="a3-region-'+esc(v[1])+'" aria-label="'+esc(v[4])+'"><table class="doc-table" aria-label="'+esc(v[4])+'">'+cols+headers+'<tbody>'+row(r,r,null)+'</tbody></table>'+tables+'</section>';
  }).join("");
- return '<div class="a3-directory"><div class="a3-directory-intro"><h3>RÉPERTOIRE DES ATELIERS</h3><p>Choisissez un périmètre pour ouvrir son atelier. Les secteurs sont présentés dans l’ordre du référentiel territorial.</p><label for="a3-perim-search">RECHERCHER UN PÉRIMÈTRE</label><input id="a3-perim-search" type="search" placeholder="Ville, code, APPEL, secteur ou regroupement"><p id="a3-perim-count" role="status" aria-live="polite"></p></div><nav class="a3-region-jump" aria-label="Accès aux regroupements">'+regions.map(r=>'<a data-region-link="'+esc(r.v[1])+'" href="#a3-region-'+esc(r.v[1])+'">'+esc(r.v[1]+" — "+regionInfo(r)[0])+'</a>').join("")+'</nav>'+groups+'<p id="a3-perim-empty" hidden>Aucun périmètre correspondant.</p></div>';
+ return '<div class="nomenclature-doc a3-territory-doc"><div class="doc-search"><label for="a3-perim-search">RECHERCHER UN PÉRIMÈTRE</label><input id="a3-perim-search" type="search" placeholder="Ville, code, APPEL, secteur ou regroupement"><p id="a3-perim-count" role="status" aria-live="polite"></p></div><div class="doc-tables">'+groups+'</div><p id="a3-perim-empty" hidden>Aucun périmètre correspondant.</p></div>';
 }
 function bindPerims(){
  const field=$("a3-perim-search");if(!field)return;
@@ -132,10 +132,8 @@ function bindPerims(){
    if(n){found++;total+=n;}
   }
   for(const r of document.querySelectorAll("[data-region]")){
-   r.hidden=![...r.querySelectorAll("[data-sector]")].some(s=>!s.hidden);
-   const link=document.querySelector('[data-region-link="'+r.id.replace("a3-region-","")+'"]');if(link)link.hidden=r.hidden;
-   const n=[...r.querySelectorAll("[data-perim]")].filter(a=>!a.hidden).length;
-   r.querySelector(".a3-region-total").textContent=n+" périmètre"+(n===1?"":"s");
+   const tables=[...r.querySelectorAll(".doc-table")];r.hidden=![...r.querySelectorAll("[data-sector]")].some(s=>!s.hidden);
+   for(const t of tables.slice(1))t.hidden=![...t.querySelectorAll("[data-sector]")].some(s=>!s.hidden);
   }
   $("a3-perim-count").textContent=total+" périmètre"+(total===1?"":"s")+" — "+found+" secteur"+(found===1?"":"s");
   $("a3-perim-empty").hidden=found!==0;

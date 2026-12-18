@@ -55,38 +55,27 @@ try{
  const success=()=>page.waitForFunction(()=>document.querySelector("#a3-status")?.textContent.includes("Enregistré et relu dans GitHub"));
  const reveal=async selector=>{await page.locator(selector).evaluate(el=>{for(let p=el.parentElement;p;p=p.parentElement)if(p.tagName==="DETAILS")p.open=true;});};
 
- // Hiérarchie graphique publique : les mêmes styles sur chaque niveau territorial.
- for(const url of ["/00554","/00554-51000","/00554-51100","/00554-51100-51135-PLSET"]){
-  await page.goto(origin+url);
-  const sizes=await page.locator("#ref-services").evaluate(host=>{
-   const info=sel=>{const el=host.querySelector(sel),style=getComputedStyle(el);return {size:parseFloat(style.fontSize),height:el.getBoundingClientRect().height};};
-   const rm=host.querySelector(".row-rm"),sg=host.querySelector(".row-sg");
-   return {rm:info(".row-rm"),sg:info(".row-sg"),pl:info(".row-pl"),gap:sg.getBoundingClientRect().top-rm.getBoundingClientRect().bottom,margin:parseFloat(getComputedStyle(rm.closest("table")).marginBottom),color:getComputedStyle(rm).color,background:getComputedStyle(rm).backgroundColor};
-  });
-  assert.ok(sizes.rm.size>sizes.sg.size&&sizes.sg.size>sizes.pl.size);
-  assert.ok(sizes.rm.height>=46&&sizes.sg.height>=38&&sizes.sg.height>sizes.pl.height);
-  assert.ok(sizes.gap>=22);assert.equal(sizes.margin,22);assert.equal(sizes.color,"rgb(255, 205, 60)");assert.equal(sizes.background,"rgb(0, 43, 89)");
- }
- await page.goto(origin+"/00554");await page.locator("#ref-search").fill("PLSET");assert.equal(await page.locator("[data-notion]:visible").count(),1);assert.equal(await page.locator(".doc-region:visible .doc-table").first().evaluate(n=>getComputedStyle(n).marginBottom),"14px");
-
+ // Reproduction du modèle Word : 14 tableaux, couleurs et dimensions exactes.
+ await page.goto(origin+"/00554");
+ const doc=await page.locator("#ref-services").evaluate(host=>{
+  const style=sel=>{const el=host.querySelector(sel),s=getComputedStyle(el);return [s.color,s.backgroundColor,s.fontSize,parseFloat(s.height),s.borderTopWidth,s.borderRightWidth]};
+  return {tables:host.querySelectorAll(".doc-table").length,rows:host.querySelectorAll("[data-notion]").length,rm:style(".row-rm"),sg:style(".row-sg"),sc:style(".row-sc"),pl:style(".row-pl"),header:style("thead th"),border:getComputedStyle(host.querySelector(".doc-table")).borderTopWidth,inner:getComputedStyle(host.querySelector(".row-pl td")).borderRightWidth};
+ });
+ assert.equal(doc.tables,14);assert.equal(doc.rows,79);assert.equal(doc.rm[0],"rgb(255, 205, 60)");assert.equal(doc.sg[0],doc.rm[0]);assert.equal(doc.sc[0],"rgb(255, 255, 255)");assert.equal(doc.sc[1],"rgb(0, 43, 89)");assert.equal(doc.header[1],"rgb(255, 205, 60)");assert.equal(doc.pl[0],"rgb(0, 43, 89)");assert.equal(doc.rm[2],doc.pl[2]);assert.equal(doc.border,"2px");assert.equal(doc.inner,"0px");
+ await page.locator("#ref-search").fill("PLSET");assert.equal(await page.locator("[data-notion]:visible").count(),1);
+ 
  // Contraste des cadres communs : ne pas se limiter au classement final.
  await page.goto(origin+"/00980");await page.locator(".a3-home a").first().waitFor();
  const frame=await page.locator("#app").evaluate(n=>({width:parseFloat(getComputedStyle(n).borderTopWidth),color:getComputedStyle(n).borderTopColor}));
  assert.ok(frame.width>=2);assert.equal(frame.color,"rgb(0, 43, 89)");
  await page.goto(origin+"/00980");await page.locator(".a3-home a").first().waitFor();assert.equal(await page.locator(".a3-home a").count(),4);await page.locator("#a3-github-check").click();await page.getByText("GITHUB CONNECTÉ",{exact:false}).waitFor();await page.locator("#github-mode-switch").click();await page.waitForURL("**/00983");assert.equal(data.records.length,0);
- await page.goto(origin+"/00983");await page.locator(".a3-perims a").first().waitFor();assert.equal(await page.locator(".a3-perims a").count(),57);
- assert.equal(await page.locator(".a3-sector").count(),19);assert.equal(await page.locator(".a3-region").count(),3);assert.deepEqual(await page.locator(".a3-region").evaluateAll(nodes=>nodes.map(n=>n.querySelectorAll("[data-perim]").length)),[21,21,15]);assert.match(await page.locator("#a3-region-53000 .a3-region-heading").innerText(),/RMNGE/);
- assert.ok((await page.locator(".a3-sector").evaluateAll(nodes=>nodes.map(n=>n.querySelectorAll("[data-perim]").length))).every(n=>n===3));
- const grenoble=page.locator('a[href="/00983-51100-51120-PLGBL"]');
- assert.equal(await grenoble.locator(".a3-perim-code").innerText(),"51100 | 51120 | PLGBL");
- assert.equal(await grenoble.locator(".a3-perim-city").innerText(),"GRENOBLE");
- const sizes=await page.locator(".a3-perim-card").evaluateAll(nodes=>nodes.map(n=>[n.getBoundingClientRect().width,n.getBoundingClientRect().height]));assert.ok(sizes.every(s=>Math.abs(s[0]-sizes[0][0])<1&&s[1]===sizes[0][1]));assert.equal(sizes[0][1],42);
- const pickerStyle=await page.locator(".a3-perim-card").first().evaluate(n=>({background:getComputedStyle(n).backgroundColor,color:getComputedStyle(n.querySelector(".a3-perim-city")).color,border:getComputedStyle(n).borderTopWidth,columns:getComputedStyle(n.parentElement).gridTemplateColumns.split(" ").length}));assert.deepEqual(pickerStyle,{background:"rgb(255, 255, 255)",color:"rgb(0, 43, 89)",border:"0px",columns:1});
- await page.locator(".a3-perim-card").first().hover();assert.equal(await page.locator(".a3-perim-card").first().evaluate(n=>getComputedStyle(n).backgroundColor),"rgb(237, 243, 248)");
- assert.equal(await grenoble.locator(".a3-perim-code").evaluate(n=>getComputedStyle(n).backgroundColor),"rgba(0, 0, 0, 0)");
- await page.locator("#a3-perim-search").fill("51100 51120 PLGBL");assert.equal(await page.locator(".a3-perim-card:visible").count(),1);assert.equal(await page.locator(".a3-sector:visible").count(),1);
- await page.locator("#a3-perim-search").fill("SCTSL");assert.equal(await page.locator(".a3-perim-card:visible").count(),3);assert.equal(await page.locator(".a3-region:visible").count(),1);await page.locator("#a3-perim-search").fill("RMNGE");assert.equal(await page.locator(".a3-perim-card:visible").count(),15);
- await page.locator("#a3-perim-search").fill("");assert.equal(await page.locator(".a3-perim-card:visible").count(),57);
+ await page.goto(origin+"/00983");await page.locator("[data-perim] a").first().waitFor();
+ assert.equal(await page.locator("[data-perim] a").count(),57);assert.equal(await page.locator("[data-sector]").count(),19);assert.equal(await page.locator("[data-region]").count(),3);assert.equal(await page.locator(".a3-territory-doc .doc-table").count(),14);
+ assert.deepEqual(await page.locator("[data-region]").evaluateAll(nodes=>nodes.map(n=>n.querySelectorAll("[data-perim]").length)),[21,21,15]);assert.match(await page.locator("#a3-region-53000 .row-rm").innerText(),/RMNGE/);
+ assert.equal(await page.locator('a[href="/00983-51100-51120-PLGBL"]').innerText(),"PÉRIMÈTRE LOCAL DE GRENOBLE");
+ const picker=await page.locator(".a3-territory-doc").evaluate(host=>({sc:getComputedStyle(host.querySelector(".row-sc")).color,border:getComputedStyle(host.querySelector(".doc-table")).borderTopWidth,rows:host.querySelectorAll("tbody tr").length,columns:host.querySelector("thead tr").cells.length}));assert.deepEqual(picker,{sc:"rgb(255, 255, 255)",border:"2px",rows:79,columns:5});
+ await page.locator("#a3-perim-search").fill("51100 51120 PLGBL");assert.equal(await page.locator("[data-perim]:visible").count(),1);assert.equal(await page.locator("[data-sector]:visible").count(),1);
+ await page.locator("#a3-perim-search").fill("SCTSL");assert.equal(await page.locator("[data-perim]:visible").count(),3);await page.locator("#a3-perim-search").fill("RMNGE");assert.equal(await page.locator("[data-perim]:visible").count(),15);await page.locator("#a3-perim-search").fill("");assert.equal(await page.locator("[data-perim]:visible").count(),57);
  await page.goto(origin+"/00981");await page.locator("#a3-import-analyze").waitFor();
  const hdr=["ID ROUTE","NOM ROUTE","ORIGINE","TERMINUS",...Array.from({length:48},(_,i)=>"ST"+String(i+1).padStart(3,"0"))].join(";");
  const csv=hdr+"\nroute-test;NOUVEAU;A;B;A;B\nroute-test;NOUVEAU;B;A;B;A\n";
