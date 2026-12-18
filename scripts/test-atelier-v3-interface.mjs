@@ -83,7 +83,7 @@ try{
  await page.locator("#a3-import-analyze").click();await page.locator("#a3-import-save").click();await page.waitForURL("**/00982");
  await reveal("#a3-target");await page.locator("#a3-target").selectOption("54135");await page.locator("#a3-assign").click();await success();
  const imported=data.records.find(r=>r.recordKind==="atelier3-bloc");assert.equal(imported.block.stage,3);assert.equal(imported.block.perimeterCode,"54135");assert.deepEqual(imported.block.trip.second,["B","A"]);
- await page.goto(origin+"/00983"+perim+"?atelier-ancien");await page.locator("#a3-block-select").selectOption(imported.blockId);assert.equal(await page.locator(".a3-phase-group").count(),3);assert.equal(await page.locator('[data-stage="3"]').getAttribute("aria-current"),"step");
+ await page.goto(origin+"/00983"+perim);await page.locator("#a3-block-select").selectOption(imported.blockId);assert.equal(await page.locator(".a3-phase-group").count(),3);assert.equal(await page.locator('[data-stage="3"]').getAttribute("aria-current"),"step");
  assert.equal(await page.locator('[data-direction="first"] .a3-stop input').count(),2);assert.equal(await page.locator('[data-direction="second"] .a3-stop input').count(),2);
  const directionValues=k=>page.locator('[data-direction="'+k+'"] .a3-stop input').evaluateAll(nodes=>nodes.map(n=>n.value));
  const firstDirection=page.locator('[data-direction="first"]'),position=firstDirection.locator(".a3-insert-position");
@@ -136,9 +136,9 @@ try{
  await page.locator('[data-stage="4"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();await reveal("#a3-fusion-target");await page.locator("#a3-fusion-target").selectOption("52120");await reveal("#a3-fusion-reassign");await page.locator("#a3-fusion-reassign").click();await success();
  assert.equal(data.records.find(r=>r.id===imported.id).block.perimeterCode,"52120");assert.equal(data.records.find(r=>r.id===imported.id).block.stage,3);assert.equal(JSON.stringify(data.records.find(r=>r.id===imported.id).block.trip),savedTrip);
  assert.equal(await page.locator('[data-select-block="'+imported.blockId+'"]').count(),0);
- await page.locator('#a3-status a[href="/00983-52100-52120-PLCHY"]').click();await page.waitForURL("**/00983-52100-52120-PLCHY");await page.goto(origin+"/00983-52100-52120-PLCHY?atelier-ancien");
+ await page.locator('#a3-status a[href="/00983-52100-52120-PLCHY"]').click();await page.waitForURL("**/00983-52100-52120-PLCHY");
  await page.locator("#a3-block-select").selectOption(imported.blockId);await reveal("#a3-target");await page.locator("#a3-target").selectOption("54135");await reveal("#a3-reassign");await page.locator("#a3-reassign").click();await success();
- await page.goto(origin+"/00983"+perim+"?atelier-ancien");await page.locator("#a3-block-select").selectOption(imported.blockId);await page.locator("#a3-validate").click();await success();
+ await page.goto(origin+"/00983"+perim);await page.locator("#a3-block-select").selectOption(imported.blockId);await page.locator("#a3-validate").click();await success();
  await page.locator('[data-stage="4"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();await page.locator("#a3-keep").click();await success();
  await page.locator('[data-stage="5"]').click();await page.locator("#a3-validate").click();await success();
  await page.locator('[data-stage="6"]').click();await page.locator('[data-select-block="'+imported.blockId+'"]').check();await page.locator("#a3-group-new").click();await success();
@@ -150,7 +150,7 @@ try{
  await page.locator("#a3-classify").click();await success();assert.match(await page.locator("#a3-final-table").innerText(),/D5901/);
  await page.locator("#a3-finalize").click();await success();
  const g=data.records.find(r=>r.recordKind==="atelier3-groupe");assert.equal(g.group.status,"final");assert.equal(g.group.final.rows[0][2],"A5000");assert.ok(g.group.final.rows.some(r=>r.join("|")==="54135|54191|D5901|SNABC|AAAAA|A"));
- assert.equal(page.url(),origin+"/00983"+perim+"?atelier-ancien");
+ assert.equal(page.url(),origin+"/00983"+perim);
  await page.locator("#a3-publish").click();await success();
  const intent=data.records.find(r=>r.recordKind==="publication-90050");assert.ok(intent);assert.equal(intent.snapshot.children[0].rowsFormat,"atelier3");assert.equal(intent.snapshot.children[0].nomenclatureRows[0][4],"SFABC");assert.ok(!JSON.stringify(intent.snapshot).includes("Omnibus privé"));
  publicFixture=[intent.snapshot];
@@ -158,7 +158,7 @@ try{
  await page.goto(origin+"/00984");await page.getByText("SERVICES FERROVIAIRES TEST",{exact:false}).first().waitFor();
  await page.locator("[data-show]").click();assert.match(await page.locator("[data-rows]").innerText(),/SNABC/);
  // A new block and a fusion are saved without deleting the former sources.
- await page.goto(origin+"/00983"+perim+"?atelier-ancien");await page.locator("#a3-new").waitFor();
+ await page.goto(origin+"/00983"+perim);await page.locator("#a3-new").waitFor();
  async function create(t){await page.locator("#a3-new").click();await page.locator("#a3-origin").fill(t[0]);await page.locator("#a3-terminus").fill(t.at(-1));await page.locator("#a3-comment").fill(t.length>2?"Omnibus":"Direct");if(t.length>2){await page.locator("#a3-trip-stage").fill(t[1]);await page.locator("#a3-via").fill("CULOZ");}for(const [i,n] of t.entries()){if(i>=2)await page.locator('[data-direction="first"] [data-stop-action="add"]').click();await page.locator('[data-direction="first"] .a3-stop input').nth(i).fill(n);}for(const [i,n] of [...t].reverse().entries()){if(i>=2)await page.locator('[data-direction="second"] [data-stop-action="add"]').click();await page.locator('[data-direction="second"] .a3-stop input').nth(i).fill(n);}await page.locator("#a3-validate").click();await success();}
  await create(["A","C"]);await create(["A","B","C"]);
  const created=data.records.filter(r=>r.recordKind==="atelier3-bloc"&&r.block.sourceKind==="manuel");assert.equal(created.length,2);assert.equal(created.find(r=>r.block.trip.first.length===3).block.trip.title,"A ↔ B ↔ C (VIA CULOZ)");assert.equal(created.find(r=>r.block.trip.first.length===3).block.trip.title2,"C → B → A (VIA CULOZ)");assert.equal(created.find(r=>r.block.trip.first.length===3).block.trip.via,"CULOZ");
@@ -168,61 +168,7 @@ try{
  await page.locator('[data-stage="5"]').click();await page.locator("#a3-block-select").selectOption(merged.blockId);await reveal("#a3-cancel");await page.locator("#a3-cancel").click();await success();assert.equal(data.records.find(r=>r.id===merged.id).block.cancelled,true);assert.ok(created.every(r=>data.records.find(x=>x.id===r.id).block.stage===4&&!data.records.find(x=>x.id===r.id).block.consumedBy));
  await page.goto(origin+"/00984");await page.getByText("SERVICES FERROVIAIRES TEST",{exact:false}).first().waitFor();
  
- await page.locator("[data-edit]").click();await page.waitForURL("**/00983"+perim);await page.locator(".a3-direct-service").waitFor();
+ await page.locator("[data-edit]").click();await page.waitForURL("**/00983"+perim);await page.locator("#a3-add-slot").waitFor();
  assert.equal(data.records.find(r=>r.recordKind==="publication-90050").snapshot.name,"SERVICES FERROVIAIRES TEST");
-
- // Nouvel atelier par défaut : données d'essai, aucune écriture à l'ouverture.
- const beforeDirect=version;
- await page.goto(origin+"/00983"+perim);
- await page.locator("#a3-direct-search").waitFor();
- assert.equal(version,beforeDirect);
- assert.equal(await page.locator("[data-stage]").count(),0);
- await page.locator("#a3-direct-search").fill("Omnibus privé");
- const originalCard=page.locator('[data-direct-card="'+imported.blockId+'"]');
- await originalCard.waitFor();
- assert.match(await originalCard.innerText(),/AAAAA/);
- assert.match(await originalCard.innerText(),/BBBBB/);
- assert.match(await originalCard.innerText(),/D5900 \/ D5950/);
- assert.doesNotMatch(await originalCard.locator(".a3-direct-directions").innerText(),/SENS [12]/);
- const oldOriginal=JSON.stringify(data.records.find(r=>r.id===imported.id));
- const existingPublication=JSON.stringify(data.records.find(r=>r.recordKind==="publication-90050"));
- await originalCard.locator('[data-direct-action="duplicate"]').click();await success();
- const directCopy=data.records.filter(r=>r.recordKind==="atelier3-bloc"&&r.block.copiedFrom===imported.blockId).at(-1);
- assert.ok(directCopy);assert.equal(directCopy.block.groupId,undefined);
- const directCard=page.locator('[data-direct-card="'+directCopy.blockId+'"]');
- await directCard.waitFor();await directCard.locator('[data-direct-action="edit"]').click();
- await page.locator("#a3-comment").fill("Copie directe test");
- await page.locator("#a3-direct-trip-save").click();await success();
- assert.equal(data.records.find(r=>r.id===directCopy.id).block.trip.comment,"Copie directe test");
- await directCard.locator('[data-direct-action="assign"]').click();
- await page.locator("#a3-direct-sf").selectOption("");
- await page.locator("#a3-direct-new-call").fill("SFDEF");
- await page.locator("#a3-direct-new-name").fill("SERVICES FERROVIAIRES DIRECTS");
- await page.locator("#a3-direct-kind").selectOption("SR");
- await page.locator("#a3-direct-code").selectOption("54136");
- await page.locator("#a3-direct-letter").selectOption("D");
- await page.locator("#a3-direct-call").fill("SRDEF");
- await page.locator("#a3-direct-assign-save").click();await success();
- const directGroup=data.records.find(r=>r.recordKind==="atelier3-groupe"&&r.group.call==="SFDEF");
- assert.ok(directGroup);assert.deepEqual(directGroup.group.members,[directCopy.blockId]);
- assert.equal(data.records.find(r=>r.id===directCopy.id).block.stage,6);
- await directCard.locator('[data-direct-action="open-family"]').click();
- assert.match(await page.locator(".a3-direct-service .a3-table").innerText(),/D5901/);
- assert.match(await page.locator(".a3-direct-service .a3-table").innerText(),/AAAAA/);
- await page.locator('[data-direct-action="finalize"]').click();await success();
- assert.equal(data.records.find(r=>r.id===directGroup.id).group.status,"final");
- await page.locator('[data-direct-action="view"][data-id="trips"]').click();
- await page.locator("#a3-direct-search").fill("Copie directe test");
- await directCard.locator('[data-direct-action="detach"]').click();await success();
- assert.equal(data.records.find(r=>r.id===directCopy.id).block.groupId,"");
- assert.equal(data.records.find(r=>r.id===directGroup.id).group.slots.length,0);
- assert.ok(data.records.find(r=>r.id===directGroup.id).group.final);
- await directCard.locator('[data-direct-action="trash"]').click();await success();
- assert.ok(data.records.find(r=>r.id===directCopy.id).block.trashedAt);
- await page.locator('[data-direct-action="view"][data-id="archive"]').click();
- await directCard.locator('[data-direct-action="restore"]').click();await success();
- assert.equal(data.records.find(r=>r.id===directCopy.id).block.trashedAt,undefined);
- assert.equal(JSON.stringify(data.records.find(r=>r.recordKind==="publication-90050")),existingPublication);
- assert.equal(JSON.stringify(data.records.find(r=>r.id===imported.id)),oldOriginal);
  assert.deepEqual(errors,[]);await context.close();console.log("Importation, tri, examen, conservation, rassemblement, SF national, classement, finalisation, demande de publication et lecture publique : OK.");
 }finally{await browser.close();await new Promise(r=>server.close(r));}
